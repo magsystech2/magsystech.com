@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MagSys: Photo Cleaner, Aether, TrendFrame, Project Ledger</title>
-<meta name="description" content="Photo Cleaner for iPhone: keep the best, clear the rest. Aether for Mac: nothing moves until you say so. Plus TrendFrame and Project Ledger.">
+<meta name="description" content="Photo Cleaner for iPhone: find duplicates, blurry shots, and large videos, and review every suggestion before you delete. Aether for Mac: find large files and duplicates. Plus TrendFrame and Project Ledger.">
 <link rel="canonical" href="https://magsystech.com/">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#f9fcff">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MagSys">
@@ -39,18 +39,6 @@ a:hover{text-decoration:underline}
 .skip{position:absolute;left:-9999px;top:8px;background:#fff;padding:8px 14px;border-radius:8px;z-index:100}
 .skip:focus{left:8px}
 
-/* Nav */
-.nav{position:sticky;top:0;z-index:50;height:44px;background:rgba(22,22,23,.8);
-  backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
-.nav .in{max-width:1024px;height:100%;margin:0 auto;padding:0 22px;display:flex;align-items:center;gap:8px}
-.nav a{color:rgba(255,255,255,.8);font-size:12px;letter-spacing:-.01em;white-space:nowrap;transition:color .2s}
-.nav a:hover{color:#fff;text-decoration:none}
-.nav .brand{font-size:15px;font-weight:600;color:#f5f5f7;margin-right:auto;display:flex;align-items:center;gap:8px}
-.nav .brand svg{width:18px;height:18px}
-.nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0}
-@media (max-width:640px){.nav ul{gap:16px}.nav .brand span{display:none}}
-@media (max-width:420px){.nav ul li:nth-child(4){display:none}}
-
 /* Shared type */
 .eyebrow{font-size:14px;font-weight:600;letter-spacing:-.01em;margin:0 0 6px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px}
 .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:#30d158}
@@ -61,23 +49,11 @@ a:hover{text-decoration:underline}
   transform:translateY(-.12em) rotate(45deg);margin-left:.28em}
 .icon{width:72px;height:72px;border-radius:22.5%;margin:0 auto 18px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
 
-/* Hero */
-.hero{position:relative;overflow:hidden;text-align:center;margin-bottom:12px;
-  background:radial-gradient(120% 80% at 50% 100%,#d8f1e9 0%,rgba(216,241,233,0) 60%),linear-gradient(180deg,#fff 0%,#eaf4fb 100%)}
-.hero .copy{padding:64px 20px 0;position:relative;z-index:2}
-.hero h1{font-size:clamp(48px,7.4vw,80px);line-height:1.05;font-weight:600;letter-spacing:-.03em;margin:0}
-.hero .tag{font-size:clamp(24px,3.2vw,32px);line-height:1.15;font-weight:500;letter-spacing:-.02em;margin:10px 0 0}
-.hero .sub{color:var(--muted);max-width:600px;margin:16px auto 0}
-.hero .shot{width:min(380px,74vw);margin:44px auto 0;filter:drop-shadow(0 30px 50px rgba(30,60,80,.22));
-  transform:translateY(40px);opacity:0;transition:transform 1.2s var(--ease),opacity 1.2s var(--ease)}
-.loaded .hero .shot{transform:none;opacity:1}
-.hero .shot img{border-radius:0;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
-
 /* Grid */
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0}
 .tile{position:relative;overflow:hidden;background:#fff;min-height:620px;text-align:center;padding:56px 28px 0;display:flex;flex-direction:column}
 .tile h2{font-size:clamp(36px,4.2vw,48px);line-height:1.08;font-weight:600;letter-spacing:-.025em;margin:0}
-.tile .tag{font-size:clamp(19px,2vw,24px);line-height:1.2;margin:6px 0 0;letter-spacing:-.015em}
+.tile .tag{font-size:clamp(19px,2vw,24px);line-height:1.2;max-width:430px;margin:10px auto 0;letter-spacing:-.015em}
 .tile .art{margin-top:auto;padding-top:40px}
 .tile.wide{grid-column:1/-1;min-height:520px}
 .dark{background:#000;color:#f5f5f7}
@@ -155,7 +131,6 @@ footer nav a:first-child{border-left:0;padding-left:0}
 @media (max-width:734px){
   .grid{grid-template-columns:1fr}
   .tile{min-height:560px;padding-top:48px}
-  .hero .copy{padding-top:48px}
   .sheet{max-width:100vw;margin:auto 0 0;max-height:92dvh}
   .sheet .card{border-radius:24px 24px 0 0;padding:52px 24px 36px;max-height:92dvh}
   .product .lede{font-size:24px}
@@ -164,7 +139,53 @@ footer nav a:first-child{border-left:0;padding-left:0}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .js .reveal,.hero .shot{opacity:1;transform:none}
+  .js .reveal{opacity:1;transform:none}
+}
+
+/* Navigation */
+.nav{position:sticky;top:0;z-index:50;height:60px;background:#f9fcfffa;border-bottom:1px solid #183b5412}
+.nav .in{max-width:1180px;height:100%;margin:auto;padding:0 22px;display:flex;align-items:center}
+.nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0}
+.nav .brand{margin-right:auto;display:flex;align-items:center;gap:8px;font-weight:600}
+.nav .brand,.nav a{color:#102b40}
+.nav .brand{font-size:19px}
+.nav .brand svg{width:25px;height:25px}
+.nav a{font-size:14px}
+.nav button{display:none}
+
+/* Photo Cleaner */
+.hero{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:6vw;text-align:left;background:#f6fbff url(/img/lake.svg) center bottom/cover no-repeat;color:#102b40;padding:48px 4%;margin:0}
+.hero .copy{position:relative;z-index:2;width:min(50vw,610px)}
+.hero .icon{margin:0;width:52px;height:52px}
+.hero .eyebrow{justify-content:start;gap:14px;margin-bottom:23px;color:#36556a}
+.hero .status{display:inline-flex;align-items:center;gap:6px;font-weight:500}
+.hero .tag{font-size:clamp(24px,3.2vw,32px);line-height:1.15;font-weight:500;margin:10px 0 0}
+.hero h1{margin:0;font-weight:600;line-height:1.05;font-size:min(6.7vw,84px);letter-spacing:-.055em}
+.hero .sub{margin:20px 0 30px;max-width:435px;font-size:19px;color:#36556a}
+.hero .cta{--link:#004fa8;justify-content:start;gap:24px;font-weight:500}
+.hero .cta .store{background:#0062cc;color:white;padding:14px 22px;border-radius:30px}
+.hero .cta .store:after{display:none}
+.hero .shot{width:min(32vw,350px);margin:0;filter:drop-shadow(0 18px 22px #102b4038)}
+.hero .shot img{clip-path:url(#phone)}
+
+@media(max-width:800px){
+html:not(.js) .nav{height:auto;position:static}
+html:not(.js) .nav .in,html:not(.js) .nav ul{flex-wrap:wrap;gap:12px;padding:10px}
+.js .nav button{display:block;min-height:44px;border:none;background:none;color:#123854;font:500 15px system-ui}
+.js .nav ul{display:none;position:absolute;top:59px;left:0;width:100%;background:white;padding:22px;gap:22px;flex-direction:column}
+.js .nav button[aria-expanded=true]+ul{display:flex}
+.hero{flex-direction:column;text-align:center;background-size:900px 510px;background-position:85% bottom;gap:32px;padding:35px 16px 24px}
+.hero:before{content:"";position:absolute;inset:auto 0 310px;height:201px;background:linear-gradient(#f6fbff,transparent)}
+.hero .copy{width:100%}
+.hero h1{margin:0;font-weight:600;line-height:1.05;font-size:min(12vw,64px)}
+.hero .eyebrow,.hero .cta{justify-content:center;gap:14px}
+.hero .eyebrow{margin-bottom:16px}
+.hero .icon{width:40px;height:40px}
+.hero .sub{font-size:16px;margin:14px auto 22px;max-width:350px}
+.hero .tag{font-size:21px}
+.hero .cta{font-size:15px}
+.hero .cta .store{padding:13px 16px}
+.hero .shot{width:min(68vw,290px)}
 }
 </style>
 <script>document.documentElement.classList.add('js')</script>
@@ -179,7 +200,8 @@ footer nav a:first-child{border-left:0;padding-left:0}
       <span>MagSys</span>
     </a>
     <nav aria-label="Products">
-      <ul>
+      <button type="button" aria-expanded="false" aria-controls="apps">Apps <span aria-hidden="true">⌄</span></button>
+      <ul id="apps">
         <li><a href="#photo-cleaner" data-open="photo-cleaner">Photo Cleaner</a></li>
         <li><a href="#aether" data-open="aether">Aether</a></li>
         <li><a href="#trendframe" data-open="trendframe">TrendFrame</a></li>
@@ -189,17 +211,16 @@ footer nav a:first-child{border-left:0;padding-left:0}
   </div>
 </header>
 
-<main id="main">
+<!-- Follow the edges of the device and the savings panel in pc-phone.jpg. -->
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><clipPath id="phone" clipPathUnits="objectBoundingBox"><path d="M.205 .018H.795Q.904 .018 .904 .078V.202Q.934 .202 .934 .226V.546Q.934 .567 .904 .567V.906Q.904 .966 .795 .966H.205Q.096 .966 .096 .906V.567Q.066 .567 .066 .546V.226Q.066 .202 .096 .202V.078Q.096 .018 .205 .018Z"/></clipPath></svg><main id="main">
   <section class="hero" aria-labelledby="h-pc">
     <div class="copy">
-      <img class="icon" src="/img/pc-icon.png" width="72" height="72" alt="">
-      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>iPhone · On the App Store</p>
-      <h1 id="h-pc">Photo Cleaner</h1>
+      <p class="eyebrow"><img class="icon" src="/img/pc-icon.png" width="72" height="72" alt="">For iPhone<span class="status"><span class="dot" aria-hidden="true"></span>On the App Store</span></p><h1 id="h-pc">Photo Cleaner</h1>
       <p class="tag">Keep the best, clear the rest.</p>
-      <p class="sub">Private cleaner for duplicates, similar shots, blurry photos, screenshots, and big videos.</p>
+      <p class="sub">Find duplicates, blurry shots, and large videos. Review every suggestion before you delete.</p>
       <div class="cta">
+        <a class="store" href="https://apps.apple.com/app/id6843797265">View on the App Store</a>
         <a href="#photo-cleaner" data-open="photo-cleaner">Learn more</a>
-        <a href="https://apps.apple.com/app/id6843797265">Get it on the App Store</a>
       </div>
     </div>
     <div class="shot">
@@ -212,7 +233,7 @@ footer nav a:first-child{border-left:0;padding-left:0}
       <img class="icon" src="/img/aether-icon.png" width="72" height="72" alt="" loading="lazy">
       <p class="eyebrow"><span class="dot amber" aria-hidden="true"></span>Mac · Test build 0.1</p>
       <h2 id="h-ae">Aether</h2>
-      <p class="tag">Nothing moves until you say so.</p>
+      <p class="tag">Find large files and duplicates on your Mac. You decide what goes.</p>
       <div class="cta">
         <a href="#aether" data-open="aether">Learn more</a>
         <a href="https://github.com/magsystech2/aether-download/releases/download/v0.1/Aether-0.1.dmg">Download</a>
@@ -228,7 +249,7 @@ footer nav a:first-child{border-left:0;padding-left:0}
       </div>
       <p class="eyebrow"><span class="dot blue" aria-hidden="true"></span>iPhone · In the works</p>
       <h2 id="h-tf">TrendFrame</h2>
-      <p class="tag">One photo. One motion.</p>
+      <p class="tag">Turn a photo into a vertical video on your iPhone.</p>
       <div class="cta">
         <a href="#trendframe" data-open="trendframe">Learn more</a>
         <a href="https://github.com/magsystech2/TrendFrame">Source</a>
@@ -244,7 +265,7 @@ footer nav a:first-child{border-left:0;padding-left:0}
       </div>
       <p class="eyebrow">iPhone, Mac, and web</p>
       <h2 id="h-pl">Project Ledger</h2>
-      <p class="tag">Every house. Every receipt. Every partner.</p>
+      <p class="tag">Track renovation budgets, receipts, and partner balances.</p>
       <div class="cta">
         <a href="#project-ledger" data-open="project-ledger">Learn more</a>
         <a href="https://github.com/magsystech2/Property-Manager">Source</a>
@@ -285,7 +306,7 @@ footer nav a:first-child{border-left:0;padding-left:0}
         <img class="icon" src="/img/aether-icon.png" width="64" height="64" alt="" loading="lazy">
         <div><h3>Aether</h3><p class="meta">Mac · Test build 0.1</p></div>
       </div>
-      <p class="lede">Nothing moves until you say so.</p>
+      <p class="lede">Find large files and duplicates on your Mac. You decide what goes.</p>
       <p>Shows duplicate and similar photos, large and old files, installers, caches, and app leftovers. Offline, no account.</p>
       <ul class="chips"><li>macOS 14+</li><li>Apple silicon and Intel</li><li>Notarized</li><li>6 MB</li></ul>
       <div class="actions">
@@ -299,7 +320,7 @@ footer nav a:first-child{border-left:0;padding-left:0}
         <div class="mono" style="background:linear-gradient(135deg,#ff6a88,#7b3fe4)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 9.5v5l4-2.5z" fill="#fff" stroke="none"/></svg></div>
         <div><h3>TrendFrame</h3><p class="meta">iPhone · In the works</p></div>
       </div>
-      <p class="lede">One photo. One motion.</p>
+      <p class="lede">Turn a photo into a vertical video on your iPhone.</p>
       <p>Turns a still into a 9:16 clip on device.</p>
       <ul class="chips"><li>21 templates</li><li>1080×1920</li><li>Colorize and restore</li><li>No network for the core</li></ul>
       <div class="actions">
@@ -312,7 +333,7 @@ footer nav a:first-child{border-left:0;padding-left:0}
         <div class="mono" style="background:linear-gradient(135deg,#34c759,#0a7a3a)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M9.5 14h5M9.5 17h5"/></svg></div>
         <div><h3>Project Ledger</h3><p class="meta">iPhone, Mac, and web · For a three-partner house-flipping LLC</p></div>
       </div>
-      <p class="lede">Every house. Every receipt. Every partner.</p>
+      <p class="lede">Track renovation budgets, receipts, and partner balances.</p>
       <p>Budgets, receipts, commitments, partner balances, optional second approval. Private.</p>
       <ul class="chips"><li>Budgets</li><li>Receipts</li><li>Commitments</li><li>Partner balances</li><li>Optional second approval</li></ul>
       <div class="actions">
@@ -347,6 +368,18 @@ footer nav a:first-child{border-left:0;padding-left:0}
   const body = sheet.querySelector('.body');
   const ids = ['photo-cleaner','aether','trendframe','project-ledger'];
   let opener = null;
+  const nav = document.querySelector('.nav nav');
+  const toggle = nav.querySelector('button');
+  const expanded = () => toggle.getAttribute('aria-expanded') === 'true';
+  const collapse = () => toggle.setAttribute('aria-expanded', 'false');
+  toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', String(!expanded())));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && expanded()) {
+      collapse();
+      toggle.focus();
+    }
+  });
+  document.addEventListener('focusin', e => { if (!nav.contains(e.target)) collapse(); });
 
   function setHash(h) { history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); }
   function open(id) {
@@ -362,7 +395,12 @@ footer nav a:first-child{border-left:0;padding-left:0}
   }
   document.addEventListener('click', e => {
     const a = e.target.closest('[data-open]');
-    if (a && open(a.dataset.open)) { e.preventDefault(); opener = a; }
+    const fromMenu = a && nav.contains(a) && toggle.offsetWidth > 0;
+    if (!toggle.contains(e.target)) collapse();
+    if (a && open(a.dataset.open)) {
+      e.preventDefault();
+      opener = fromMenu ? toggle : a;
+    }
   });
   sheet.querySelector('.close').addEventListener('click', () => sheet.close());
   sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
