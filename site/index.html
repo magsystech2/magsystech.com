@@ -148,13 +148,13 @@ footer nav a:first-child{border-left:0;padding-left:0}
 .nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0}
 .nav .brand{margin-right:auto;display:flex;align-items:center;gap:8px;font-weight:600}
 .nav .brand,.nav a{color:#102b40}
-.nav .brand{font-size:19px}
-.nav .brand svg{width:25px;height:25px}
+.nav .brand{font-size:22px;letter-spacing:-.032em;font-weight:650;gap:6px;color:#0b2941}
+.nav .brand img{margin-top:-2px}
 .nav a{font-size:14px}
 .nav button{display:none}
 
 /* Photo Cleaner */
-.hero{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:6vw;text-align:left;background:#f6fbff url(/img/lake.svg) center bottom/cover no-repeat;color:#102b40;padding:48px 4%;margin:0}
+.hero{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:6vw;text-align:left;background:#f6fbff url(/img/lake.svg) center bottom/cover no-repeat;color:#102b40;padding:30px 4%;margin:0}
 .hero .copy{position:relative;z-index:2;width:min(50vw,610px)}
 .hero .icon{margin:0;width:52px;height:52px}
 .hero .eyebrow{justify-content:start;gap:14px;margin-bottom:23px;color:#36556a}
@@ -163,10 +163,8 @@ footer nav a:first-child{border-left:0;padding-left:0}
 .hero h1{margin:0;font-weight:600;line-height:1.05;font-size:min(6.7vw,84px);letter-spacing:-.055em}
 .hero .sub{margin:20px 0 30px;max-width:435px;font-size:19px;color:#36556a}
 .hero .cta{--link:#004fa8;justify-content:start;gap:24px;font-weight:500}
-.hero .cta .store{background:#0062cc;color:white;padding:14px 22px;border-radius:30px}
+.hero .cta .store{background:#006e65;color:white;padding:14px 22px;border-radius:30px}
 .hero .cta .store:after{display:none}
-.hero .shot{width:min(32vw,350px);margin:0;filter:drop-shadow(0 18px 22px #102b4038)}
-.hero .shot img{clip-path:url(#phone)}
 
 @media(max-width:800px){
 html:not(.js) .nav{height:auto;position:static}
@@ -185,8 +183,29 @@ html:not(.js) .nav .in,html:not(.js) .nav ul{flex-wrap:wrap;gap:12px;padding:10p
 .hero .tag{font-size:21px}
 .hero .cta{font-size:15px}
 .hero .cta .store{padding:13px 16px}
-.hero .shot{width:min(68vw,290px)}
 }
+.tour{position:relative;width:clamp(248px,min(32vw,35vh),304px);margin:0;min-width:0}
+.phone{position:relative;border-radius:17% / 8%;background:#090c10;padding:2.25%;box-shadow:0 0 0 1px #555d64,0 0 0 2px #b0b9be,0 0 0 3px #26323a,0 22px 38px #102b4040;touch-action:pan-y}
+.phone img{width:100%;height:auto;border-radius:15% / 7%;aspect-ratio:1320/2868}
+.phone:before,.phone:after{content:'';position:absolute;width:3px;background:#36434b;border-radius:2px}
+.phone:before{left:-5px;top:24%;height:6%;box-shadow:0 48px #36434b}
+.phone:after{right:-5px;top:29%;height:11%}
+.phone [hidden]{display:none}
+.controls{display:flex;align-items:center;justify-content:space-between;margin:20px auto 0;background:#fffffff2;color:#092e38;border-radius:34px;padding:4px;width:min(100%,285px);box-shadow:0 5px 20px #102b4020}
+.controls button{border:0;background:none;color:#00685f;cursor:pointer;width:46px;height:46px;border-radius:50%;display:grid;place-items:center}
+.controls button:hover{background:#d9f5ee}
+.controls output{font-weight:600;font-size:16px}
+.controls small{font-weight:400;color:#516570;margin-left:10px;font-variant-numeric:tabular-nums}
+
+@media(max-width:800px){.nav{position:relative}.tour{width:min(76vw,288px);margin:0}.hero{padding-block:36px}}
+
+.phone{display:block;width:100%;border:0;cursor:zoom-in}
+html:not(.js) .controls{display:none}
+#zoom{padding:0;border:0;background:transparent;max-width:none;max-height:none;width:min(96vw,540px);overflow:visible}
+#zoom::backdrop{background:#061522db}
+#zoom .panel{max-height:94dvh;overflow:auto;border-radius:28px;overscroll-behavior:contain;scrollbar-width:none}
+#zoom img{width:100%;cursor:zoom-out}
+#zoom button{position:fixed;top:12px;right:12px;width:44px;height:44px;background:#102b40;color:#fff;border-radius:50%;border:1px solid white;font-size:26px;cursor:pointer}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -196,7 +215,7 @@ html:not(.js) .nav .in,html:not(.js) .nav ul{flex-wrap:wrap;gap:12px;padding:10p
 <header class="nav">
   <div class="in">
     <a class="brand" href="/" aria-label="MagSys home">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#f5f5f7"/><path d="M6 17V7.5l6 6 6-6V17" fill="none" stroke="#1d1d1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <img width="30" height="25" src="/favicon.svg" alt="">
       <span>MagSys</span>
     </a>
     <nav aria-label="Products">
@@ -211,8 +230,7 @@ html:not(.js) .nav .in,html:not(.js) .nav ul{flex-wrap:wrap;gap:12px;padding:10p
   </div>
 </header>
 
-<!-- Follow the edges of the device and the savings panel in pc-phone.jpg. -->
-<svg aria-hidden="true" width="0" height="0" style="position:absolute"><clipPath id="phone" clipPathUnits="objectBoundingBox"><path d="M.205 .018H.795Q.904 .018 .904 .078V.202Q.934 .202 .934 .226V.546Q.934 .567 .904 .567V.906Q.904 .966 .795 .966H.205Q.096 .966 .096 .906V.567Q.066 .567 .066 .546V.226Q.066 .202 .096 .202V.078Q.096 .018 .205 .018Z"/></clipPath></svg><main id="main">
+<main id="main">
   <section class="hero" aria-labelledby="h-pc">
     <div class="copy">
       <p class="eyebrow"><img class="icon" src="/img/pc-icon.png" width="72" height="72" alt="">For iPhone<span class="status"><span class="dot" aria-hidden="true"></span>On the App Store</span></p><h1 id="h-pc">Photo Cleaner</h1>
@@ -223,9 +241,22 @@ html:not(.js) .nav .in,html:not(.js) .nav ul{flex-wrap:wrap;gap:12px;padding:10p
         <a href="#photo-cleaner" data-open="photo-cleaner">Learn more</a>
       </div>
     </div>
-    <div class="shot">
-      <img src="/img/pc-phone.jpg" width="644" height="1165" alt="Photo Cleaner's Cleanup screen on iPhone: estimated savings, with Duplicates, Similar shots, Screenshots and Blurry photos listed by size." fetchpriority="high">
-    </div>
+    <section class="tour" aria-label="Photo Cleaner screenshots" aria-roledescription="carousel">
+      <button type="button" class="phone" aria-label="Enlarge screenshot">
+        <img fetchpriority="high" src="/img/01-cleanup.webp" width="990" height="2151" alt="Cleanup with sunset photos grouped as similar shots." data-name="Cleanup">
+        <img hidden loading="lazy" src="/img/02-duplicates.webp" width="990" height="2151" alt="Duplicate harbor photos and a dog at the beach." data-name="Duplicates">
+        <img hidden loading="lazy" src="/img/04-compare.webp" width="990" height="2151" alt="Compare two photos of a canoe on a mountain lake." data-name="Compare">
+        <img hidden loading="lazy" src="/img/usb-demo.webp" width="990" height="2151" alt="Choose photos to copy to a USB drive." data-name="USB export">
+        <img hidden loading="lazy" src="/img/07-dashboard.webp" width="990" height="2151" alt="Storage breakdown for the sample photo library." data-name="Dashboard">
+      </button>
+      <dialog id="zoom" aria-label="Enlarged screenshot"><div class="panel"><img alt=""></div>
+        <button aria-label="Close enlarged screenshot">×</button></dialog>
+      <div class="controls">
+        <button aria-label="Previous screenshot"><svg style="transform:rotate(180deg)" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></button>
+        <output aria-live="polite"></output>
+        <button aria-label="Next screenshot"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></button>
+      </div>
+    </section>
   </section>
 
   <div class="grid">
@@ -364,6 +395,50 @@ html:not(.js) .nav .in,html:not(.js) .nav ul{flex-wrap:wrap;gap:12px;padding:10p
 
 <script>
 (() => {
+
+  const tour = document.querySelector('.tour');
+  const phone = tour.querySelector('.phone');
+  const slides = [...phone.querySelectorAll('img')];
+  const zoom = document.getElementById('zoom');
+  let current = 0;
+  function showSlide(delta) {
+    current = (current + delta + slides.length) % slides.length;
+    slides.forEach((slide, i) => slide.hidden = i !== current);
+    const count = document.createElement('small');
+    count.textContent = (current + 1) + ' / ' + slides.length;
+    tour.querySelector('output').replaceChildren(slides[current].dataset.name, count);
+    phone.setAttribute('aria-label', 'Enlarge ' + slides[current].dataset.name + ' screenshot');
+  }
+  showSlide(0);
+  const [previous, next] = tour.querySelectorAll('.controls button');
+  previous.onclick = () => showSlide(-1);
+  next.onclick = () => showSlide(1);
+  tour.onkeydown = e => {
+    if (zoom.open || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+    e.preventDefault();
+    showSlide(e.key === 'ArrowLeft' ? -1 : 1);
+  };
+  let swipeStart;
+  phone.ontouchstart = e => swipeStart = e.touches.length === 1 ? e.touches[0] : null;
+  phone.ontouchend = e => {
+    if (!swipeStart) return;
+    const end = e.changedTouches[0];
+    const dx = end.clientX - swipeStart.clientX;
+    if (Math.abs(dx) > Math.max(42, Math.abs(end.clientY - swipeStart.clientY))) {
+      e.preventDefault();
+      showSlide(dx < 0 ? 1 : -1);
+    }
+    swipeStart = null;
+  };
+  phone.onclick = () => {
+    const img = zoom.querySelector('img');
+    img.src = slides[current].src;
+    img.alt = slides[current].alt;
+    zoom.showModal();
+    zoom.querySelector('.panel').scrollTop = 0;
+  };
+  zoom.onclick = () => zoom.close();
+
   const sheet = document.getElementById('sheet');
   const body = sheet.querySelector('.body');
   const ids = ['photo-cleaner','aether','trendframe','project-ledger'];
