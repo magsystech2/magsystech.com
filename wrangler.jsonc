@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "magsys",
+  "compatibility_date": "2026-12-16",
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "site",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "magsystech.com", "custom_domain": true },
+    { "pattern": "www.magsystech.com", "custom_domain": true }
+  ]
+}

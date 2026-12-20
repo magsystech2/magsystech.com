@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MagSys: Photo Cleaner, Aether, TrendFrame, Project Ledger</title>
+<meta name="description" content="Photo Cleaner for iPhone: keep the best, clear the rest. Aether for Mac: nothing moves until you say so. Plus TrendFrame and Project Ledger.">
+<link rel="canonical" href="https://magsystech.com/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MagSys">
+<meta property="og:title" content="MagSys">
+<meta property="og:description" content="Photo Cleaner for iPhone, Aether for Mac, TrendFrame and Project Ledger.">
+<meta property="og:url" content="https://magsystech.com/">
+<meta property="og:image" content="https://magsystech.com/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","name":"MagSys","url":"https://magsystech.com/","sameAs":["https://github.com/magsystech2"]},
+ {"@type":"SoftwareApplication","name":"Photo Cleaner","operatingSystem":"iOS","applicationCategory":"PhotographyApplication","url":"https://apps.apple.com/app/id6843797265","description":"Private cleaner for duplicates, similar shots, blurry photos, screenshots, and big videos."},
+ {"@type":"SoftwareApplication","name":"Aether","operatingSystem":"macOS 14+","applicationCategory":"UtilitiesApplication","softwareVersion":"0.1","fileSize":"6 MB","downloadUrl":"https://github.com/magsystech2/aether-download/releases/download/v0.1/Aether-0.1.dmg"}
+]}
+</script>
+<style>
+:root{
+  --page:#f5f5f7; --ink:#1d1d1f; --muted:#6e6e73; --link:#0066cc; --line:#d2d2d7;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --ease:cubic-bezier(.28,.11,.32,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.47 var(--font);letter-spacing:-.022em;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid #0071e3;outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:8px;background:#fff;padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:50;height:44px;background:rgba(22,22,23,.8);
+  backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+.nav .in{max-width:1024px;height:100%;margin:0 auto;padding:0 22px;display:flex;align-items:center;gap:8px}
+.nav a{color:rgba(255,255,255,.8);font-size:12px;letter-spacing:-.01em;white-space:nowrap;transition:color .2s}
+.nav a:hover{color:#fff;text-decoration:none}
+.nav .brand{font-size:15px;font-weight:600;color:#f5f5f7;margin-right:auto;display:flex;align-items:center;gap:8px}
+.nav .brand svg{width:18px;height:18px}
+.nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0}
+@media (max-width:640px){.nav ul{gap:16px}.nav .brand span{display:none}}
+@media (max-width:420px){.nav ul li:nth-child(4){display:none}}
+
+/* Shared type */
+.eyebrow{font-size:14px;font-weight:600;letter-spacing:-.01em;margin:0 0 6px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:#30d158}
+.eyebrow .dot.amber{background:#ff9f0a}
+.eyebrow .dot.blue{background:#0a84ff}
+.cta{display:flex;justify-content:center;align-items:center;gap:30px;flex-wrap:wrap;margin-top:16px;font-size:17px;font-weight:400}
+.cta a::after{content:"";display:inline-block;width:.42em;height:.42em;border:solid currentColor;border-width:1.6px 1.6px 0 0;
+  transform:translateY(-.12em) rotate(45deg);margin-left:.28em}
+.icon{width:72px;height:72px;border-radius:22.5%;margin:0 auto 18px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;text-align:center;margin-bottom:12px;
+  background:radial-gradient(120% 80% at 50% 100%,#d8f1e9 0%,rgba(216,241,233,0) 60%),linear-gradient(180deg,#fff 0%,#eaf4fb 100%)}
+.hero .copy{padding:64px 20px 0;position:relative;z-index:2}
+.hero h1{font-size:clamp(48px,7.4vw,80px);line-height:1.05;font-weight:600;letter-spacing:-.03em;margin:0}
+.hero .tag{font-size:clamp(24px,3.2vw,32px);line-height:1.15;font-weight:500;letter-spacing:-.02em;margin:10px 0 0}
+.hero .sub{color:var(--muted);max-width:600px;margin:16px auto 0}
+.hero .shot{width:min(380px,74vw);margin:44px auto 0;filter:drop-shadow(0 30px 50px rgba(30,60,80,.22));
+  transform:translateY(40px);opacity:0;transition:transform 1.2s var(--ease),opacity 1.2s var(--ease)}
+.loaded .hero .shot{transform:none;opacity:1}
+.hero .shot img{border-radius:0;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+
+/* Grid */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px}
+.tile{position:relative;overflow:hidden;background:#fff;min-height:620px;text-align:center;padding:56px 28px 0;display:flex;flex-direction:column}
+.tile h2{font-size:clamp(36px,4.2vw,48px);line-height:1.08;font-weight:600;letter-spacing:-.025em;margin:0}
+.tile .tag{font-size:clamp(19px,2vw,24px);line-height:1.2;margin:6px 0 0;letter-spacing:-.015em}
+.tile .art{margin-top:auto;padding-top:40px}
+.tile.wide{grid-column:1/-1;min-height:520px}
+.dark{background:#000;color:#f5f5f7}
+.dark .eyebrow{color:#a1a1a6}
+.dark a{color:#2997ff}
+
+/* Aether art */
+.aether .art{margin-right:-28px;margin-left:12%;}
+.aether .art img{border-radius:14px 0 0 0;box-shadow:0 -10px 60px rgba(41,151,255,.18);border:1px solid rgba(255,255,255,.08)}
+
+/* TrendFrame art: a 9:16 frame whose image slowly moves (one photo, one motion) */
+.trend{background:linear-gradient(180deg,#fff 0%,#fbf3ff 100%)}
+.frame{position:relative;width:190px;aspect-ratio:9/16;margin:0 auto -20px;border-radius:26px;overflow:hidden;
+  box-shadow:0 0 0 8px #1d1d1f,0 30px 60px rgba(80,40,120,.25)}
+.frame .scene{position:absolute;inset:-20%;
+  background:
+    radial-gradient(circle at 70% 28%,#fff6c9 0 7%,rgba(255,246,201,0) 8%),
+    radial-gradient(120% 60% at 50% 100%,#3b1d5e 0 40%,rgba(59,29,94,0) 41%),
+    radial-gradient(90% 50% at 20% 105%,#5a2a7a 0 45%,rgba(90,42,122,0) 46%),
+    linear-gradient(180deg,#ff9a8b 0%,#ff6a88 40%,#ff99ac 70%,#fcb69f 100%);
+  animation:kb 9s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.18) translate(-6%,4%)}}
+.frame .badge{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.45);color:#fff;font-size:11px;font-weight:600;
+  padding:4px 8px;border-radius:999px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);letter-spacing:0}
+
+/* Ledger art: three partners, one house */
+.ledger{background:linear-gradient(180deg,#fff 0%,#f2f7f2 100%)}
+.ledger .art svg{width:min(520px,90%);height:auto;margin:0 auto -4px}
+
+/* Product sheet (Learn more) */
+.sheet{border:0;padding:0;background:transparent;max-width:min(760px,calc(100vw - 24px));width:100%;max-height:calc(100dvh - 48px);overflow:visible}
+.sheet::backdrop{background:rgba(0,0,0,.48);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.sheet[open]{animation:sheetIn .45s var(--ease)}
+.sheet[open]::backdrop{animation:fade .3s ease}
+@keyframes sheetIn{from{opacity:0;transform:translateY(30px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}}
+.sheet .card{position:relative;background:#fff;border-radius:28px;padding:56px 56px 48px;max-height:calc(100dvh - 48px);overflow:auto;overscroll-behavior:contain}
+.sheet .close{position:absolute;top:18px;right:18px;width:36px;height:36px;border-radius:50%;border:0;background:#e8e8ed;color:#1d1d1f;cursor:pointer;
+  display:grid;place-items:center;font:inherit}
+.sheet .close:hover{background:#dcdce1}
+.sheet .close svg{width:14px;height:14px}
+
+.product .head{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.product .head .icon{margin:0;width:64px;height:64px}
+.product .mono{width:64px;height:64px;border-radius:22.5%;display:grid;place-items:center;color:#fff;flex:none}
+.product .mono svg{width:30px;height:30px}
+.product h3{font-size:32px;line-height:1.1;font-weight:600;letter-spacing:-.025em;margin:0}
+.product .meta{font-size:14px;color:var(--muted);margin:4px 0 0}
+.product .lede{font-size:28px;line-height:1.14;font-weight:600;letter-spacing:-.02em;margin:0 0 14px}
+.product p{margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:20px 0 26px}
+.chips li{background:#f5f5f7;border-radius:999px;padding:7px 14px;font-size:14px;letter-spacing:-.01em}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;background:#0071e3;color:#fff;border-radius:999px;padding:11px 22px;font-size:17px;transition:background .2s}
+.btn:hover{background:#0077ed;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--link);border:1px solid var(--link)}
+.btn.ghost:hover{background:rgba(0,102,204,.06)}
+
+/* No-JS: product details shown inline at the bottom */
+.catalog{max-width:820px;margin:12px auto 0;padding:0 12px}
+.catalog .product{background:#fff;padding:44px 40px;margin-bottom:12px;border-radius:0;scroll-margin-top:56px}
+.js .catalog{display:none}
+
+/* Reveal on scroll */
+.js .reveal{opacity:0;transform:translateY(32px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* Footer */
+footer{max-width:1024px;margin:0 auto;padding:36px 22px 48px;font-size:12px;line-height:1.33;color:var(--muted);letter-spacing:-.01em}
+footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);padding-top:16px}
+footer nav{display:flex;gap:0;flex-wrap:wrap}
+footer nav a{color:#424245;padding:0 10px;border-left:1px solid var(--line)}
+footer nav a:first-child{border-left:0;padding-left:0}
+
+@media (max-width:734px){
+  .grid{grid-template-columns:1fr}
+  .tile{min-height:560px;padding-top:48px}
+  .hero .copy{padding-top:48px}
+  .sheet{max-width:100vw;margin:auto 0 0;max-height:92dvh}
+  .sheet .card{border-radius:24px 24px 0 0;padding:52px 24px 36px;max-height:92dvh}
+  .product .lede{font-size:24px}
+  .catalog .product{padding:36px 22px}
+  .aether .art{margin-left:8%}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal,.hero .shot{opacity:1;transform:none}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="in">
+    <a class="brand" href="/" aria-label="MagSys home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#f5f5f7"/><path d="M6 17V7.5l6 6 6-6V17" fill="none" stroke="#1d1d1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>MagSys</span>
+    </a>
+    <nav aria-label="Products">
+      <ul>
+        <li><a href="#photo-cleaner" data-open="photo-cleaner">Photo Cleaner</a></li>
+        <li><a href="#aether" data-open="aether">Aether</a></li>
+        <li><a href="#trendframe" data-open="trendframe">TrendFrame</a></li>
+        <li><a href="#project-ledger" data-open="project-ledger">Project Ledger</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="h-pc">
+    <div class="copy">
+      <img class="icon" src="/img/pc-icon.png" width="72" height="72" alt="">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>iPhone · On the App Store</p>
+      <h1 id="h-pc">Photo Cleaner</h1>
+      <p class="tag">Keep the best, clear the rest.</p>
+      <p class="sub">Private cleaner for duplicates, similar shots, blurry photos, screenshots, and big videos.</p>
+      <div class="cta">
+        <a href="#photo-cleaner" data-open="photo-cleaner">Learn more</a>
+        <a href="https://apps.apple.com/app/id6843797265">Get it on the App Store</a>
+      </div>
+    </div>
+    <div class="shot">
+      <img src="/img/pc-phone.jpg" width="644" height="1165" alt="Photo Cleaner's Cleanup screen on iPhone: estimated savings, with Duplicates, Similar shots, Screenshots and Blurry photos listed by size." fetchpriority="high">
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="tile dark aether reveal" aria-labelledby="h-ae">
+      <img class="icon" src="/img/aether-icon.png" width="72" height="72" alt="" loading="lazy">
+      <p class="eyebrow"><span class="dot amber" aria-hidden="true"></span>Mac · Test build 0.1</p>
+      <h2 id="h-ae">Aether</h2>
+      <p class="tag">Nothing moves until you say so.</p>
+      <div class="cta">
+        <a href="#aether" data-open="aether">Learn more</a>
+        <a href="https://github.com/magsystech2/aether-download/releases/download/v0.1/Aether-0.1.dmg">Download</a>
+      </div>
+      <div class="art">
+        <img src="/img/aether-dark.jpg" width="1600" height="841" loading="lazy" alt="Aether's dashboard on a Mac: free space, space ready to review, and a map of where the space goes.">
+      </div>
+    </section>
+
+    <section class="tile trend reveal" aria-labelledby="h-tf">
+      <div class="mono icon" style="background:linear-gradient(135deg,#ff6a88,#7b3fe4);display:grid;place-items:center" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 9.5v5l4-2.5z" fill="#fff" stroke="none"/></svg>
+      </div>
+      <p class="eyebrow"><span class="dot blue" aria-hidden="true"></span>iPhone · In the works</p>
+      <h2 id="h-tf">TrendFrame</h2>
+      <p class="tag">One photo. One motion.</p>
+      <div class="cta">
+        <a href="#trendframe" data-open="trendframe">Learn more</a>
+        <a href="https://github.com/magsystech2/TrendFrame">Source</a>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="frame"><div class="scene"></div><span class="badge">9:16</span></div>
+      </div>
+    </section>
+
+    <section class="tile wide ledger reveal" aria-labelledby="h-pl">
+      <div class="mono icon" style="background:linear-gradient(135deg,#34c759,#0a7a3a);display:grid;place-items:center" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M9.5 14h5M9.5 17h5"/></svg>
+      </div>
+      <p class="eyebrow">iPhone, Mac, and web</p>
+      <h2 id="h-pl">Project Ledger</h2>
+      <p class="tag">Every house. Every receipt. Every partner.</p>
+      <div class="cta">
+        <a href="#project-ledger" data-open="project-ledger">Learn more</a>
+        <a href="https://github.com/magsystech2/Property-Manager">Source</a>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 520 170">
+          <defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#34c759" stop-opacity=".18"/><stop offset="1" stop-color="#34c759" stop-opacity="0"/></linearGradient></defs>
+          <path d="M150 170V92l110-72 110 72v78" fill="url(#g)" stroke="#1d1d1f" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="235" y="112" width="50" height="58" rx="4" fill="none" stroke="#1d1d1f" stroke-width="3"/>
+          <g fill="#fff" stroke="#1d1d1f" stroke-width="3">
+            <circle cx="60" cy="120" r="26"/><circle cx="460" cy="120" r="26"/><circle cx="260" cy="66" r="18"/>
+          </g>
+          <g fill="#34c759"><circle cx="60" cy="120" r="9"/><circle cx="460" cy="120" r="9"/><circle cx="260" cy="66" r="6"/></g>
+          <path d="M86 120h50M384 120h50" stroke="#1d1d1f" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </section>
+  </div>
+
+  <!-- Product details. With JavaScript they open in a sheet on this page; without it they show here. -->
+  <div class="catalog">
+    <article class="product" id="photo-cleaner">
+      <div class="head">
+        <img class="icon" src="/img/pc-icon.png" width="64" height="64" alt="" loading="lazy">
+        <div><h3>Photo Cleaner</h3><p class="meta">iPhone · On the App Store · Formerly Bestframe</p></div>
+      </div>
+      <p class="lede">Keep the best, clear the rest.</p>
+      <p>Private cleaner for duplicates, similar shots, blurry photos, screenshots, and big videos. Suggests the best shot and shows everything before delete.</p>
+      <ul class="chips"><li>Duplicates</li><li>Similar shots</li><li>Blurry photos</li><li>Screenshots</li><li>Big videos</li></ul>
+      <div class="actions">
+        <a class="btn" href="https://apps.apple.com/app/id6843797265">Get it on the App Store</a>
+        <a class="btn ghost" href="https://magsystech2.github.io/bestframe/">Privacy and support</a>
+      </div>
+    </article>
+
+    <article class="product" id="aether">
+      <div class="head">
+        <img class="icon" src="/img/aether-icon.png" width="64" height="64" alt="" loading="lazy">
+        <div><h3>Aether</h3><p class="meta">Mac · Test build 0.1</p></div>
+      </div>
+      <p class="lede">Nothing moves until you say so.</p>
+      <p>Shows duplicate and similar photos, large and old files, installers, caches, and app leftovers. Offline, no account.</p>
+      <ul class="chips"><li>macOS 14+</li><li>Apple silicon and Intel</li><li>Notarized</li><li>6 MB</li></ul>
+      <div class="actions">
+        <a class="btn" href="https://github.com/magsystech2/aether-download/releases/download/v0.1/Aether-0.1.dmg">Download Aether 0.1</a>
+        <a class="btn ghost" href="https://github.com/magsystech2/aether-download">Notes</a>
+      </div>
+    </article>
+
+    <article class="product" id="trendframe">
+      <div class="head">
+        <div class="mono" style="background:linear-gradient(135deg,#ff6a88,#7b3fe4)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 9.5v5l4-2.5z" fill="#fff" stroke="none"/></svg></div>
+        <div><h3>TrendFrame</h3><p class="meta">iPhone · In the works</p></div>
+      </div>
+      <p class="lede">One photo. One motion.</p>
+      <p>Turns a still into a 9:16 clip on device.</p>
+      <ul class="chips"><li>21 templates</li><li>1080×1920</li><li>Colorize and restore</li><li>No network for the core</li></ul>
+      <div class="actions">
+        <a class="btn ghost" href="https://github.com/magsystech2/TrendFrame">Source</a>
+      </div>
+    </article>
+
+    <article class="product" id="project-ledger">
+      <div class="head">
+        <div class="mono" style="background:linear-gradient(135deg,#34c759,#0a7a3a)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M9.5 14h5M9.5 17h5"/></svg></div>
+        <div><h3>Project Ledger</h3><p class="meta">iPhone, Mac, and web · For a three-partner house-flipping LLC</p></div>
+      </div>
+      <p class="lede">Every house. Every receipt. Every partner.</p>
+      <p>Budgets, receipts, commitments, partner balances, optional second approval. Private.</p>
+      <ul class="chips"><li>Budgets</li><li>Receipts</li><li>Commitments</li><li>Partner balances</li><li>Optional second approval</li></ul>
+      <div class="actions">
+        <a class="btn ghost" href="https://github.com/magsystech2/Property-Manager">Source</a>
+      </div>
+    </article>
+  </div>
+</main>
+
+<dialog class="sheet" id="sheet" aria-label="Product details">
+  <div class="card">
+    <button class="close" type="button" aria-label="Close">
+      <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1 1 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="body product"></div>
+  </div>
+</dialog>
+
+<footer>
+  <div class="row">
+    <span>Copyright © 2026 MagSys.</span>
+    <nav aria-label="Footer">
+      <a href="https://magsystech2.github.io/bestframe/">Photo Cleaner Privacy</a>
+      <a href="https://github.com/magsystech2">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const sheet = document.getElementById('sheet');
+  const body = sheet.querySelector('.body');
+  const ids = ['photo-cleaner','aether','trendframe','project-ledger'];
+  let opener = null;
+
+  function setHash(h) { history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); }
+  function open(id) {
+    const src = document.getElementById(id);
+    if (!src || !sheet.showModal) return false;
+    body.innerHTML = src.innerHTML;
+    body.querySelectorAll('[loading]').forEach(i => i.removeAttribute('loading'));
+    sheet.setAttribute('aria-label', src.querySelector('h3').textContent);
+    if (!sheet.open) sheet.showModal();
+    sheet.querySelector('.card').scrollTop = 0;
+    setHash(id);
+    return true;
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-open]');
+    if (a && open(a.dataset.open)) { e.preventDefault(); opener = a; }
+  });
+  sheet.querySelector('.close').addEventListener('click', () => sheet.close());
+  sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
+  sheet.addEventListener('close', () => { setHash(''); if (opener) opener.focus(); opener = null; });
+  window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if (ids.includes(id)) open(id); });
+  const start = location.hash.slice(1);
+  if (ids.includes(start)) open(start);
+
+  // Reveal tiles as they scroll in
+  const io = 'IntersectionObserver' in window && new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+  }), {rootMargin: '0px 0px -10% 0px'});
+  document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+  requestAnimationFrame(() => document.documentElement.classList.add('loaded'));
+})();
+</script>
+</body>
+</html>

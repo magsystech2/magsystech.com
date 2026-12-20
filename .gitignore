@@ -1,0 +1,7 @@
+.wrangler/
+node_modules/
+.claude/
+.DS_Store
+*.bak
+index.v1.html
+tools/*.png
