@@ -5,6 +5,11 @@ The MagSys product site: Photo Cleaner, Aether, TrendFrame and Project Ledger.
 Live at https://magsystech.com, served as static assets by the Cloudflare Worker `magsys`
 (Cloudflare's current Pages platform). No build step and no server code.
 
+## Rules
+
+- No GitHub links on the site: no repository or profile links, in the pages or in the structured data
+  (owner, 2026-12-22: "do not add git repos in magsystech.com").
+
 ## Layout
 
 - `site/index.html` — the whole page (inline CSS and JS). "Learn more" opens a product sheet; `/#aether` etc. deep-link to one.
