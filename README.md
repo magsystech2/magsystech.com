@@ -9,6 +9,7 @@ Live at https://magsystech.com, served as static assets by the Cloudflare Worker
 
 - No GitHub links on the site: no repository or profile links, in the pages or in the structured data
   (owner, 2026-12-22: "do not add git repos in magsystech.com").
+- Downloads are served from the site itself (`site/downloads/`), not from GitHub releases.
 
 ## Layout
 
