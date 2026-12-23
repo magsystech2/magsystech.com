@@ -16,6 +16,8 @@ Live at https://magsystech.com, served as static assets by the Cloudflare Worker
 - `site/img/` — app icons, real app screenshots, and the share image `og.jpg`.
 - `site/_headers` — security and cache headers.
 - `site/404.html` — not-found page.
+- `site/downloads/` — files people download from the site: `Aether-0.1.dmg`, Aether's notarized test build 0.1
+  (the same file as its v0.1 GitHub release, sha256 103f2e1f…cfc7), at `/downloads/Aether-0.1.dmg`.
 - `site/photo-cleaner/` and `site/aether/` — each app's privacy policy and support page (`/photo-cleaner/privacy`,
   `/photo-cleaner/support`, `/aether/privacy`, `/aether/support`). Their `index.html` forwards to the app's sheet.
   App Store Connect and the apps link here. Photo Cleaner's pages are made in its own repository
