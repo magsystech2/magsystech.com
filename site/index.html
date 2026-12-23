@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MagSys: Photo Cleaner, Aether, PhotoVault, Thali, TrendFrame, Project Ledger</title>
-<meta name="description" content="Photo Cleaner for iPhone and iPad: find duplicates, blurry shots, and large videos, and review every suggestion before you delete. Aether for Mac: find large files and duplicates. PhotoVault for iPhone: keep private photos encrypted behind a pattern lock. Coming soon: Thali. Plus TrendFrame and Project Ledger.">
+<title>MagSys: Photo Cleaner, Aether, AlbumVault Pro, Thali, TrendFrame, Project Ledger</title>
+<meta name="description" content="Photo Cleaner for iPhone and iPad: find duplicates, blurry shots, and large videos, and review every suggestion before you delete. Aether for Mac: find large files and duplicates. AlbumVault Pro (PhotoVault) for iPhone: private photos and videos, encrypted and opened with a pattern. Coming soon: Thali. Plus TrendFrame and Project Ledger.">
 <link rel="canonical" href="https://magsystech.com/">
 <meta name="theme-color" content="#f9fcff">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MagSys">
 <meta property="og:title" content="MagSys">
-<meta property="og:description" content="Photo Cleaner for iPhone and iPad, Aether for Mac, PhotoVault for iPhone, Thali (coming soon), TrendFrame and Project Ledger.">
+<meta property="og:description" content="Photo Cleaner for iPhone and iPad, Aether for Mac, AlbumVault Pro (PhotoVault) for iPhone, Thali (coming soon), TrendFrame and Project Ledger.">
 <meta property="og:url" content="https://magsystech.com/">
 <meta property="og:image" content="https://magsystech.com/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,7 +20,7 @@
  {"@type":"Organization","name":"MagSys","url":"https://magsystech.com/","sameAs":["https://github.com/magsystech2"]},
  {"@type":"SoftwareApplication","name":"Photo Cleaner","operatingSystem":"iOS","applicationCategory":"PhotographyApplication","url":"https://apps.apple.com/app/id6843797265","description":"Private cleaner for duplicates, similar shots, blurry photos, screenshots, and big videos."},
  {"@type":"SoftwareApplication","name":"Aether","operatingSystem":"macOS 14+","applicationCategory":"UtilitiesApplication","softwareVersion":"0.1","fileSize":"6 MB","downloadUrl":"https://github.com/magsystech2/aether-download/releases/download/v0.1/Aether-0.1.dmg"},
- {"@type":"SoftwareApplication","name":"AlbumVault Pro","alternateName":"PhotoVault","operatingSystem":"iOS","applicationCategory":"PhotographyApplication","url":"https://apps.apple.com/app/id6850434224","description":"Keep private photos encrypted on your iPhone, behind a pattern lock."}
+ {"@type":"SoftwareApplication","name":"AlbumVault Pro","alternateName":"PhotoVault","operatingSystem":"iOS","applicationCategory":"PhotographyApplication","url":"https://apps.apple.com/app/id6850434224","description":"Private photos and videos, encrypted on your iPhone and opened with a pattern you draw."}
 ]}
 </script>
 <style>
@@ -84,9 +84,21 @@ a:hover{text-decoration:underline}
 .ledger{background:linear-gradient(180deg,#fff 0%,#f2f7f2 100%)}
 .ledger .art svg{width:min(520px,90%);height:auto;margin:0 auto -4px}
 
-/* PhotoVault art: a pattern lock */
-.vault{background:linear-gradient(180deg,#fff 0%,#f1f1fd 100%)}
-.vault .art svg{width:min(240px,62%);height:auto;margin:0 auto 56px}
+/* AlbumVault Pro (PhotoVault): real screens from the app */
+.vault{background:linear-gradient(180deg,#fff 0%,#e9f0fb 100%)}
+.vault .aka{font-size:15px;color:var(--muted);margin:6px 0 0;letter-spacing:-.01em}
+.vault .art{padding-top:44px}
+.vault .phones{display:flex;justify-content:center;align-items:flex-start;gap:clamp(16px,3vw,30px);width:min(100%,500px);margin:0 auto -14%}
+.vault .phone{width:45%;flex:none;cursor:default}
+.vault .phone + .phone{margin-top:28px}
+.store-badge{display:inline-flex;border-radius:9px;line-height:0}
+.store-badge img{display:block;height:48px;width:auto}
+.cta .store-badge::after{display:none}
+.shots{display:flex;gap:14px;list-style:none;margin:22px -6px;padding:6px 6px 12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.shots::-webkit-scrollbar{display:none}
+.shots li{flex:0 0 max(116px,calc((100% - 56px)/5));scroll-snap-align:start;font-size:13px;line-height:1.25;color:var(--muted);text-align:center}
+.shots .phone{margin-bottom:10px;cursor:default;box-shadow:0 0 0 1px #555d64,0 0 0 2px #b0b9be,0 8px 16px #102b4030}
+.shots .phone:before,.shots .phone:after{display:none}
 
 /* Thali art: a thali seen from above */
 .thali{background:linear-gradient(180deg,#fff 0%,#fff4e6 100%)}
@@ -232,7 +244,7 @@ html:not(.js) .controls{display:none}
       <ul id="apps">
         <li><a href="#photo-cleaner" data-open="photo-cleaner">Photo Cleaner</a></li>
         <li><a href="#aether" data-open="aether">Aether</a></li>
-        <li><a href="#photovault" data-open="photovault">PhotoVault</a></li>
+        <li><a href="#photovault" data-open="photovault">AlbumVault Pro</a></li>
         <li><a href="#thali" data-open="thali">Thali</a></li>
         <li><a href="#trendframe" data-open="trendframe">TrendFrame</a></li>
         <li><a href="#project-ledger" data-open="project-ledger">Project Ledger</a></li>
@@ -286,23 +298,20 @@ html:not(.js) .controls{display:none}
     </section>
 
     <section class="tile vault reveal" aria-labelledby="h-pv">
-      <div class="mono icon" style="background:linear-gradient(135deg,#5e5ce6,#1f2a6e);display:grid;place-items:center" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><circle cx="12" cy="15.5" r="1.3" fill="#fff" stroke="none"/></svg>
-      </div>
+      <img class="icon" src="/img/pv-icon-2.png" width="72" height="72" alt="" loading="lazy">
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span>iPhone · On the App Store</p>
-      <h2 id="h-pv">PhotoVault</h2>
-      <p class="tag">Keep private photos encrypted on your iPhone, behind a pattern lock.</p>
+      <h2 id="h-pv">AlbumVault Pro</h2>
+      <p class="aka">Shown as PhotoVault on your iPhone</p>
+      <p class="tag">Private photos and videos, encrypted on your iPhone. Your pattern is the&nbsp;key.</p>
       <div class="cta">
-        <a href="#photovault" data-open="photovault">Learn more</a>
-        <a href="https://apps.apple.com/app/id6850434224">View on the App Store</a>
-        <a href="https://magsystech2.github.io/photovault-site/">How-to guides</a>
+        <a class="store-badge" href="https://apps.apple.com/app/id6850434224"><img src="/photo-cleaner/app-store-badge.svg" width="144" height="48" alt="Download AlbumVault Pro on the App Store"></a>
+        <a href="https://magsystech2.github.io/photovault-site/">How‑to guides</a>
       </div>
-      <div class="art" aria-hidden="true">
-        <svg viewBox="0 0 300 300">
-          <g fill="#5e5ce6" fill-opacity=".14"><circle cx="60" cy="60" r="26"/><circle cx="150" cy="60" r="26"/><circle cx="240" cy="60" r="26"/><circle cx="150" cy="150" r="26"/><circle cx="60" cy="240" r="26"/><circle cx="150" cy="240" r="26"/><circle cx="240" cy="240" r="26"/></g>
-          <path d="M60 60H240L60 240H240" fill="none" stroke="#5e5ce6" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-          <g fill="#1d1d1f"><circle cx="60" cy="60" r="9"/><circle cx="150" cy="60" r="9"/><circle cx="240" cy="60" r="9"/><circle cx="60" cy="150" r="9"/><circle cx="150" cy="150" r="9"/><circle cx="240" cy="150" r="9"/><circle cx="60" cy="240" r="9"/><circle cx="150" cy="240" r="9"/><circle cx="240" cy="240" r="9"/></g>
-        </svg>
+      <div class="art">
+        <div class="phones">
+          <div class="phone"><img src="/img/pv-vault.jpg" width="540" height="1174" loading="lazy" alt="AlbumVault Pro on an iPhone: a vault named Family, a grid of photos, all 27 items backed up and encrypted."></div>
+          <div class="phone"><img src="/img/pv-pattern.jpg" width="540" height="1174" loading="lazy" alt="The unlock screen: a pattern drawn on the 5 by 5 grid of dots. Each pattern opens its own vault."></div>
+        </div>
       </div>
     </section>
 
@@ -409,16 +418,23 @@ html:not(.js) .controls{display:none}
 
     <article class="product" id="photovault">
       <div class="head">
-        <div class="mono" style="background:linear-gradient(135deg,#5e5ce6,#1f2a6e)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><circle cx="12" cy="15.5" r="1.3" fill="#fff" stroke="none"/></svg></div>
-        <div><h3>PhotoVault</h3><p class="meta">iPhone · On the App Store as AlbumVault&nbsp;Pro</p></div>
+        <img class="icon" src="/img/pv-icon-2.png" width="64" height="64" alt="" loading="lazy">
+        <div><h3>AlbumVault Pro</h3><p class="meta">iPhone · On the App Store · Shown as PhotoVault on your iPhone</p></div>
       </div>
-      <p class="lede">Keep private photos encrypted on your iPhone, behind a pattern lock.</p>
-      <p>Encrypts your photos on the device. Keep several vaults, including a decoy vault, and change the app's icon and Home Screen name in one tap.</p>
-      <p>Encrypted iCloud backup and restore, search by the text in your photos, and move photos back to the Photos app. Free for up to 200 photos; Pro is a yearly subscription or a one‑time Lifetime purchase.</p>
-      <ul class="chips"><li>Pattern lock</li><li>Several vaults</li><li>Decoy vault</li><li>Icon disguise</li><li>Encrypted iCloud backup</li><li>Search text in photos</li></ul>
+      <p class="lede">Private photos and videos, encrypted on your iPhone.</p>
+      <p>Every photo, video, note and file is encrypted on your iPhone with AES‑256‑GCM, and opens with a pattern you draw on a 5×5 grid. Each pattern opens its own vault, so you can keep a decoy vault too.</p>
+      <ul class="shots" aria-label="Screens from the app">
+        <li><div class="phone"><img src="/img/pv-vault.jpg" width="540" height="1174" loading="lazy" alt="A vault named Family: a grid of photos, all 27 items backed up and encrypted."></div>Not just hidden. Encrypted.</li>
+        <li><div class="phone"><img src="/img/pv-pattern.jpg" width="540" height="1174" loading="lazy" alt="The unlock screen: a pattern drawn on the 5 by 5 grid of dots."></div>Your pattern is the&nbsp;key</li>
+        <li><div class="phone"><img src="/img/pv-backup.jpg" width="540" height="1174" loading="lazy" alt="Backup and Recovery: encrypted backup to iCloud is on, and all 27 items are backed up."></div>Backed up, still&nbsp;encrypted</li>
+        <li><div class="phone"><img src="/img/pv-search.jpg" width="540" height="1174" loading="lazy" alt="Searching for “Pass” finds photos of a passport and of passes by their text."></div>Find a photo by its&nbsp;text</li>
+        <li><div class="phone"><img src="/img/pv-disguise.jpg" width="540" height="1174" loading="lazy" alt="The App Icon picker: Notes is selected; Calculator, Weather and other icons are Pro."></div>Hide the app&nbsp;itself</li>
+      </ul>
+      <p>Make the app look like Notes, or with Pro a calculator, weather and more, and give it a different Home Screen name in one tap. Back up to your own iCloud, still encrypted, and restore with a 9‑word recovery phrase. Search the text in your photos: it's read on your iPhone.</p>
+      <p>Free for up to 200 photos and 20 videos. Pro removes the limits: yearly, or a one‑time lifetime purchase. No ads, no tracking.</p>
       <div class="actions">
-        <a class="btn" href="https://apps.apple.com/app/id6850434224">Get it on the App Store</a>
-        <a class="btn ghost" href="https://magsystech2.github.io/photovault-site/">How-to guides</a>
+        <a class="store-badge" href="https://apps.apple.com/app/id6850434224"><img src="/photo-cleaner/app-store-badge.svg" width="144" height="48" alt="Download AlbumVault Pro on the App Store"></a>
+        <a class="btn ghost" href="https://magsystech2.github.io/photovault-site/">How‑to guides</a>
       </div>
     </article>
 
