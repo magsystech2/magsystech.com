@@ -94,6 +94,7 @@ a:hover{text-decoration:underline}
 .store-badge{display:inline-flex;border-radius:9px;line-height:0}
 .store-badge img{display:block;height:48px;width:auto}
 .cta .store-badge::after{display:none}
+.actions .store-badge{margin:2px 4px 2px 0}
 .shots{display:flex;gap:14px;list-style:none;margin:22px -6px;padding:6px 6px 12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .shots::-webkit-scrollbar{display:none}
 .shots li{flex:0 0 max(116px,calc((100% - 56px)/5));scroll-snap-align:start;font-size:13px;line-height:1.25;color:var(--muted);text-align:center}
@@ -184,8 +185,6 @@ footer nav a:first-child{border-left:0;padding-left:0}
 .hero h1{margin:0;font-weight:600;line-height:1.05;font-size:min(6.7vw,84px);letter-spacing:-.055em}
 .hero .sub{margin:20px 0 30px;max-width:435px;font-size:19px;color:#36556a}
 .hero .cta{--link:#004fa8;justify-content:start;gap:24px;font-weight:500}
-.hero .cta .store{background:#006e65;color:white;padding:14px 22px;border-radius:30px}
-.hero .cta .store:after{display:none}
 
 @media(max-width:800px){
 html:not(.js) .nav{height:auto;position:static}
@@ -203,7 +202,6 @@ html:not(.js) .nav .in,html:not(.js) .nav ul{flex-wrap:wrap;gap:12px;padding:10p
 .hero .sub{font-size:16px;margin:14px auto 22px;max-width:350px}
 .hero .tag{font-size:21px}
 .hero .cta{font-size:15px}
-.hero .cta .store{padding:13px 16px}
 }
 .tour{position:relative;width:clamp(248px,min(32vw,35vh),304px);margin:0;min-width:0}
 .phone{position:relative;border-radius:17% / 8%;background:#090c10;padding:2.25%;box-shadow:0 0 0 1px #555d64,0 0 0 2px #b0b9be,0 0 0 3px #26323a,0 22px 38px #102b4040;touch-action:pan-y}
@@ -260,7 +258,7 @@ html:not(.js) .controls{display:none}
       <p class="tag">Keep the best, clear the rest.</p>
       <p class="sub">Find duplicates, blurry shots, and large videos. Review every suggestion before you delete.</p>
       <div class="cta">
-        <a class="store" href="https://apps.apple.com/app/id6843797265">View on the App Store</a>
+        <a class="store-badge" href="https://apps.apple.com/app/id6843797265"><img src="/photo-cleaner/app-store-badge.svg" width="144" height="48" alt="Download Photo Cleaner on the App Store"></a>
         <a href="#photo-cleaner" data-open="photo-cleaner">Learn more</a>
       </div>
     </div>
@@ -393,7 +391,7 @@ html:not(.js) .controls{display:none}
       <p><strong>New in 2.1:</strong> full screen on iPad, in portrait and landscape. Pro Yearly now starts with a 7‑day free trial for new subscribers.</p>
       <ul class="chips"><li>Duplicates</li><li>Similar shots</li><li>Blurry photos</li><li>Screenshots</li><li>Big videos</li><li>Receipts</li></ul>
       <div class="actions">
-        <a class="btn" href="https://apps.apple.com/app/id6843797265">Get it on the App Store</a>
+        <a class="store-badge" href="https://apps.apple.com/app/id6843797265"><img src="/photo-cleaner/app-store-badge.svg" width="144" height="48" alt="Download Photo Cleaner on the App Store"></a>
         <a class="btn ghost" href="/photo-cleaner/support">Privacy and support</a>
       </div>
     </article>
