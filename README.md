@@ -3,7 +3,7 @@
 The MagSys product site: Photo Cleaner, Aether, TrendFrame and Project Ledger.
 
 Live at https://magsystech.com, served as static assets by the Cloudflare Worker `magsys`
-(Cloudflare's current Pages platform). No build step and no server code.
+(Cloudflare's current Pages platform). No build step. The only server code is LineCut's ideas board (`worker/`).
 
 ## Rules
 
@@ -23,6 +23,8 @@ Live at https://magsystech.com, served as static assets by the Cloudflare Worker
   `/photo-cleaner/support`, `/aether/privacy`, `/aether/support`). Their `index.html` forwards to the app's sheet.
   App Store Connect and the apps link here. Photo Cleaner's pages are made in its own repository
   (`AppStore/site/`, copied here by its `tools/publish_site.sh`), Aether's in Aether's `AppStore/site/`.
+- `site/linecut/` — LineCut's privacy policy, support page and ideas board (`/linecut/feedback`).
+- `worker/` — the ideas board: `GET` and `POST /api/linecut/ideas`, `POST /api/linecut/votes`, kept in a D1 database.
 - `wrangler.jsonc` — Worker name, assets folder, and the custom domains `magsystech.com` and `www.magsystech.com`.
 - `tools/og.html` — source for `site/img/og.jpg` (render at 1200×630).
 
@@ -40,4 +42,28 @@ That server needs the `.html` endings. `npx wrangler dev` serves the pages as th
 ```bash
 npx wrangler login
 npx wrangler deploy
+```
+
+### LineCut's ideas board, first time only
+
+```bash
+npx wrangler d1 create linecut-ideas
+```
+
+Put the id it prints in `wrangler.jsonc` (`database_id`), then make the tables and deploy:
+
+```bash
+npx wrangler d1 migrations apply linecut-ideas --remote
+```
+
+### Reading new ideas
+
+New ideas are hidden (`waiting`) until you change their status to `open`, `planned`, `done` or `hidden`:
+
+```bash
+npx wrangler d1 execute linecut-ideas --remote --command "SELECT id, title, detail FROM ideas WHERE status = 'waiting'"
+```
+
+```bash
+npx wrangler d1 execute linecut-ideas --remote --command "UPDATE ideas SET status = 'open' WHERE id = 1"
 ```

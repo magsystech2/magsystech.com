@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://magsystech.com/linecut/feedback">
+<title>LineCut Ideas and Feedback</title>
+<style>
+  :root { color-scheme: light dark; --paper: #f8f5ed; --card: #fcfaf5; --ink: #1c1915; --muted: #6b6560; --line: #e2d8c4; --accent: #7a5f38; --on: #fff; }
+  @media (prefers-color-scheme: dark) { :root { --paper: #121212; --card: #1e1e1e; --ink: #f5f5f5; --muted: #a0a0a0; --line: #333; --accent: #c8aa7a; --on: #1a1a1a; } }
+  * { box-sizing: border-box; }
+  body { font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; color: var(--ink); background: var(--paper); margin: 0; }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 24px 72px; }
+  h1, h2 { font-family: "New York", ui-serif, Georgia, serif; font-weight: 500; }
+  h1 { font-size: 34px; margin: 0 0 4px; }
+  h2 { font-size: 22px; margin: 36px 0 8px; }
+  .lead, footer { color: var(--muted); }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin: 24px 0; }
+  a { color: var(--accent); }
+  footer { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 16px; font-size: 15px; }
+  form label { display: block; font-weight: 600; margin: 12px 0 4px; }
+  input, textarea, select { font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--line); border-radius: 9px; padding: 9px 12px; }
+  form input, textarea { width: 100%; }
+  textarea { resize: vertical; }
+  .soft { color: var(--muted); font-size: 15px; font-weight: 400; }
+  .trap { position: absolute; left: -9999px; }
+  button { font: inherit; font-weight: 600; min-height: 44px; border-radius: 11px; border: 0; padding: 0 20px; background: var(--accent); color: var(--on); cursor: pointer; }
+  button:disabled { opacity: .6; cursor: default; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .bar { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  ul#list { list-style: none; padding: 0; margin: 12px 0; }
+  #list li { display: flex; gap: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 10px; }
+  #list button { flex: none; width: 60px; min-height: 60px; padding: 0; background: transparent; color: var(--accent); border: 1px solid var(--line); line-height: 1.2; }
+  #list button[aria-pressed="true"] { background: var(--accent); color: var(--on); }
+  #list h3 { margin: 0; font-size: 17px; overflow-wrap: anywhere; } #list p { margin: 4px 0 0; color: var(--muted); font-size: 15px; overflow-wrap: anywhere; white-space: pre-line; }
+  .tag { display: inline-block; font-size: 13px; font-weight: 600; color: var(--accent); border: 1px solid var(--line); border-radius: 7px; padding: 1px 8px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Ideas and feedback</h1>
+<p class="lead">Tell us what would make LineCut better, or vote for what others asked for.</p>
+<form class="box" id="form">
+  <label for="title">Your idea</label>
+  <input id="title" name="title" maxlength="100" minlength="4" required placeholder="In a few words" autocomplete="off">
+  <label for="detail">More about it <span class="soft">(optional)</span></label>
+  <textarea id="detail" name="detail" maxlength="1000" rows="3" placeholder="What were you trying to do?"></textarea>
+  <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+  <p class="soft">Ideas appear here once we've read them. Please leave out names, emails and anything private.</p>
+  <button type="submit">Send idea</button>
+  <p id="said" role="status"></p>
+</form>
+<div class="bar"><h2 id="heading">What people asked for</h2>
+<label class="sort">Sort <select id="sort"><option value="votes">Most votes</option><option value="new">Newest</option></select></label></div>
+<ul id="list" aria-labelledby="heading"></ul>
+<p id="empty" class="soft" hidden></p>
+<noscript><p>This page needs JavaScript. You can also write to <a href="mailto:support@magsystech.com">support@magsystech.com</a>.</p></noscript>
+<footer><a href="/linecut/support">Support</a> · <a href="/linecut/feedback">Ideas and feedback</a> · <a href="/linecut/privacy">Privacy</a> · <a href="/">MagSys</a></footer>
+</main>
+<script>
+const $ = id => document.getElementById(id), names = { planned: 'Planned', done: 'Done' };
+let posts = [], me, mine;
+try { me = localStorage.getItem('linecut.voter'); mine = new Set(JSON.parse(localStorage.getItem('linecut.votes') || '[]')); } catch { mine = new Set(); }
+if (!me) { me = crypto.randomUUID(); try { localStorage.setItem('linecut.voter', me); } catch {} }
+const keep = () => { try { localStorage.setItem('linecut.votes', JSON.stringify([...mine])); } catch {} };
+async function call(path, body) {
+  const answer = await fetch(path, body && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const data = await answer.json().catch(() => ({}));
+  if (!answer.ok) throw new Error(data.error || 'That didn\'t work. Please try again.');
+  return data;
+}
+function show() {
+  const by = $('sort').value;
+  $('list').replaceChildren(...[...posts].sort((a, b) => by === 'new' ? b.id - a.id : b.votes - a.votes || b.id - a.id).map(post => {
+    const row = document.createElement('li'), vote = document.createElement('button'), words = document.createElement('div'), title = document.createElement('h3');
+    vote.type = 'button'; vote.textContent = '▲ ' + post.votes; vote.setAttribute('aria-pressed', mine.has(post.id));
+    vote.setAttribute('aria-label', `Vote for ${post.title}, ${post.votes} ${post.votes === 1 ? 'vote' : 'votes'}`);
+    vote.onclick = () => cast(post, vote);
+    title.textContent = post.title; words.append(title);
+    if (post.detail) { const more = document.createElement('p'); more.textContent = post.detail; words.append(more); }
+    if (names[post.status]) { const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = names[post.status]; words.append(tag); }
+    row.append(vote, words); return row;
+  }));
+  $('empty').hidden = posts.length > 0; $('empty').textContent = 'No ideas yet. Yours could be the first.';
+}
+async function cast(post, button) {
+  button.disabled = true;
+  try {
+    const on = !mine.has(post.id), now = await call('/api/linecut/votes', { post: post.id, voter: me, on });
+    post.votes = now.votes; on ? mine.add(post.id) : mine.delete(post.id); keep(); show();
+  } catch (error) { $('said').textContent = error.message; button.disabled = false; }
+}
+$('sort').onchange = show;
+$('form').onsubmit = async event => {
+  event.preventDefault();
+  const form = event.target, button = form.querySelector('button');
+  button.disabled = true; $('said').textContent = 'Sending…';
+  try { await call('/api/linecut/ideas', Object.fromEntries(new FormData(form))); form.reset(); $('said').textContent = 'Thank you. It will appear here once we\'ve read it.'; }
+  catch (error) { $('said').textContent = error.message; }
+  button.disabled = false;
+};
+call('/api/linecut/ideas').then(data => { posts = data.posts; show(); }).catch(() => { $('empty').hidden = false; $('empty').textContent = 'The list couldn\'t be loaded. Please try again later.'; });
+</script>
+</body>
+</html>
