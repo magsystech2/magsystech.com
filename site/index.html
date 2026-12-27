@@ -90,7 +90,6 @@ html{-webkit-text-size-adjust:100%;scroll-padding-top:72px;scroll-behavior:smoot
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--text);letter-spacing:-.012em;
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
-picture{display:block}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline;text-underline-offset:.18em}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
@@ -159,15 +158,7 @@ html:not(.js) .theme{display:none}
 .stage .phone{position:absolute}
 .stage .p1{left:0;bottom:0;width:31%}
 .stage .p2{right:3%;bottom:0;width:28%}
-/* Caption under the AlbumVault phone: what its animation shows. Same glass as the app list. */
 .visual{min-width:0}
-.cap{display:flex;gap:10px;align-items:flex-start;width:fit-content;max-width:100%;margin:16px 3% 0 auto;padding:11px 16px 11px 13px;
-  border-radius:18px;background:var(--shelf-bg);box-shadow:inset 0 0 0 1px var(--shelf-ring);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-size:14px;line-height:1.4;color:var(--hero-muted)}
-.cap svg{flex:none;width:16px;height:16px;margin-top:2px;fill:var(--hero-ink)}
-.cap b{display:block;font-weight:600;color:var(--hero-ink)}
-.cap .pro{display:inline-block;margin-left:4px;padding:0 7px;border-radius:7px;font:600 11.5px/18px var(--text);font-style:normal;
-  vertical-align:1px;color:var(--hero-muted);box-shadow:inset 0 0 0 1px currentColor;white-space:nowrap}
 /* Phones: a thin iPhone Pro Max edge drawn in CSS around the real screenshots, which already show their
    own Dynamic Island. iPhone 18 Pro Max (apple.com specs): 78.0 mm wide, 2868 x 1320 px at 460 ppi, so the
    screen is 72.9 mm wide and the edge is about 3.3% of the width on each side. The black edge is the
@@ -314,7 +305,6 @@ html:not(.js) .controls{display:none}
   .hero .in{grid-template-columns:minmax(0,1fr)}
   .visual{order:-1}
   .stage{max-width:520px;margin:0 auto;aspect-ratio:10/8.6}
-  .cap{margin:14px auto 0}
   .stage .win{top:0;left:3%;right:auto;width:94%}
   .stage .p1{left:7%;width:31%}
   .stage .p2{right:7%;width:31%}
@@ -416,9 +406,8 @@ html:not(.js) .controls{display:none}
         <div class="stage">
           <figure class="win"><img src="/img/aether-dark.jpg?v=2" width="1600" height="841" alt="Aether's dashboard on a Mac: the free space on the drive and the space that's ready to review."></figure>
           <div class="phone p1"><img fetchpriority="high" src="/img/01-cleanup.webp?v=3" width="990" height="2151" alt="Photo Cleaner's Cleanup screen: 9.2 GB ready to review."></div>
-          <div class="phone p2"><picture><source srcset="/img/pv-unlock.webp" type="image/webp" media="(prefers-reduced-motion: no-preference)"><img src="/img/pv-unlock.jpg" width="540" height="1174" alt="AlbumVault Pro disguised as a calculator: a pattern drawn across its keys opens the vault named Family, all 30 items backed up and encrypted."></picture></div>
+          <div class="phone p2"><img src="/img/pv-vault.jpg" width="540" height="1174" alt="AlbumVault Pro: a vault named Family, a grid of photos, all 27 items backed up and encrypted."></div>
         </div>
-        <p class="cap"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8 1.5A3.5 3.5 0 0 0 4.5 5v2H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 15h8a1.5 1.5 0 0 0 1.5-1.5v-5A1.5 1.5 0 0 0 12 7h-.5V5A3.5 3.5 0 0 0 8 1.5ZM10 7H6V5a2 2 0 1 1 4 0v2Z"/></svg><span><b>Looks like a calculator. <i class="pro">With Pro</i></b> Opens to your encrypted vault.</span></p>
       </div>
     </div>
   </section>
