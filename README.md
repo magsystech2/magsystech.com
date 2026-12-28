@@ -3,7 +3,7 @@
 The MagSys product site: Photo Cleaner, Aether, TrendFrame and Project Ledger.
 
 Live at https://magsystech.com, served as static assets by the Cloudflare Worker `magsys`
-(Cloudflare's current Pages platform). No build step. The only server code is LineCut's ideas board (`worker/`).
+(Cloudflare's current Pages platform). No build step. The only server code is the ideas boards (`worker/`).
 
 ## Rules
 
@@ -23,8 +23,10 @@ Live at https://magsystech.com, served as static assets by the Cloudflare Worker
   `/photo-cleaner/support`, `/aether/privacy`, `/aether/support`). Their `index.html` forwards to the app's sheet.
   App Store Connect and the apps link here. Photo Cleaner's pages are made in its own repository
   (`AppStore/site/`, copied here by its `tools/publish_site.sh`), Aether's in Aether's `AppStore/site/`.
-- `site/linecut/` — LineCut's privacy policy, support page and ideas board (`/linecut/feedback`).
-- `worker/` — the ideas board: `GET` and `POST /api/linecut/ideas`, `POST /api/linecut/votes`, kept in a D1 database.
+- `site/trendframe/` — TrendFrame's privacy policy, support page and ideas page. The app and App Store Connect link here.
+- `site/linecut/` — LineCut's privacy policy, support page and ideas page.
+- `worker/` — the ideas boards (`/linecut/feedback`, `/trendframe/feedback`, both with `site/ideas.js`): `GET` and `POST
+  /api/<app>/ideas`, `POST /api/<app>/votes`, kept in one D1 database. `tools/ideas.sh` shows and approves new ideas.
 - `wrangler.jsonc` — Worker name, assets folder, and the custom domains `magsystech.com` and `www.magsystech.com`.
 - `tools/og.html` — source for `site/img/og.jpg` (render at 1200×630).
 
@@ -44,26 +46,28 @@ npx wrangler login
 npx wrangler deploy
 ```
 
-### LineCut's ideas board, first time only
+### The ideas boards, first time only
 
 ```bash
-npx wrangler d1 create linecut-ideas
+npx wrangler d1 create app-ideas
 ```
 
-Put the id it prints in `wrangler.jsonc` (`database_id`), then make the tables and deploy:
+Put the id it prints in `wrangler.jsonc` (`database_id`), make the tables, then deploy:
 
 ```bash
-npx wrangler d1 migrations apply linecut-ideas --remote
+npx wrangler d1 migrations apply app-ideas --remote
 ```
 
 ### Reading new ideas
 
-New ideas are hidden (`waiting`) until you change their status to `open`, `planned`, `done` or `hidden`:
+New ideas stay hidden until someone has read them. This lists them, with their numbers:
 
 ```bash
-npx wrangler d1 execute linecut-ideas --remote --command "SELECT id, title, detail FROM ideas WHERE status = 'waiting'"
+zsh tools/ideas.sh
 ```
 
+Then show one on the page (`open`), or mark it `planned`, `done` or `hidden`:
+
 ```bash
-npx wrangler d1 execute linecut-ideas --remote --command "UPDATE ideas SET status = 'open' WHERE id = 1"
+zsh tools/ideas.sh open 1
 ```

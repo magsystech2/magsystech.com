@@ -1,4 +1,5 @@
-// LineCut's ideas board. Everything else on the site is a plain file and never reaches this code.
+// The ideas boards of LineCut and TrendFrame. Everything else on the site is a plain file and never reaches this code.
+const APPS = ['linecut', 'trendframe'];
 const json = (data, status = 200) => Response.json(data, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
 const no = (error, status = 400) => json({ error }, status);
 const clean = (text, most) => typeof text === 'string' ? text.replace(/[\u0000-\u0009\u000B-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g, ' ').trim().slice(0, most) : '';
@@ -13,13 +14,13 @@ async function body(request) {
 
 async function answer(request, env) {
   const { pathname, origin } = new URL(request.url);
-  const ideas = pathname === '/api/linecut/ideas', votes = pathname === '/api/linecut/votes';
-  if (!ideas && !votes) return no('Not found.', 404);
+  const [, , app, what] = pathname.split('/'), ideas = what === 'ideas';
+  if (pathname !== `/api/${app}/${what}` || !APPS.includes(app) || !(ideas || what === 'votes')) return no('Not found.', 404);
 
   if (request.method === 'GET' && ideas) {
     const { results } = await env.DB.prepare(
       `SELECT id, title, detail, status, (SELECT COUNT(*) FROM votes WHERE post = ideas.id) AS votes
-       FROM ideas WHERE status IN ('open', 'planned', 'done') ORDER BY votes DESC, id DESC LIMIT 200`).all();
+       FROM ideas WHERE app = ? AND status IN ('open', 'planned', 'done') ORDER BY votes DESC, id DESC LIMIT 200`).bind(app).all();
     return json({ posts: results });
   }
   if (request.method !== 'POST') return no('Not allowed.', 405);
@@ -37,13 +38,13 @@ async function answer(request, env) {
     if (title.length < 4) return no('Please describe your idea in a few words.');
     const { waiting } = await env.DB.prepare(`SELECT COUNT(*) AS waiting FROM ideas WHERE status = 'waiting'`).first();
     if (waiting >= MOST_WAITING) return no('We have a lot to read right now. Please try again in a few days.', 503);
-    await env.DB.prepare(`INSERT INTO ideas (title, detail) VALUES (?, ?)`).bind(title, detail).run();
+    await env.DB.prepare(`INSERT INTO ideas (app, title, detail) VALUES (?, ?, ?)`).bind(app, title, detail).run();
     return json({ ok: true }, 201);
   }
 
   const post = data.post, voter = data.voter;
   if (!Number.isInteger(post) || typeof voter !== 'string' || !/^[0-9a-f-]{36}$/.test(voter)) return no('That could not be read.');
-  const found = await env.DB.prepare(`SELECT id FROM ideas WHERE id = ? AND status IN ('open', 'planned')`).bind(post).first();
+  const found = await env.DB.prepare(`SELECT id FROM ideas WHERE id = ? AND app = ? AND status IN ('open', 'planned')`).bind(post, app).first();
   if (!found) return no('That idea can no longer be voted on.', 404);
   await env.DB.prepare(data.on === false ? `DELETE FROM votes WHERE post = ? AND voter = ?` : `INSERT OR IGNORE INTO votes (post, voter) VALUES (?, ?)`).bind(post, voter).run();
   return json(await env.DB.prepare(`SELECT COUNT(*) AS votes FROM votes WHERE post = ?`).bind(post).first());
