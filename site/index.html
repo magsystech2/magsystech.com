@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MagSys: Photo Cleaner, Aether, AlbumVault Pro, Thali, TrendFrame, Project Ledger</title>
-<meta name="description" content="Photo Cleaner for iPhone and iPad: find duplicates, blurry shots, and large videos, and review every suggestion before you delete. Aether for Mac: find large files and duplicates. AlbumVault Pro (PhotoVault) for iPhone: private photos and videos, encrypted and opened with a pattern. Coming soon: Thali and TrendFrame. Plus Project Ledger.">
+<title>MagSys: Photo Cleaner, AlbumVault Pro, TrendFrame, Aether, Thali, LineCut, Project Ledger</title>
+<meta name="description" content="Photo Cleaner for iPhone and iPad: find duplicates, blurry shots, and large videos, and review every suggestion before you delete. Aether for Mac: find large files and duplicates. AlbumVault Pro (PhotoVault) for iPhone: private photos and videos, encrypted and opened with a pattern. TrendFrame for iPhone: turn your photos and clips into one video. Coming soon: Thali and LineCut. Plus Project Ledger.">
 <link rel="canonical" href="https://magsystech.com/">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f9fcff" media="(prefers-color-scheme: light)">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MagSys">
 <meta property="og:title" content="MagSys">
-<meta property="og:description" content="Photo Cleaner for iPhone and iPad, Aether for Mac, AlbumVault Pro (PhotoVault) for iPhone, Thali and TrendFrame (coming soon), and Project Ledger.">
+<meta property="og:description" content="Photo Cleaner for iPhone and iPad, Aether for Mac, AlbumVault Pro (PhotoVault) and TrendFrame for iPhone, Thali and LineCut (coming soon), and Project Ledger.">
 <meta property="og:url" content="https://magsystech.com/">
 <meta property="og:image" content="https://magsystech.com/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,7 +22,8 @@
  {"@type":"Organization","name":"MagSys","url":"https://magsystech.com/"},
  {"@type":"SoftwareApplication","name":"Photo Cleaner","operatingSystem":"iOS","applicationCategory":"PhotographyApplication","url":"https://apps.apple.com/app/id6843797265","description":"Private cleaner for duplicates, similar shots, blurry photos, screenshots, and big videos."},
  {"@type":"SoftwareApplication","name":"Aether","operatingSystem":"macOS 14+","applicationCategory":"UtilitiesApplication","softwareVersion":"0.1","fileSize":"7 MB","downloadUrl":"https://magsystech.com/downloads/Aether-0.1.dmg"},
- {"@type":"SoftwareApplication","name":"AlbumVault Pro","alternateName":"PhotoVault","operatingSystem":"iOS","applicationCategory":"PhotographyApplication","url":"https://apps.apple.com/app/id6850434224","description":"Private photos and videos, encrypted on your iPhone and opened with a pattern you draw."}
+ {"@type":"SoftwareApplication","name":"AlbumVault Pro","alternateName":"PhotoVault","operatingSystem":"iOS","applicationCategory":"PhotographyApplication","url":"https://apps.apple.com/app/id6850434224","description":"Private photos and videos, encrypted on your iPhone and opened with a pattern you draw."},
+ {"@type":"SoftwareApplication","name":"TrendFrame","operatingSystem":"iOS 17+","applicationCategory":"PhotographyApplication","url":"https://apps.apple.com/app/id6852615556","description":"Turns a few photos or clips into one vertical video, right on your iPhone."}
 ]}
 </script>
 <style>
@@ -48,7 +49,7 @@
   --shelf-bg:rgb(255 255 255 / .74); --shelf-hover:#fff; --shelf-ring:rgb(11 41 65 / .1); --shelf-icon-ring:rgb(11 26 38 / .08);
   --win-shadow:0 0 0 1px rgb(11 26 38 / .16),0 30px 70px rgb(11 41 65 / .28); --phone-drop:0 18px 40px rgb(11 41 65 / .2);
   --glass:rgb(255 255 255 / .66); --glass-shadow:inset 0 1px 0 rgb(255 255 255 / .7),0 0 0 1px rgb(11 26 38 / .08),0 8px 24px rgb(11 26 38 / .12);
-  --thali-art:linear-gradient(180deg,#fff8ee,#ffe8cc); --trend-art:linear-gradient(180deg,#fdf5ff,#efe2ff); --frame-drop:0 30px 60px rgb(80 40 120 / .28);
+  --thali-art:linear-gradient(180deg,#fff8ee,#ffe8cc); --cut-art:linear-gradient(160deg,#f7f1e3,#eadfc6); --cut-ink:#1c1915; --cut-out:#dccba4; --cut-out-ink:#6d5a34;
   --foot-bg:#f5f5f7; --foot-ink:#0b1a26; --foot-text:#51616e; --foot-line:#dde3e8; --foot-mail:#00665f; --foot-edge:inset 0 1px 0 #dde3e8;
   --pop:#fff; --pop-line:rgb(11 26 38 / .1); --pop-shadow:0 18px 40px rgb(11 41 65 / .16);
   --text:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -67,7 +68,7 @@
   --shelf-bg:rgb(255 255 255 / .06); --shelf-hover:rgb(255 255 255 / .11); --shelf-ring:rgb(255 255 255 / .1); --shelf-icon-ring:rgb(255 255 255 / .14);
   --win-shadow:0 0 0 1px rgb(255 255 255 / .14),0 40px 90px rgb(0 0 0 / .45); --phone-drop:0 24px 50px rgb(0 0 0 / .3);
   --glass:rgb(20 36 50 / .66); --glass-shadow:inset 0 1px 0 rgb(255 255 255 / .08),0 0 0 1px rgb(255 255 255 / .08),0 8px 24px rgb(0 0 0 / .4);
-  --thali-art:linear-gradient(180deg,#22180d,#352310); --trend-art:linear-gradient(180deg,#1c1229,#2a173f); --frame-drop:0 30px 60px rgb(0 0 0 / .5);
+  --thali-art:linear-gradient(180deg,#22180d,#352310); --cut-art:linear-gradient(160deg,#211c13,#332a1a); --cut-ink:#f5ecd8; --cut-out:#5b4a29; --cut-out-ink:#e2d0a4;
   --foot-bg:#04101a; --foot-ink:#fff; --foot-text:#b5c5d2; --foot-line:rgb(255 255 255 / .1); --foot-mail:#39dbc1; --foot-edge:none;
   --pop:#0e2030; --pop-line:rgb(255 255 255 / .12); --pop-shadow:0 18px 40px rgb(0 0 0 / .45)}
 /* No JavaScript: follow the system setting (same tokens as above). */
@@ -82,7 +83,7 @@
   --shelf-bg:rgb(255 255 255 / .06); --shelf-hover:rgb(255 255 255 / .11); --shelf-ring:rgb(255 255 255 / .1); --shelf-icon-ring:rgb(255 255 255 / .14);
   --win-shadow:0 0 0 1px rgb(255 255 255 / .14),0 40px 90px rgb(0 0 0 / .45); --phone-drop:0 24px 50px rgb(0 0 0 / .3);
   --glass:rgb(20 36 50 / .66); --glass-shadow:inset 0 1px 0 rgb(255 255 255 / .08),0 0 0 1px rgb(255 255 255 / .08),0 8px 24px rgb(0 0 0 / .4);
-  --thali-art:linear-gradient(180deg,#22180d,#352310); --trend-art:linear-gradient(180deg,#1c1229,#2a173f); --frame-drop:0 30px 60px rgb(0 0 0 / .5);
+  --thali-art:linear-gradient(180deg,#22180d,#352310); --cut-art:linear-gradient(160deg,#211c13,#332a1a); --cut-ink:#f5ecd8; --cut-out:#5b4a29; --cut-out-ink:#e2d0a4;
   --foot-bg:#04101a; --foot-ink:#fff; --foot-text:#b5c5d2; --foot-line:rgb(255 255 255 / .1); --foot-mail:#39dbc1; --foot-edge:none;
   --pop:#0e2030; --pop-line:rgb(255 255 255 / .12); --pop-shadow:0 18px 40px rgb(0 0 0 / .45)}}
 *{box-sizing:border-box;min-width:0}
@@ -268,18 +269,12 @@ html:not(.js) .controls{display:none}
 .links{display:flex;gap:22px;font-size:15px;font-weight:500}
 .thali .art{background:var(--thali-art)}
 .thali .art svg{width:min(380px,90%);height:auto;margin-bottom:-4px}
-.trend .art{background:var(--trend-art)}
-.frame{position:relative;width:clamp(112px,12vw,150px);aspect-ratio:9/16;margin-bottom:-28px;border-radius:18px;overflow:hidden;
-  box-shadow:0 0 0 4px #000,0 0 0 5px #2c3237,0 0 0 6px #aeb6bc,0 0 0 6.6px #3f474e,var(--frame-drop)}
-.frame .scene{position:absolute;inset:-20%;
-  background:
-    radial-gradient(circle at 70% 28%,#fff6c9 0 7%,rgb(255 246 201 / 0) 8%),
-    radial-gradient(120% 60% at 50% 100%,#3b1d5e 0 40%,rgb(59 29 94 / 0) 41%),
-    radial-gradient(90% 50% at 20% 105%,#5a2a7a 0 45%,rgb(90 42 122 / 0) 46%),
-    linear-gradient(180deg,#ff9a8b 0%,#ff6a88 40%,#ff99ac 70%,#fcb69f 100%);
-  animation:kb 9s ease-in-out infinite alternate}
-@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.18) translate(-6%,4%)}}
-.frame .badge{position:absolute;left:12px;top:12px;padding:4px 8px;border-radius:999px;background:rgb(0 0 0 / .5);color:#fff;font-size:11px;font-weight:600;letter-spacing:0}
+.tf .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:clamp(40px,7vw,112px);align-items:center}
+.tf .reel{width:100%;height:auto;border-radius:28px}
+.cut .mono{box-shadow:0 0 0 1px rgb(28 25 21 / .12)}
+.cut .art{place-items:center;padding:0 clamp(22px,4vw,44px);background:var(--cut-art)}
+.cut .line{font:500 clamp(24px,2.5vw,32px)/1.45 "New York",ui-serif,Georgia,serif;color:var(--cut-ink);text-wrap:balance}
+.cut .line s{padding:0 .28em;border-radius:7px;background:var(--cut-out);color:var(--cut-out-ink);text-decoration-thickness:2px}
 .also{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:16px 32px;margin-top:clamp(44px,5vw,64px);padding-top:clamp(28px,3vw,40px);border-top:1px solid var(--line)}
 .also .k{font-size:15px;font-weight:600;color:var(--muted)}
 .ledger{display:grid;grid-template-columns:48px minmax(0,1fr);gap:18px;align-items:start;scroll-margin-top:72px}
@@ -321,6 +316,8 @@ html:not(.js) .controls{display:none}
   .shelf{max-width:none}
   .pc .in{grid-template-columns:minmax(0,1fr)}
   .pc .tour{order:2;width:min(76vw,320px)}
+  .tf .in{grid-template-columns:minmax(0,1fr)}
+  .tf .reel{max-width:440px}
   .vault .top{grid-template-columns:minmax(0,1fr);align-items:start}
   .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:40px calc(-1 * var(--gut)) 0;padding:4px var(--gut) 12px}
   .strip::-webkit-scrollbar{display:none}
@@ -384,6 +381,7 @@ html:not(.js) .controls{display:none}
       <ul id="apps">
         <li><a href="#photo-cleaner">Photo Cleaner</a></li>
         <li><a href="#photovault">AlbumVault Pro</a></li>
+        <li><a href="#trendframe">TrendFrame</a></li>
         <li><a href="#aether">Aether</a></li>
         <li><a href="#in-development">In development</a></li>
         <li><a href="#contact">Support</a></li>
@@ -409,6 +407,7 @@ html:not(.js) .controls{display:none}
         <ul class="shelf">
           <li><a href="#photo-cleaner"><img src="/img/pc-icon.png" width="48" height="48" alt=""><span class="t"><b>Photo Cleaner</b><small>For iPhone and iPad</small></span><span class="st"><i class="dot"></i>On the App Store</span></a></li>
           <li><a href="#photovault"><img src="/img/pv-icon-2.png" width="48" height="48" alt=""><span class="t"><b>AlbumVault Pro</b><small>For iPhone</small></span><span class="st"><i class="dot"></i>On the App Store</span></a></li>
+          <li><a href="#trendframe"><img src="/img/tf-icon.png" width="48" height="48" alt=""><span class="t"><b>TrendFrame</b><small>For iPhone</small></span><span class="st"><i class="dot"></i>On the App Store</span></a></li>
           <li><a href="#aether"><img src="/img/aether-icon.png" width="48" height="48" alt=""><span class="t"><b>Aether</b><small>For Mac</small></span><span class="st"><i class="dot soon"></i>Coming soon</span></a></li>
         </ul>
       </div>
@@ -486,6 +485,25 @@ html:not(.js) .controls{display:none}
     </div>
   </section>
 
+  <section class="band tf" id="trendframe" aria-labelledby="h-tf">
+    <div class="in">
+      <div class="copy prose">
+        <img class="icon" src="/img/tf-icon.png" width="64" height="64" alt="" loading="lazy">
+        <p class="status"><i class="dot"></i>iPhone · On the App Store</p>
+        <h2 id="h-tf">TrendFrame</h2>
+        <p class="tagline">Turn your photos and clips into one&nbsp;video.</p>
+        <p>Pick a style and add a few photos or clips, or just one photo. Add text or your own music, then save the video or share it. You can also restore old photos and add color to black-and-white ones. Everything is made on your iPhone, with no account and no uploads.</p>
+        <ul class="chips"><li>21 motion templates</li><li>15 photo sets</li><li>Your own music</li><li>Colorize and restore</li><li>No account, no uploads</li></ul>
+        <p class="price">Free: 3 videos a day in 1080p, with a small watermark. TrendFrame Pro is a subscription with every template, unlimited videos, 4K and no watermark.</p>
+        <div class="actions">
+          <a class="store-badge" href="https://apps.apple.com/app/id6852615556"><img src="/photo-cleaner/app-store-badge.svg" width="144" height="48" alt="Download TrendFrame on the App Store"></a>
+          <a class="more" href="/trendframe/support">Privacy and support</a>
+        </div>
+      </div>
+      <img class="reel" loading="lazy" src="/img/tf-reel.jpg" width="960" height="1528" alt="TrendFrame on an iPhone: three photos of friends at sunset become a video called photo dump, with a row of your photos below it.">
+    </div>
+  </section>
+
   <section class="band aether" id="aether" aria-labelledby="h-ae">
     <div class="in">
       <div class="head">
@@ -557,21 +575,21 @@ html:not(.js) .controls{display:none}
           </div>
         </article>
 
-        <article class="card trend" id="trendframe" aria-labelledby="h-tf">
+        <article class="card cut" id="linecut" aria-labelledby="h-lc">
           <div class="art" aria-hidden="true">
-            <div class="frame"><div class="scene"></div><span class="badge">9:16</span></div>
+            <p class="line"><span>Today I want to</span> <s>um</s> <span>show you</span> <s>so</s> <span>my morning coffee.</span></p>
           </div>
           <div class="body">
             <div class="row">
-              <span class="mono" style="--g:linear-gradient(135deg,#ff6a88,#7b3fe4)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 9.5v5l4-2.5z" fill="#fff" stroke="none"/></svg></span>
+              <img class="mono" src="/img/lc-icon.png" width="48" height="48" alt="" loading="lazy">
               <p class="pill"><i class="dot soon"></i>Coming soon</p>
             </div>
-            <h3 id="h-tf">TrendFrame</h3>
-            <p class="plat">iPhone</p>
-            <p class="tag">Turn your photos and clips into one video, right on your iPhone.</p>
-            <div class="prose"><p>Pick a style and add a few photos or clips, or just one photo. Add text or your own music, then save the video or share it. You can also restore old photos and add color to black-and-white ones. Everything is made on your iPhone, with no account and no uploads.</p></div>
-            <ul class="chips"><li>21 motion templates</li><li>15 photo sets</li><li>Your own music</li><li>Colorize and restore</li><li>No account, no uploads</li></ul>
-            <p class="links"><a href="/trendframe/support">Support</a><a href="/trendframe/privacy">Privacy policy</a></p>
+            <h3 id="h-lc">LineCut</h3>
+            <p class="plat">iPhone and Mac</p>
+            <p class="tag">Delete a word, and the video cuts itself.</p>
+            <div class="prose"><p>LineCut turns your talking video into text. It finds the pauses, the ums and the lines you said twice, and you approve every cut. Everything happens on your device, with no account and no uploads.</p></div>
+            <ul class="chips"><li>Cut by words</li><li>Pauses and ums</li><li>Captions</li><li>Teleprompter</li><li>No account, no uploads</li></ul>
+            <p class="links"><a href="/linecut/support">Support</a><a href="/linecut/privacy">Privacy policy</a></p>
           </div>
         </article>
       </div>
@@ -604,6 +622,7 @@ html:not(.js) .controls{display:none}
         <div><h3>Photo Cleaner</h3><ul><li><a href="/photo-cleaner/support">Support</a></li><li><a href="/photo-cleaner/privacy">Privacy policy</a></li></ul></div>
         <div><h3>AlbumVault Pro</h3><ul><li><a href="https://magsystech2.github.io/photovault-site/">How‑to guides</a></li></ul></div>
         <div><h3>Aether</h3><ul><li><a href="/aether/support">Support</a></li><li><a href="/aether/privacy">Privacy policy</a></li><li><a href="/downloads/Aether-0.1.dmg">Test build 0.1</a></li></ul></div>
+        <div><h3>LineCut</h3><ul><li><a href="/linecut/support">Support</a></li><li><a href="/linecut/privacy">Privacy policy</a></li></ul></div>
         <div><h3>TrendFrame</h3><ul><li><a href="/trendframe/support">Support</a></li><li><a href="/trendframe/privacy">Privacy policy</a></li></ul></div>
       </nav>
     </div>

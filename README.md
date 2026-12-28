@@ -1,6 +1,6 @@
 # magsystech.com
 
-The MagSys product site: Photo Cleaner, Aether, TrendFrame and Project Ledger.
+The MagSys product site: Photo Cleaner, AlbumVault Pro, TrendFrame, Aether, Thali, LineCut and Project Ledger.
 
 Live at https://magsystech.com, served as static assets by the Cloudflare Worker `magsys`
 (Cloudflare's current Pages platform). No build step and no server code.
