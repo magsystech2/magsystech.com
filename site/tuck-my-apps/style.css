@@ -1,0 +1,111 @@
+/* Tuck My Apps: the help page and the privacy policy.
+   Same fonts, colors and otter as the app. Nothing here comes from another company's server. */
+
+@font-face { font-family: "Bricolage Grotesque"; src: url(fonts/bricolage-grotesque-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url(fonts/hanken-grotesk.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+
+:root {
+  color-scheme: light dark;
+  --ground: #efecf4; --ink: #1b1823; --soft: #544e61; --card: #fff; --line: #e0dbe9; --rule: #cfc8dc; --stitch: #c6bdd8; --mark: #d99f1c;
+  --sun: #f5c451; --night: #1b1740; --cloud: #dcd6ee;
+  --title: "Bricolage Grotesque", ui-rounded, system-ui, sans-serif;
+  --edge: max(22px, env(safe-area-inset-left), env(safe-area-inset-right));
+}
+@media (prefers-color-scheme: dark) {
+  :root { --ground: #1c1923; --ink: #f7f3fc; --soft: #bdb7ca; --card: #2a2633; --line: #3d3749; --rule: #3d3749; --stitch: #4c4560; --mark: #f5c451; }
+}
+@media (prefers-contrast: more) { :root { --soft: var(--ink); --cloud: #fff; } }
+
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 24px; }
+/* Safari colors the strip behind the clock like the body: night, so the sky goes all the way up. */
+body { margin: 0; background: var(--night); color: var(--ink); font: 1.0625rem/1.6 "Hanken Grotesk", system-ui, sans-serif; }
+h1, h2, p { margin: 0; }
+h1, h2 { font-family: var(--title); font-weight: 600; text-wrap: balance; }
+h1 { font-size: clamp(2.75rem, 1.7rem + 4.4vw, 4.75rem); line-height: 1; letter-spacing: -.025em; }
+p { text-wrap: pretty; }
+b { font-weight: 600; color: var(--ink); }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--mark); text-decoration-thickness: 2px; text-underline-offset: .2em; overflow-wrap: anywhere; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 8px; }
+.wide, main { padding-inline: max(var(--edge), calc((100% - 1080px) / 2)); }
+main { padding-bottom: 64px; background: var(--ground); }
+
+/* The top: name of the app, and the two pages */
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 18px; padding-top: max(16px, env(safe-area-inset-top)); }
+.bar a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 500; }
+.bar .name { gap: 11px; font: 600 1.125rem/1.2 var(--title); letter-spacing: -.01em; }
+.bar img { width: 38px; border-radius: 9px; }
+.bar nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.bar nav a { color: var(--cloud); }
+.bar nav a:hover, .bar nav [aria-current] { color: #fff; }
+.bar nav [aria-current] { text-decoration: underline; text-decoration-color: var(--sun); text-decoration-thickness: 2px; text-underline-offset: .45em; }
+
+/* An evening sky, with the otter in it */
+.sky { position: relative; isolation: isolate; overflow: clip; color: #fff; background: radial-gradient(78% 74% at 50% 104%, #f3ae88 0, #cf7d83 24%, #8d5280f2 48%, #4b356fa8 72%, #2b235800 100%), linear-gradient(var(--night), #2c2459 62%, #35295f); }
+/* Stars around the otter only: behind words they look like stray periods */
+.sky::before { content: ""; position: absolute; z-index: -1; inset: auto 0 0; height: 270px; background: url(img/stars.svg) 50% 100% / 900px 560px; -webkit-mask-image: linear-gradient(transparent, #000 70px); mask-image: linear-gradient(transparent, #000 70px); }
+.hero { display: grid; gap: 34px; padding-top: 44px; }
+.words { display: grid; justify-items: start; gap: 18px; }
+.lead { max-width: 30ch; font-size: clamp(1.1875rem, 1.1rem + .4vw, 1.375rem); line-height: 1.45; color: #ece7f8; }
+.fine { max-width: 44ch; font-size: 1rem; line-height: 1.5; color: var(--cloud); }
+.sky b { color: #fff; }
+.art { justify-self: center; width: min(100%, 370px); }
+.art.sitting { width: min(66%, 250px); margin-bottom: -44px; }
+
+/* Where to write to */
+.write { display: inline-flex; align-items: center; min-height: 58px; margin-top: 6px; padding: 12px 26px; border-radius: 29px; background: var(--sun); color: #1b1823; font-size: 1.125rem; font-weight: 600; line-height: 1.25; text-decoration: none; overflow-wrap: anywhere; }
+.write:hover { background: #ffd66e; }
+.sky :focus-visible { outline-color: #fff; }
+
+/* The blanket: the page itself tucks the apps in. It reaches a little past the end of the sky, so no line shows where they meet. */
+.blanket { --tall: clamp(60px, 7.4vw, 96px); position: relative; display: block; width: 100%; height: var(--tall); margin-top: calc(12px - var(--tall)); overflow: visible; clip-path: inset(-40px 0 -3px); }
+.blanket .cloth { fill: var(--ground); filter: drop-shadow(0 -7px 10px rgb(24 10 34 / .3)); }
+.blanket .stitch { fill: none; stroke: var(--stitch); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 11 9; vector-effect: non-scaling-stroke; }
+
+/* Questions, in cards like the ones in the app */
+.group { display: grid; gap: 14px; padding-top: 40px; }
+.group h2 { font-size: 1.625rem; line-height: 1.12; letter-spacing: -.015em; }
+.card { background: var(--card); border-radius: 26px; overflow: clip; }
+details + details::before { content: ""; display: block; height: 1px; margin-inline: 22px; background: var(--line); }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 60px; padding: 15px 22px; font-size: 1.125rem; font-weight: 600; line-height: 1.35; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; flex: none; width: .56em; height: .56em; margin: -.28em .2em 0 0; border: solid var(--soft); border-width: 0 2.5px 2.5px 0; border-radius: 1px; transform: rotate(45deg); }
+[open] > summary::after { margin-top: .28em; transform: rotate(-135deg); }
+summary:hover::after { border-color: var(--ink); }
+summary:focus-visible { outline-offset: -5px; border-radius: 24px; }
+.answer { display: grid; gap: 12px; max-width: 66ch; padding: 0 22px 22px; color: var(--soft); }
+.answer a { color: var(--ink); }
+
+/* The policy */
+.policy { padding-top: 4px; }
+.policy section { display: grid; gap: 8px; padding-block: 26px; }
+.policy section + section { border-top: 1px solid var(--rule); }
+.policy h2 { font-size: 1.3125rem; line-height: 1.2; letter-spacing: -.01em; }
+.policy div { display: grid; gap: 12px; max-width: 64ch; }
+
+/* The end */
+footer { padding-block: 34px max(34px, env(safe-area-inset-bottom)); background: var(--night); color: var(--cloud); font-size: 1rem; }
+footer .wide { display: grid; gap: 14px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 0 26px; }
+footer nav a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; font-weight: 500; text-decoration-color: var(--sun); }
+footer small { max-width: 76ch; font-size: .875rem; line-height: 1.5; }
+
+@media (min-width: 700px) {
+  h1 { font-size: clamp(3rem, 5.8vw, 4.75rem); }
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); column-gap: 32px; align-items: center; padding-top: 58px; }
+  .sky { background: radial-gradient(56% 92% at 74% 108%, #f3ae88 0, #cf7d83 26%, #8d5280f2 50%, #4b356fa8 74%, #2b235800 100%), linear-gradient(var(--night), #2c2459 62%, #35295f); }
+  .sky::before { inset: 0 0 0 47%; height: auto; background-position: 0 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 90px); mask-image: linear-gradient(90deg, transparent, #000 90px); }
+  .words { padding-bottom: 96px; }
+  .art { align-self: end; width: min(100%, 580px); justify-self: end; }
+  .art.sitting { width: min(84%, 372px); margin-bottom: -88px; justify-self: center; }
+  .group { grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); column-gap: clamp(28px, 4.4vw, 56px); padding-top: 56px; }
+  .group h2 { padding-top: 14px; }
+  .policy { padding-top: 14px; }
+  .policy section { grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); column-gap: clamp(28px, 4.4vw, 56px); padding-block: 32px; }
+  main { padding-bottom: 88px; }
+}
+@media (max-width: 359px) { .bar { column-gap: 8px; } .bar .name { gap: 8px; font-size: 1rem; } .bar nav { column-gap: 16px; } }
+@media (prefers-reduced-motion: no-preference) { summary::after { transition: transform .2s ease, margin .2s ease; } }
+@media print { .sky, footer { color: #000; background: none; } .art, .blanket { display: none; } details > * { display: block; } }

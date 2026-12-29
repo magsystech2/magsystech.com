@@ -24,6 +24,10 @@ Live at https://magsystech.com, served as static assets by the Cloudflare Worker
   App Store Connect and the apps link here. Photo Cleaner's pages are made in its own repository
   (`AppStore/site/`, copied here by its `tools/publish_site.sh`), Aether's in Aether's `AppStore/site/`.
 - `site/trendframe/` — TrendFrame's privacy policy and support page. The app and App Store Connect link here.
+- `site/tuck-my-apps/` — Tuck My Apps' support page and privacy policy (`/tuck-my-apps/support`, `/tuck-my-apps/privacy`),
+  made in the app's own repository (`website/`) and copied here. Its `index.html` forwards to the support page. The app and
+  App Store Connect link here. The privacy policy says these pages have no trackers and load nothing from other companies,
+  so keep the `no-transform` line for them in `site/_headers`: it stops Cloudflare from adding its visitor counter to them.
 - `wrangler.jsonc` — Worker name, assets folder, and the custom domains `magsystech.com` and `www.magsystech.com`.
 - `tools/og.html` — source for `site/img/og.jpg` (render at 1200×630).
 
