@@ -1,0 +1,96 @@
+<!--
+{
+ "title": "Encrypted Photo Vault vs Locked Notes on iPhone",
+ "description": "Is a locked note in Apple Notes good enough for private photos, or do you need an encrypted photo vault? What each protects, and when to use which.",
+ "h1": "Encrypted photo vault vs. locked notes on iPhone",
+ "summary": "Apple Notes can encrypt photos in a locked note. When that's enough, and when a photo vault is the better choice.",
+ "published": "2026-12-04",
+ "related": [
+  "how-to-hide-photos-on-iphone",
+  "secure-photo-vault-app-iphone",
+  "hide-photos-from-photos-app"
+ ],
+ "card": "Photo vault or locked note?",
+ "group": "privacy"
+}
+-->
+<p class="lead">A locked note in Apple Notes is genuinely encrypted, free and already on your iPhone, so it's a good choice for a few private photos. It falls short for videos (a note with a video can't be locked), for large collections, and when you need a decoy. An encrypted photo vault is built for those cases.</p>
+
+<h2>How a locked note protects photos</h2>
+<p>When you lock a note, Apple encrypts the note and its attachments, including images, with AES-GCM. In iCloud, locked notes are end-to-end encrypted even if you haven't turned on Advanced Data Protection. You choose how notes unlock in Settings › Apps › Notes › Password:</p>
+<ul>
+  <li><strong>Use Device Passcode:</strong> your iPhone passcode (and Face ID or Touch ID) opens locked notes. Convenient, but anyone who knows your passcode can read them. This option needs iCloud Keychain.</li>
+  <li><strong>Use Custom Password:</strong> a separate password just for notes. This is the one to choose for private photos. If you forget it, and Face ID or Touch ID doesn't open the notes either, Apple can't help you get back in.</li>
+</ul>
+<h3>How to lock photos in a note</h3>
+<ol class="steps" data-howto="Lock photos in a note on iPhone">
+  <li>Go to Settings › Apps › Notes › Password and set a custom password.</li>
+  <li>In Notes, create a note, tap the <strong>Attachments</strong> button and add photos from your library (not videos).</li>
+  <li>Tap the <strong>More</strong> button (…) and tap <strong>Lock</strong>.</li>
+  <li>Delete the originals in Photos, then delete them again from <strong>Recently Deleted</strong>.</li>
+</ol>
+
+<h2>Where locked notes fall short</h2>
+<ul>
+  <li><strong>No videos.</strong> Apple doesn't let you lock a note that has video, audio, PDF or Keynote, Pages and Numbers attachments. Notes with tags, Quick Notes, shared notes, and notes kept in an email account such as Gmail can't be locked either.</li>
+  <li><strong>The title shows.</strong> The note's title stays visible in your notes list, even while it's locked.</li>
+  <li><strong>Not made for browsing.</strong> Photos sit one after another inside a note, with no grid, albums or full-screen swiping like a gallery.</li>
+  <li><strong>No decoy.</strong> If someone makes you open your notes, the same password usually opens everything you've locked.</li>
+  <li><strong>Passcode risk.</strong> If you pick "Use Device Passcode", your iPhone passcode opens every locked note.</li>
+</ul>
+
+<!--CTA:<strong>Need videos, a decoy or a real photo grid?</strong> AlbumVault Pro encrypts photos, videos and Live Photos behind a pattern your passcode doesn't open.-->
+
+<h2>How an encrypted photo vault is different</h2>
+<div class="beside">
+<p>A vault app keeps photos and videos in its own encrypted storage with its own lock. Here's what AlbumVault Pro adds over a locked note:</p>
+<ul>
+  <li><strong>Its own lock.</strong> A pattern on a 5×5 grid, combined with your iPhone's Secure Enclave. Your passcode doesn't open it; Face ID is optional.</li>
+  <li><strong>Videos and Live Photos,</strong> plus files, PDFs and notes, all encrypted with AES-256.</li>
+  <li><strong>A real gallery:</strong> grid, folders and nested folders, full-screen viewer, search that finds text inside screenshots and documents.</li>
+  <li><strong>Decoy vaults:</strong> each pattern opens a different vault, with no list of vaults to give the others away. A duress vault, part of the Pro upgrade, can erase the rest.</li>
+  <li><strong>Disguise:</strong> a Notes-style icon for free, or Calculator and seven others with the Pro upgrade.</li>
+  <li><strong>Encrypted backup and recovery:</strong> backup to your own iCloud, plus a 9-word recovery phrase if you forget your pattern.</li>
+</ul>
+<img data-shot="01-vault" data-tap="none" alt="A vault called Family in AlbumVault, with a grid of photos and a line that says everything is backed up">
+</div>
+<p>The trade-off: it's another app to install, and the free version holds up to 200 photos and 20 videos (the Pro upgrade removes the limit). Everything you've added stays viewable and exportable either way.</p>
+
+<h2>Side by side</h2>
+<div class="table-wrap">
+<table>
+  <tr><th></th><th>Locked note</th><th>AlbumVault Pro</th></tr>
+  <tr><td>Encrypted</td><td>Yes (AES-GCM)</td><td>Yes (AES-256-GCM)</td></tr>
+  <tr><td>Separate from iPhone passcode</td><td>With a custom password</td><td>Always (pattern)</td></tr>
+  <tr><td>Videos</td><td>No</td><td>Yes</td></tr>
+  <tr><td>Gallery view</td><td>No</td><td>Yes</td></tr>
+  <tr><td>Decoy</td><td>No</td><td>Yes</td></tr>
+  <tr><td>Forgotten password</td><td>Apple can't reset a custom password</td><td>9-word recovery phrase</td></tr>
+  <tr><td>Backup</td><td>iCloud (end-to-end encrypted)</td><td>Your iCloud (encrypted on device)</td></tr>
+  <tr><td>Cost</td><td>Free</td><td>Free up to 200 photos and 20 videos</td></tr>
+</table>
+</div>
+
+<h2>Which should you use?</h2>
+<ul>
+  <li><strong>A few photos, no videos, nobody likely to pressure you:</strong> a locked note with a custom password is enough.</li>
+  <li><strong>Lots of photos, any videos, or someone who knows your passcode:</strong> use an encrypted vault. Here's <a href="../secure-photo-vault-app-iphone/">what to check before you pick one</a>.</li>
+</ul>
+
+<h2>Questions and answers</h2>
+<details class="faq">
+  <summary>Are locked notes on iPhone encrypted?</summary>
+  <div class="answer"><p>Yes. Apple encrypts a locked note and its attachments, including images, and locked notes in iCloud are end-to-end encrypted. Only the note's title stays visible.</p></div>
+</details>
+<details class="faq">
+  <summary>Can I lock a note with a video in it?</summary>
+  <div class="answer"><p>No. Notes with video, audio, PDF or Keynote, Pages and Numbers attachments can't be locked. Use an encrypted vault for videos.</p></div>
+</details>
+<details class="faq">
+  <summary>Can someone open my locked notes with my passcode?</summary>
+  <div class="answer"><p>Only if you chose Use Device Passcode in Settings › Apps › Notes › Password. With a custom password, the passcode doesn't open them.</p></div>
+</details>
+<details class="faq">
+  <summary>What if I forget my Notes password?</summary>
+  <div class="answer"><p>Apple can't reset a custom Notes password. If Face ID or Touch ID doesn't open the notes either, they stay locked. You can set a new password for future notes. AlbumVault Pro gives every vault a 9-word recovery phrase for this situation.</p></div>
+</details>

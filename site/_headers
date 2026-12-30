@@ -10,3 +10,11 @@
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 /reachlight/*
   Cache-Control: public, max-age=0, must-revalidate, no-transform
+/albumvault-pro/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/albumvault-pro/guides/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/albumvault-pro/guides/:guide/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/albumvault-pro/guides/img/*
+  Cache-Control: public, max-age=86400

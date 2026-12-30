@@ -1,6 +1,6 @@
 # magsystech.com
 
-The MagSys product site: Photo Cleaner, Aether, Reachlight, TrendFrame and Project Ledger.
+The MagSys product site: Photo Cleaner, AlbumVault Pro, Aether, Reachlight, Thali, TrendFrame and Project Ledger.
 
 Live at https://magsystech.com, served as static assets by the Cloudflare Worker `magsys`
 (Cloudflare's current Pages platform). No build step and no server code.
@@ -14,7 +14,9 @@ Live at https://magsystech.com, served as static assets by the Cloudflare Worker
 ## Layout
 
 - `site/index.html` — the whole page (inline CSS and JS). "Learn more" opens a product sheet; `/#aether` etc. deep-link to one.
-- `site/img/` — app icons, real app screenshots, and the share image `og.jpg`.
+- `site/img/` — app icons, real app screenshots, and the picture a shared link shows, `og-2.jpg`. Browsers and
+  other apps keep these pictures for weeks, so a changed one needs a new file name. The old `og.jpg` stays:
+  links shared before 2026-12-30 may still use it.
 - `site/_headers` — security and cache headers.
 - `site/404.html` — not-found page.
 - `site/downloads/` — files people download from the site: `Aether-0.1.dmg`, Aether's notarized test build 0.1
@@ -24,6 +26,13 @@ Live at https://magsystech.com, served as static assets by the Cloudflare Worker
   `/photo-cleaner/support`, `/aether/privacy`, `/aether/support`). Their `index.html` forwards to the app's sheet.
   App Store Connect and the apps link here. Photo Cleaner's pages are made in its own repository
   (`AppStore/site/`, copied here by its `tools/publish_site.sh`), Aether's in Aether's `AppStore/site/`.
+- `site/albumvault-pro/guides/` — 13 guides for AlbumVault Pro and their overview, made by `tools/guides/build.py` from the
+  texts in `tools/guides/src/` and the look in `tools/guides/page.css`. Change those, never the finished pages. The app is
+  called AlbumVault Pro, AlbumVault under its icon, and never by its old name. The screens in `img/` are the ones from the
+  app's own Help (`App/Resources/Tutorials/` in its repository), with sample photos. `site/albumvault-pro/` forwards to the
+  app's section on the home page. Keep the `no-transform` lines for them too: the app's privacy policy says its website
+  has no cookies, no analytics and no third-party scripts.
+- `site/sitemap.xml` — written by `tools/guides/build.py`. `site/robots.txt` points to it.
 - `site/trendframe/` — TrendFrame's privacy policy and support page. The app and App Store Connect link here.
 - `site/tuck-my-apps/` — Tuck My Apps' support page and privacy policy (`/tuck-my-apps/support`, `/tuck-my-apps/privacy`),
   made in the app's own repository (`website/`) and copied here. Its `index.html` forwards to the support page. The app and
@@ -36,7 +45,8 @@ Live at https://magsystech.com, served as static assets by the Cloudflare Worker
   The home page shows Reachlight in its list, its own section and the footer. It names no version and links to
   `/reachlight/`, so a new release needs no change there. Its pictures are `site/img/rl-*.webp`, with sample data.
 - `wrangler.jsonc` — Worker name, assets folder, and the custom domains `magsystech.com` and `www.magsystech.com`.
-- `tools/og.html` — source for `site/img/og.jpg` (render at 1200×630).
+- `tools/og.html` and `tools/og-lake.svg` — source for `site/img/og-2.jpg` (render at 1200×630).
+- `tools/guides/share.html` — the same for the guides: `site/albumvault-pro/guides/img/share.jpg`.
 
 ## Preview locally
 
@@ -46,6 +56,12 @@ python3 -m http.server 8765 --directory site
 
 That server needs the `.html` endings. `npx wrangler dev` serves the pages as the live site does, so
 `/photo-cleaner/privacy` works without `.html`.
+
+## Change a guide
+
+```bash
+python3 tools/guides/build.py
+```
 
 ## Deploy
 
