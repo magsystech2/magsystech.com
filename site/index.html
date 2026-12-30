@@ -237,13 +237,18 @@ html:not(.js) .controls{display:none}
 /* Reachlight: its window runs off the right edge of the screen, so the forecast in it stays readable.
    100% is the column, the max() is the space from there to the edge, and 14% of the window is cut off. */
 .rl{position:relative;overflow:hidden;--accent:var(--plum);--accent-ink:var(--plum-ink)}
-.rl::before{content:"";position:absolute;right:-16%;top:50%;width:min(86vw,1200px);aspect-ratio:1;transform:translateY(-50%);pointer-events:none;
+.rl::before{content:"";position:absolute;right:-16%;top:484px;width:min(86vw,1200px);aspect-ratio:1;transform:translateY(-50%);pointer-events:none;
   background:radial-gradient(closest-side,rgb(128 72 134 / .2),transparent)}
 .rl .in{position:relative;display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:clamp(36px,5.5vw,80px);align-items:center}
 .rl .win{width:min(1120px,(100% + max(var(--gut),(100vw - var(--wrap)) / 2)) * 1.14);background:none}
 .rl .win img{width:100%}
 @media (min-width:1800px){.rl .win{width:min(1120px,100% + (100vw - var(--wrap)) / 2 - 96px)}}
 .rl .day{display:var(--day)}.rl .night{display:var(--night)}
+.rl .page{--w:min(1320px,100vw - 2 * var(--gut));grid-column:1/-1;width:var(--w);margin:clamp(24px,4vw,56px) 0 0 calc((100% - var(--w)) / 2)}
+.rl .page figcaption{max-width:720px;margin:0 auto clamp(24px,3vw,40px);text-align:center}
+.rl .page h3{font-size:clamp(28px,3vw,40px);line-height:1.12;letter-spacing:-.03em}
+.rl .page p{margin:14px 0 0}.rl .page .fine{margin-top:10px}
+.rl .page img{width:100%;border-radius:12px;box-shadow:var(--win-shadow)}
 
 /* Aether: dark in both themes, like the app */
 .aether{position:relative;overflow:hidden;background:var(--deep);color:var(--on-dark);
@@ -342,7 +347,7 @@ html:not(.js) .controls{display:none}
   .pc .tour{order:2;width:min(76vw,320px)}
   .vault .top{grid-template-columns:minmax(0,1fr);align-items:start}
   .rl .in{grid-template-columns:minmax(0,1fr)}
-  .rl::before{top:74%}
+  .rl::before{top:1015px}
   .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:40px calc(-1 * var(--gut)) 0;padding:4px var(--gut) 12px}
   .strip::-webkit-scrollbar{display:none}
   .strip li{flex:0 0 40%;scroll-snap-align:start}
@@ -364,6 +369,7 @@ html:not(.js) .controls{display:none}
 }
 @media (max-width:640px){
   .rl .win{width:min(100%,300px);margin:0 auto;border-radius:20px}
+  .rl .page figcaption{text-align:left}
 }
 @media (max-width:480px){
   .shelf a{grid-template-columns:44px minmax(0,1fr);padding-right:14px}
@@ -530,7 +536,15 @@ html:not(.js) .controls{display:none}
         </div>
         <p class="fine">For macOS 14.6 or later. Shown with sample data.</p>
       </div>
-      <figure class="win"><picture class="day"><source media="(max-width:640px)" srcset="/img/rl-change.webp" width="572" height="998"><img loading="lazy" src="/img/rl-forecast.webp" width="2400" height="1433" alt="Reachlight’s Forecast screen with a sample app: a new name, subtitle and keywords could move it up in 7 searches and down in 1. For “daily habits” it could go from place 14 to about 8."></picture><picture class="night"><source media="(max-width:640px)" srcset="/img/rl-change-dark.webp" width="572" height="998"><img loading="lazy" src="/img/rl-forecast-dark.webp" width="2400" height="1433" alt="Reachlight’s Forecast screen with a sample app: a new name, subtitle and keywords could move it up in 7 searches and down in 1. For “daily habits” it could go from place 14 to about 8."></picture></figure>
+      <figure class="win"><picture class="day"><source media="(max-width:640px)" srcset="/img/rl-change-2.webp" width="572" height="998"><img loading="lazy" src="/img/rl-forecast-2.webp" width="2400" height="1433" alt="Reachlight’s Forecast screen with a sample app: a new name, subtitle and keywords could move it up in 7 searches and down in 1. For “daily habits” it could go from place 14 to about 8."></picture><picture class="night"><source media="(max-width:640px)" srcset="/img/rl-change-2-dark.webp" width="572" height="998"><img loading="lazy" src="/img/rl-forecast-2-dark.webp" width="2400" height="1433" alt="Reachlight’s Forecast screen with a sample app: a new name, subtitle and keywords could move it up in 7 searches and down in 1. For “daily habits” it could go from place 14 to about 8."></picture></figure>
+      <figure class="page">
+        <figcaption>
+          <h3>All your searches on one page</h3>
+          <p>One row for each App Store search, from first place to not found. Your icon shows where you are, next to the three apps at the top.</p>
+          <p class="fine">The apps in these pictures are made up.</p>
+        </figcaption>
+        <picture class="day"><source media="(max-width:640px)" srcset="/img/rl-lanes.webp" width="1104" height="804"><img loading="lazy" src="/img/rl-keywords.webp" width="2600" height="1609" alt="Reachlight’s Keywords page with a sample app: 12 App Store searches, one per row. “daily habits” is at place 14, up 1. Each row shows the top three apps, who leads, popularity, difficulty, opportunity and the trend."></picture><picture class="night"><source media="(max-width:640px)" srcset="/img/rl-lanes-dark.webp" width="1104" height="804"><img loading="lazy" src="/img/rl-keywords-dark.webp" width="2600" height="1609" alt="Reachlight’s Keywords page with a sample app: 12 App Store searches, one per row. “daily habits” is at place 14, up 1. Each row shows the top three apps, who leads, popularity, difficulty, opportunity and the trend."></picture>
+      </figure>
     </div>
   </section>
 
