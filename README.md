@@ -19,6 +19,7 @@ Live at https://magsystech.com, served as static assets by the Cloudflare Worker
 - `site/404.html` — not-found page.
 - `site/downloads/` — files people download from the site: `Aether-0.1.dmg`, Aether's notarized test build 0.1
   (the same file as its v0.1 GitHub release, sha256 103f2e1f…cfc7), at `/downloads/Aether-0.1.dmg`.
+  And `Reachlight-1.0.dmg`, Reachlight 1.0 for Mac, free (sha256 e6c3d01f…355a), at `/downloads/Reachlight-1.0.dmg`.
 - `site/photo-cleaner/` and `site/aether/` — each app's privacy policy and support page (`/photo-cleaner/privacy`,
   `/photo-cleaner/support`, `/aether/privacy`, `/aether/support`). Their `index.html` forwards to the app's sheet.
   App Store Connect and the apps link here. Photo Cleaner's pages are made in its own repository
@@ -28,6 +29,10 @@ Live at https://magsystech.com, served as static assets by the Cloudflare Worker
   made in the app's own repository (`website/`) and copied here. Its `index.html` forwards to the support page. The app and
   App Store Connect link here. The privacy policy says these pages have no trackers and load nothing from other companies,
   so keep the `no-transform` line for them in `site/_headers`: it stops Cloudflare from adding its visitor counter to them.
+- `site/reachlight/` — Reachlight's download page, support page and privacy policy (`/reachlight/`, `/reachlight/support`,
+  `/reachlight/privacy`), made in the app's own repository (`website/`) and copied here. The app reads `version.json` once a
+  day and sends people to the page when it names a newer version, so never put a new one online before its disk image.
+  Keep the `no-transform` line for these pages too: their privacy policy says they have no visitor counter.
 - `wrangler.jsonc` — Worker name, assets folder, and the custom domains `magsystech.com` and `www.magsystech.com`.
 - `tools/og.html` — source for `site/img/og.jpg` (render at 1200×630).
 
