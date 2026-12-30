@@ -34,6 +34,8 @@ Live at https://magsystech.com, served as static assets by the Cloudflare Worker
   has no cookies, no analytics and no third-party scripts.
 - `site/sitemap.xml` — written by `tools/guides/build.py`. `site/robots.txt` points to it.
 - `site/trendframe/` — TrendFrame's privacy policy and support page. The app and App Store Connect link here.
+  The home page shows TrendFrame in its list, its own section and the footer. Its pictures there, `site/img/tf-10-*.jpg`, are
+  version 1.0's App Store pictures. The numbers of templates and photo sets are 1.0's too: change them with the app.
 - `site/tuck-my-apps/` — Tuck My Apps' support page and privacy policy (`/tuck-my-apps/support`, `/tuck-my-apps/privacy`),
   made in the app's own repository (`website/`) and copied here. Its `index.html` forwards to the support page. The app and
   App Store Connect link here. The privacy policy says these pages have no trackers and load nothing from other companies,
