@@ -1,6 +1,6 @@
 # magsystech.com
 
-The MagSys product site: Photo Cleaner, Aether, TrendFrame and Project Ledger.
+The MagSys product site: Photo Cleaner, Aether, Reachlight, TrendFrame and Project Ledger.
 
 Live at https://magsystech.com, served as static assets by the Cloudflare Worker `magsys`
 (Cloudflare's current Pages platform). No build step and no server code.
@@ -33,6 +33,8 @@ Live at https://magsystech.com, served as static assets by the Cloudflare Worker
   `/reachlight/privacy`), made in the app's own repository (`website/`) and copied here. The app reads `version.json` once a
   day and sends people to the page when it names a newer version, so never put a new one online before its disk image.
   Keep the `no-transform` line for these pages too: their privacy policy says they have no visitor counter.
+  The home page shows Reachlight in its list, its own section and the footer. It names no version and links to
+  `/reachlight/`, so a new release needs no change there. Its pictures are `site/img/rl-*.webp`, with sample data.
 - `wrangler.jsonc` — Worker name, assets folder, and the custom domains `magsystech.com` and `www.magsystech.com`.
 - `tools/og.html` — source for `site/img/og.jpg` (render at 1200×630).
 
