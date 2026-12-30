@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MagSys: Photo Cleaner, Aether, AlbumVault Pro, Thali, TrendFrame, Project Ledger</title>
-<meta name="description" content="Photo Cleaner for iPhone and iPad: find duplicates, blurry shots, and large videos, and review every suggestion before you delete. Aether for Mac: find large files and duplicates. AlbumVault Pro (PhotoVault) for iPhone: private photos and videos, encrypted and opened with a pattern. Coming soon: Thali and TrendFrame. Plus Project Ledger.">
+<meta name="description" content="Photo Cleaner for iPhone and iPad: find duplicates, blurry shots, and large videos, and review every suggestion before you delete. Aether for Mac: find large files and duplicates. AlbumVault Pro for iPhone: private photos and videos, encrypted and opened with a pattern. Coming soon: Thali and TrendFrame. Plus Project Ledger.">
 <link rel="canonical" href="https://magsystech.com/">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f9fcff" media="(prefers-color-scheme: light)">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MagSys">
 <meta property="og:title" content="MagSys">
-<meta property="og:description" content="Photo Cleaner for iPhone and iPad, Aether for Mac, AlbumVault Pro (PhotoVault) for iPhone, Thali and TrendFrame (coming soon), and Project Ledger.">
+<meta property="og:description" content="Photo Cleaner for iPhone and iPad, Aether for Mac, AlbumVault Pro for iPhone, Thali and TrendFrame (coming soon), and Project Ledger.">
 <meta property="og:url" content="https://magsystech.com/">
 <meta property="og:image" content="https://magsystech.com/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -220,12 +220,12 @@ html:not(.js) .controls{display:none}
 .vault{background:var(--soft)}
 .vault .new,.vault .chips li{background:var(--bg)}
 .vault .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end}
-.aka{margin-top:8px;font-size:15px;color:var(--muted)}
 .vault .tagline{margin-bottom:0}
 .price{margin:4px 0 26px;font-weight:600;max-width:34em}
 .strip{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2.2vw,32px);margin-top:clamp(44px,6vw,80px)}
 .strip li{text-align:center;font-size:14px;line-height:1.3;color:var(--muted)}
 .strip .phone{margin-bottom:16px}
+.slides img{display:block;width:100%;height:auto;border-radius:clamp(14px,1.6vw,22px)}
 
 /* Aether: dark in both themes, like the app */
 .aether{position:relative;overflow:hidden;background:var(--deep);color:var(--on-dark);
@@ -325,6 +325,8 @@ html:not(.js) .controls{display:none}
   .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:40px calc(-1 * var(--gut)) 0;padding:4px var(--gut) 12px}
   .strip::-webkit-scrollbar{display:none}
   .strip li{flex:0 0 40%;scroll-snap-align:start}
+  .slides{scroll-padding:0 var(--gut)}
+  .slides li{flex:0 0 min(62%,260px)}
   .facts,.cards,.also,.foot .top{grid-template-columns:minmax(0,1fr)}
   .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -463,7 +465,6 @@ html:not(.js) .controls{display:none}
           <img class="icon" src="/img/pv-icon-2.png" width="64" height="64" alt="" loading="lazy">
           <p class="status"><i class="dot"></i>iPhone · On the App Store</p>
           <h2 id="h-pv">AlbumVault Pro</h2>
-          <p class="aka">Shown as PhotoVault on your iPhone</p>
           <p class="tagline">Private photos and videos, encrypted on your iPhone. Your pattern is the&nbsp;key.</p>
         </div>
         <div class="prose">
@@ -476,12 +477,12 @@ html:not(.js) .controls{display:none}
           </div>
         </div>
       </div>
-      <ul class="strip" aria-label="Screens from AlbumVault Pro">
-        <li><div class="phone"><img loading="lazy" src="/img/pv-vault.jpg" width="540" height="1174" alt="A vault named Family: a grid of photos, all 27 items backed up and encrypted."></div>Not just hidden. Encrypted.</li>
-        <li><div class="phone"><img loading="lazy" src="/img/pv-pattern.jpg" width="540" height="1174" alt="The unlock screen: a pattern drawn on the 5 by 5 grid of dots. Each pattern opens its own vault."></div>Your pattern is the&nbsp;key</li>
-        <li><div class="phone"><img loading="lazy" src="/img/pv-backup.jpg" width="540" height="1174" alt="Backup and Recovery: encrypted backup to iCloud is on, and all 27 items are backed up."></div>Backed up, still&nbsp;encrypted</li>
-        <li><div class="phone"><img loading="lazy" src="/img/pv-search.jpg" width="540" height="1174" alt="Searching for “Pass” finds photos of a passport and of passes by their text."></div>Find a photo by its&nbsp;text</li>
-        <li><div class="phone"><img loading="lazy" src="/img/pv-disguise.jpg" width="540" height="1174" alt="The App Icon picker: Notes is selected; Calculator, Weather and other icons are Pro."></div>Hide the app&nbsp;itself</li>
+      <ul class="strip slides" aria-label="Screens from AlbumVault Pro">
+        <li><img loading="lazy" src="/img/av-01-vault.jpg" width="720" height="1566" alt="Not just hidden. Encrypted. A vault named Family on an iPhone: a grid of photos, all backed up."></li>
+        <li><img loading="lazy" src="/img/av-02-personal-work.jpg" width="720" height="1566" alt="Personal. Work. Kept apart. Each pattern opens its own vault."></li>
+        <li><img loading="lazy" src="/img/av-03-decoy.jpg" width="720" height="1566" alt="Asked to look? Let them. A decoy vault named Kitchen &amp; Garden on an iPhone."></li>
+        <li><img loading="lazy" src="/img/av-06-backup.jpg" width="720" height="1566" alt="Backed up, still encrypted. Backup and Recovery on an iPhone: encrypted backup to iCloud is on."></li>
+        <li><img loading="lazy" src="/img/av-08-disguise.jpg" width="720" height="1566" alt="Hide the app itself. The App Icon screen on an iPhone, with icons such as Notes and Calculator."></li>
       </ul>
     </div>
   </section>
