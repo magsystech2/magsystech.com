@@ -40,8 +40,8 @@ Live at https://magsystech.com, served as static assets by the Cloudflare Worker
 - `site/sitemap.xml` — written by `tools/guides/build.py`. `site/robots.txt` points to it.
 - `site/trendframe/` — TrendFrame's privacy policy, support page and ideas page. The app and App Store Connect link here.
   The privacy policy says the ideas page has no visitor counter, so keep the `no-transform` line for these pages.
-  The home page shows TrendFrame in its list, its own section and the footer. Its pictures there, `site/img/tf-10-*.jpg`, are
-  version 1.0's App Store pictures. The numbers of templates and photo sets are 1.0's too: change them with the app.
+  The home page shows TrendFrame in its list, its own section and the footer. Its pictures there, `site/img/tf-*.jpg`, are
+  version 1.1's App Store pictures. The numbers of templates, photo sets and tunes are 1.1's too: change them with the app.
 - `worker/` — the ideas page (`/trendframe/ideas`, with `site/ideas.js`): `GET` and `POST /api/trendframe/ideas`,
   `POST /api/trendframe/votes`, kept in the D1 database `app-ideas`. New ideas stay hidden until someone has read them
   (see below). Another app needs its name in `APPS` in `worker/index.js` and its own `site/<app>/ideas.html`.
