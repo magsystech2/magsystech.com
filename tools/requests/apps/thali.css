@@ -1,0 +1,6 @@
+/* The plate of the home page */
+.ask{position:relative;isolation:isolate;overflow:clip;background:linear-gradient(#fff8ee,#ffe8cc)}
+.plate{position:absolute;z-index:-1;top:17rem;right:max(20px,calc(50% - 40rem));width:min(30vw,420px);height:auto;translate:0 -50%}
+@media (min-width:56.25em){.say{max-width:33rem}}
+@media (max-width:56.24em){.ask{display:flow-root}.say{padding-bottom:0}.plate{position:static;display:block;width:min(64%,250px);margin:26px auto max(-16%,-62px);translate:none}}
+@media (prefers-color-scheme:dark){.ask{background:linear-gradient(#22180d,#352310)}}

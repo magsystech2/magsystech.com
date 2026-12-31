@@ -1,0 +1,17 @@
+@font-face{font-family:"Bricolage Grotesque";src:url(/tuck-my-apps/fonts/bricolage-grotesque-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url(/tuck-my-apps/fonts/hanken-grotesk.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--title:"Bricolage Grotesque",ui-rounded,system-ui,sans-serif;--text:"Hanken Grotesk",system-ui,sans-serif;--bold:600;--pill:26px}
+#title::placeholder{font-family:var(--text)}
+/* The evening sky, the otter and the blanket of its help page */
+.ask{position:relative;isolation:isolate;overflow:clip;--ink:#fff;--muted:#f1edfa;--edge:#a99fcb;--card:#ffffff1a;--accent:#f5c451;--on:#1b1823;color:var(--ink);background:radial-gradient(90% 62% at 60% 108%,#f3ae88 0,#cf7d83 22%,#8d5280f2 44%,#4b356fa8 68%,#2b235800 100%),linear-gradient(#1b1740,#2c2459 62%,#35295f)}
+.say{padding-bottom:0}
+.otter{display:block;width:min(56%,230px);height:auto;margin:18px 0 0 auto}
+.blanket{--tall:clamp(48px,6vw,84px);display:block;position:relative;width:100vw;height:var(--tall);margin:calc(10px - var(--tall)) calc(50% - 50vw) 0;overflow:visible}
+.blanket path:first-child{fill:#efecf4}
+.blanket path+path{fill:none;stroke:#c6bdd8;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:11 9;vector-effect:non-scaling-stroke}
+@media (prefers-color-scheme:dark){.blanket path:first-child{fill:#1c1923}.blanket path+path{stroke:#4c4560}}
+@media (min-width:56.25em){
+  .ask{background:radial-gradient(56% 92% at 80% 108%,#f3ae88 0,#cf7d83 26%,#8d5280f2 50%,#4b356fa8 74%,#2b235800 100%),linear-gradient(#1b1740,#2c2459 62%,#35295f)}
+  .say{max-width:35rem;padding-bottom:110px}
+  .otter{position:absolute;z-index:-1;right:max(20px,calc(50% - 38rem));bottom:22px;width:min(28vw,350px);margin:0}
+}

@@ -348,7 +348,7 @@ tbody th{color:var(--ink);font-size:0.9375rem}
 .say h2+p{margin:10px 0 0;font-size:1.0625rem;color:var(--muted)}
 .say ul{list-style:none;margin:16px 0 0;padding:0}
 .say li a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
-.say fieldset{display:grid;grid-template-columns:repeat(3,auto);margin:24px 0 22px;padding:4px;border:0;border-radius:14px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.say fieldset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:24px 0 22px;padding:4px;border:0;border-radius:14px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
 .say fieldset label{display:grid;min-width:min-content;cursor:pointer}
 .say input{position:absolute;opacity:0;pointer-events:none}
 .say fieldset span{display:grid;place-items:center;min-height:44px;padding:0 10px;border-radius:10px;font-size:1rem;line-height:1.2;text-align:center;color:var(--muted);transition:background .15s}
@@ -555,9 +555,8 @@ addEventListener('beforeprint',function(){document.querySelectorAll('details').f
 <div class="close"><div class="wrap">
 <section class="say" id="feedback">
 <h2>Feedback and feature requests</h2>
-<p>Tell us what’s missing, what doesn’t work or what you like. We read every message.</p>
+<p>Missing something in AlbumVault? <a href="/albumvault-pro/ideas">Request a feature, or vote for what others asked for</a>. For anything else, write to us. We read every message.</p>
 <ul role="list">
-<li><a href="mailto:support@magsystech.com?subject=AlbumVault%20Pro%3A%20Feature%20request" data-name="Feature request" data-ask="What would you like AlbumVault to do?" data-tip="">Request a feature</a></li>
 <li><a href="mailto:support@magsystech.com?subject=AlbumVault%20Pro%3A%20Feedback" data-name="Feedback" data-ask="What do you like, and what would you change?" data-tip="">Send feedback</a></li>
 <li><a href="mailto:support@magsystech.com?subject=AlbumVault%20Pro%3A%20Problem%20report" data-name="Problem" data-ask="What happened, and what did you expect?" data-tip="Your iPhone model and the app’s version help. The version is in AlbumVault, under Settings › About.">Report a problem</a></li>
 </ul>
@@ -861,7 +860,7 @@ const PLAYS = {"set-up-albumvault":[{"read":5160,"screens":[{"img":"welcome","in
   const named = () => part(location.hash.slice(1));
   addEventListener('hashchange', () => { if (named()) { open(named()); scrollTo(0, 0) } });
 
-  // Feedback and feature requests: three links to an email become a form that writes it. Nothing is sent from here
+  // Feedback and feature requests: two links to an email become a form that writes it. Nothing is sent from here
   const say = document.querySelector('.say'), ways = all('li a', say);
   one('ul', say).outerHTML = `<form><fieldset><legend class="sr">What is it about?</legend>${ways.map((a, i) => `<label><input type="radio" name="way" value="${i}"${i ? '' : ' checked'}><span>${a.dataset.name}</span></label>`).join('')}</fieldset>
 <label class="what" for="words"></label><textarea id="words" name="words" rows="6" aria-describedby="hint"></textarea><p class="hint" id="hint"></p><a class="send">Continue in your email app</a><p class="sent" role="status"></p></form>`;

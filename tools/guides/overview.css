@@ -159,7 +159,7 @@
 .say h2+p{margin:10px 0 0;font-size:1.0625rem;color:var(--muted)}
 .say ul{list-style:none;margin:16px 0 0;padding:0}
 .say li a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
-.say fieldset{display:grid;grid-template-columns:repeat(3,auto);margin:24px 0 22px;padding:4px;border:0;border-radius:14px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.say fieldset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:24px 0 22px;padding:4px;border:0;border-radius:14px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
 .say fieldset label{display:grid;min-width:min-content;cursor:pointer}
 .say input{position:absolute;opacity:0;pointer-events:none}
 .say fieldset span{display:grid;place-items:center;min-height:44px;padding:0 10px;border-radius:10px;font-size:1rem;line-height:1.2;text-align:center;color:var(--muted);transition:background .15s}

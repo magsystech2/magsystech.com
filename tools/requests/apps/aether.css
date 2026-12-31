@@ -1,0 +1,2 @@
+/* Its icon file has an empty margin and its own round corners */
+.bar img{width:50px;height:50px;margin:-5px;border-radius:0}

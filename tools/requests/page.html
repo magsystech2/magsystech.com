@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://magsystech.com/{{slug}}/ideas">
+<title>{{name}} feature requests</title>
+{{top}}{{robots}}<meta name="description" content="Request a feature for {{name}}, or vote for what others asked for.">
+<style>
+{{css}}
+</style>
+<noscript><style>#title,.send,.help,main{display:none}</style></noscript>
+</head>
+<body>
+<div class="ask">
+<header class="bar"><a class="name" href="{{home}}"><img src="{{icon}}" width="40" height="40" alt="">{{name}}</a><nav aria-label="{{name}}">{{links}}</nav></header>
+<div class="say">
+<form id="form" method="dialog">
+<h1><label for="title">{{question}}</label></h1>
+{{state}}<textarea id="title" name="title" rows="1" minlength="4" maxlength="100" required placeholder="I wish it could…" enterkeyhint="next" dir="auto" aria-describedby="rules"></textarea>
+<div class="more"><div>
+<p id="full" role="status"></p>
+<div id="alike" role="status"></div>
+<label for="detail">{{ask}} <span>(optional)</span></label>
+<textarea id="detail" name="detail" rows="3" maxlength="1000" placeholder=" " dir="auto"></textarea>
+<p id="rules">We read every idea before others can see it, but we can't reply here. {{leave}} <span>By sending it, you let us show it and use the idea for free.</span></p>
+</div></div>
+<div class="trap" aria-hidden="true"><label for="subject">Leave this empty</label><input id="subject" name="subject" tabindex="-1" autocomplete="off"></div>
+<button class="send" type="submit">Send my idea</button>
+<p id="said" role="status"></p>
+<p class="help">{{trouble}} <a href="{{help}}">Get help</a></p>
+<noscript><p>This page needs JavaScript. You can also write to <a href="mailto:support@magsystech.com">support@magsystech.com</a>.</p></noscript>
+</form>
+<div id="sent" role="group" aria-labelledby="thanks" aria-describedby="next" tabindex="-1" hidden>
+<h1 id="thanks">Got it, thank you!</h1>
+<p id="next">We read every idea before anyone else sees it. If we can show it, it pops up on this page and others can vote for it. We can't reply here, and we can't promise to build it. But we just might.</p>
+<button class="send" id="again" type="button">I've got another one</button>
+</div>
+</div>
+{{art}}</div>
+<main>
+<div class="over"><h2 id="heading">The wish list so far</h2>
+<label class="sort" id="bar" hidden><span>Sort by</span><select id="sort"><option value="votes">Most votes</option><option value="new">Newest</option></select></label></div>
+<p id="how" hidden>See one you like? Add your vote.</p>
+<ul id="list" role="list" aria-labelledby="heading"></ul>
+<p id="empty">Loading…</p>
+</main>
+<footer>
+<details id="keep"><summary>What we keep, and how to report something</summary>
+{{keep}}
+</details>
+<p>{{foot}}</p>
+</footer>
+<script src="/ideas.js"></script>
+</body>
+</html>

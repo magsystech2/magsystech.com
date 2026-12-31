@@ -5,6 +5,8 @@
   "compatibility_date": "2026-12-16",
   // Errors are logged, visits are not.
   "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } },
+  // Before every deploy, whoever starts it
+  "build": { "command": "zsh tools/check.sh", "watch_dir": "worker" },
   "assets": {
     "directory": "site",
     "not_found_handling": "404-page",
@@ -14,8 +16,12 @@
     { "binding": "DB", "database_name": "app-ideas", "database_id": "bea93597-4d70-4c84-8cba-d40e586e604e", "migrations_dir": "worker/migrations" }
   ],
   "ratelimits": [
-    { "name": "LIMIT", "namespace_id": "2601", "simple": { "limit": 10, "period": 60 } }
+    { "name": "LIMIT", "namespace_id": "2601", "simple": { "limit": 5, "period": 60 } },
+    { "name": "VOTES", "namespace_id": "2602", "simple": { "limit": 20, "period": 60 } }
   ],
+  "send_email": [{ "name": "MAIL" }],
+  // Only their names: where the emails go, and the key of /review. Without them a deploy stops.
+  "secrets": { "required": ["MAIL_TO", "REVIEW_KEY"] },
   "routes": [
     { "pattern": "magsystech.com", "custom_domain": true },
     { "pattern": "www.magsystech.com", "custom_domain": true }

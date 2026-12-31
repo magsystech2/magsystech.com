@@ -46,8 +46,7 @@ URGENT = [("forgot", "Forgot [your ]pattern?", "If the app opens as a calculator
           ("restore", "New iPhone?", "Moved everything over from the old iPhone? Then the lock screen asks for the 9 words. Otherwise, they bring your vault back from its iCloud backup.", "back-up-vault-icloud-recovery-phrase", 4)]
 # Writing to us: the subject of the email, the link to it, its short name in the form, the question above the field, and a hint
 MAIL = "support@magsystech.com"
-WRITE = [("Feature request", "Request a feature", "Feature request", "What would you like AlbumVault to do?", ""),
-         ("Feedback", "Send feedback", "Feedback", "What do you like, and what would you change?", ""),
+WRITE = [("Feedback", "Send feedback", "Feedback", "What do you like, and what would you change?", ""),
          ("Problem report", "Report a problem", "Problem", "What happened, and what did you expect?",
           "Your iPhone model and the app's version help. The version is in AlbumVault, under Settings\u00a0›\u00a0About.")]
 IPHONE = ["how-to-hide-photos-on-iphone", "hide-photos-from-photos-app", "hide-app-iphone-home-screen",
@@ -336,7 +335,7 @@ def overview(guides, maker):
 <div class="close"><div class="wrap">
 <section class="say" id="feedback">
 <h2>Feedback and feature requests</h2>
-<p>{smart("Tell us what's missing, what doesn't work or what you like. We read every message.")}</p>
+<p>Missing something in AlbumVault? <a href="/albumvault-pro/ideas">Request a feature, or vote for what others asked for</a>. For anything else, write to us. We read every message.</p>
 <ul role="list">
 {ways}
 </ul>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://magsystech.com/aether/ideas">
+<title>Aether feature requests</title>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#1e1e1e" media="(prefers-color-scheme:dark)">
+<meta name="description" content="Request a feature for Aether, or vote for what others asked for.">
+<style>
+:root{color-scheme:light dark;--text:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--title:var(--text);--bold:700;--tight:-.025em;--wide:normal;--round:14px;--pill:12px;
+  --gut:max(20px,env(safe-area-inset-left),env(safe-area-inset-right));--page:46rem;--side:4.5rem}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.5 var(--text);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h1,h2{font-family:var(--title);font-weight:var(--bold);font-stretch:var(--wide);letter-spacing:var(--tight);text-wrap:balance}
+a{color:var(--accent);text-underline-offset:.18em}
+button,textarea,select{font:inherit;color:inherit;letter-spacing:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.ask,main,footer{padding-inline:max(var(--gut),calc((100% - var(--page))/2))}
+main{padding-top:28px}
+/* The app */
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 20px;padding-top:max(14px,env(safe-area-inset-top))}
+.bar a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.bar .name{gap:12px;color:var(--ink);font-family:var(--title);font-weight:var(--bold);font-stretch:var(--wide);font-size:1.125rem;letter-spacing:-.01em}
+.bar img{border-radius:23%}
+.bar nav{display:flex;gap:20px}
+.bar nav a{color:var(--muted)}
+.bar nav a:hover{color:var(--ink)}
+/* The question, and an answer as large as the question */
+.say{padding:clamp(36px,8vw,76px) 0 44px}
+h1{font-size:min(11.5vw,clamp(2.125rem,1.2rem + 4.2vw,3.75rem));line-height:1.06;overflow-wrap:anywhere}
+textarea{display:block;width:100%;resize:none;field-sizing:content}
+.state{margin-top:14px;color:var(--muted)}
+#title{margin-top:clamp(18px,3vw,28px);padding:6px 0 10px;border:0;border-bottom:3px solid var(--accent);border-radius:0;background:none;font-family:var(--title);font-weight:var(--bold);font-stretch:var(--wide);font-size:clamp(1.375rem,1.05rem + 1.5vw,1.875rem);line-height:1.25;letter-spacing:-.015em;caret-color:var(--accent)}
+#title:focus-visible{outline:0;box-shadow:0 3px 0 var(--accent)}
+::placeholder{color:var(--muted);opacity:1;font-weight:400}
+.more>div::before{content:"";display:block;height:20px}
+.more label{display:block;margin-bottom:6px;font-weight:600}
+.more label span{color:var(--muted);font-weight:400}
+#full{margin-bottom:14px;font-weight:600}
+#full:empty{margin:0}
+#alike{display:grid;justify-items:start;margin-bottom:18px}
+#alike:empty{margin:0}
+#alike a{display:flex;align-items:center;min-height:40px}
+#list li{scroll-margin-top:20px}
+#list li:target .vote{outline:3px solid var(--accent);outline-offset:3px}
+#detail{min-height:6.2rem;padding:10px 14px;border:1px solid var(--edge);border-radius:var(--round);background:var(--card)}
+@supports selector(:has(a)){
+  .more{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .28s cubic-bezier(.2,.8,.2,1),visibility .28s}
+  .more>div{overflow:hidden;padding-inline:6px;margin-inline:-6px}
+  form:has(#title:not(:placeholder-shown),#detail:not(:placeholder-shown),#detail:focus) .more{grid-template-rows:1fr;visibility:visible}
+}
+#rules{max-width:36rem;margin-top:14px;color:var(--muted);font-size:.9375rem;line-height:1.45}
+#rules span{color:var(--ink)}
+.send{display:block;min-height:50px;margin-top:22px;padding:0 24px;border:1px solid transparent;border-radius:var(--pill);background:var(--accent);color:var(--on);font-weight:650;cursor:pointer}
+.send:hover{filter:brightness(1.08)}
+#again{border-color:var(--edge);background:none;color:var(--ink)}
+.trap{position:absolute;left:-9999px}
+#said{margin-top:16px;font-weight:600}
+#said:empty{margin:0}
+.help{margin-top:18px;color:var(--muted)}
+.help a{color:inherit}
+.help a:hover{color:var(--ink)}
+#sent:focus{outline:0}
+.cheer{position:fixed;z-index:9;inset:0;overflow:hidden;pointer-events:none}
+.cheer i{position:absolute}
+#next{max-width:34rem;margin-top:clamp(18px,3vw,28px);font-size:1.1875rem}
+noscript p{margin-top:16px}
+/* What others asked for: votes in one column, words in the other */
+main{padding-bottom:56px}
+.over{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:44px}
+h2{font-size:1.375rem;line-height:1.2}
+#how{margin:-4px 0 14px;color:var(--muted)}
+.sort{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.9375rem}
+.sort select{appearance:none;font-size:1rem;min-height:44px;padding:0 34px 0 14px;border:1px solid var(--edge);border-radius:var(--pill);color:var(--ink);background:var(--card) no-repeat right 14px center/10px 6px var(--down)}
+#list{list-style:none}
+#list li{display:grid;grid-template-columns:var(--side) minmax(0,1fr);padding:18px 0;border-top:1px solid var(--line)}
+#list li>div{align-self:center;overflow-wrap:anywhere}
+#list h3{font-size:1.125rem;line-height:1.35;font-weight:650;text-wrap:balance}
+#list p{margin-top:4px;color:var(--muted);white-space:pre-line}
+#list .note{color:var(--ink)}
+#list .note:empty{margin:0}
+.vote{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:max(52px,3.25rem);height:max(58px,3.625rem);padding:0;border:1px solid var(--edge);border-radius:var(--round);background:var(--card);color:var(--accent);line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vote::before{content:"";border:solid transparent;border-width:0 7px 8px;border-bottom-color:currentColor;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.vote[aria-pressed=false]::before{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.vote b{font-weight:650;font-variant-numeric:tabular-nums}
+.vote[aria-pressed=false]:enabled:hover::before{transform:translateY(-2px)}
+.vote[aria-pressed=true]{border-color:var(--accent);background:var(--accent);color:var(--on)}
+.vote[aria-pressed=true]::before{width:7px;height:12px;margin-bottom:1px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.vote:disabled{border-color:transparent;background:none;color:var(--muted);cursor:default}
+.tag{display:inline-block;margin-top:8px;padding:3px 9px;border-radius:7px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--ink);font-size:.8125rem;font-weight:600}
+#list .own>span{display:grid;place-items:center;width:max(52px,3.25rem);height:max(58px,3.625rem);border:1px dashed var(--edge);border-radius:var(--round);color:var(--muted);font-size:.8125rem;font-weight:600}
+#empty{padding:14px 0;border-top:1px solid var(--line);color:var(--muted)}
+footer{padding-block:20px 48px;border-top:1px solid var(--line);color:var(--muted);font-size:.9375rem}
+summary{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding-block:8px;color:var(--ink);font-weight:600;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:translateY(2px) rotate(225deg)}
+details p{max-width:40rem;margin-bottom:12px}
+@media (max-width:560px){
+  :root{--side:4.125rem}
+  .send{width:100%}
+  .bar nav{gap:16px;font-size:.9375rem}
+  .over{flex-wrap:nowrap}
+  .sort span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media (prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}}
+:root{--paper:#ffffff;--card:#ffffff;--ink:#1d1d1f;--muted:#5f6368;--line:#e3e3e6;--accent:#0c7f6a;--on:#ffffff;--edge:#89898b;--down:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='m1 1 4 4 4-4' fill='none' stroke='%235f6368' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");--cheer:#3fd2b0 #2f6fed #0c7f6a #8fe3ff}
+@media (prefers-color-scheme:dark){:root{--paper:#1e1e1e;--card:#272928;--ink:#f2f2f4;--muted:#a8a8ad;--line:#3a3a3e;--accent:#3fd2b0;--on:#04110f;--edge:#919292;--down:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='m1 1 4 4 4-4' fill='none' stroke='%23a8a8ad' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}}
+/* Its icon file has an empty margin and its own round corners */
+.bar img{width:50px;height:50px;margin:-5px;border-radius:0}
+</style>
+<noscript><style>#title,.send,.help,main{display:none}</style></noscript>
+</head>
+<body>
+<div class="ask">
+<header class="bar"><a class="name" href="/#aether"><img src="/img/aether-icon.png" width="40" height="40" alt="">Aether</a><nav aria-label="Aether"><a href="/aether/support">Support</a><a href="/aether/privacy">Privacy</a></nav></header>
+<div class="say">
+<form id="form" method="dialog">
+<h1><label for="title">Teach Aether a new trick</label></h1>
+<textarea id="title" name="title" rows="1" minlength="4" maxlength="100" required placeholder="I wish it could…" enterkeyhint="next" dir="auto" aria-describedby="rules"></textarea>
+<div class="more"><div>
+<p id="full" role="status"></p>
+<div id="alike" role="status"></div>
+<label for="detail">When would you use it? <span>(optional)</span></label>
+<textarea id="detail" name="detail" rows="3" maxlength="1000" placeholder=" " dir="auto"></textarea>
+<p id="rules">We read every idea before others can see it, but we can’t reply here. Please leave out names, emails and anything private. <span>By sending it, you let us show it and use the idea for free.</span></p>
+</div></div>
+<div class="trap" aria-hidden="true"><label for="subject">Leave this empty</label><input id="subject" name="subject" tabindex="-1" autocomplete="off"></div>
+<button class="send" type="submit">Send my idea</button>
+<p id="said" role="status"></p>
+<p class="help">Something not working? <a href="/aether/support">Get help</a></p>
+<noscript><p>This page needs JavaScript. You can also write to <a href="mailto:support@magsystech.com">support@magsystech.com</a>.</p></noscript>
+</form>
+<div id="sent" role="group" aria-labelledby="thanks" aria-describedby="next" tabindex="-1" hidden>
+<h1 id="thanks">Got it, thank you!</h1>
+<p id="next">We read every idea before anyone else sees it. If we can show it, it pops up on this page and others can vote for it. We can’t reply here, and we can’t promise to build it. But we just might.</p>
+<button class="send" id="again" type="button">I’ve got another one</button>
+</div>
+</div>
+</div>
+<main>
+<div class="over"><h2 id="heading">The wish list so far</h2>
+<label class="sort" id="bar" hidden><span>Sort by</span><select id="sort"><option value="votes">Most votes</option><option value="new">Newest</option></select></label></div>
+<p id="how" hidden>See one you like? Add your vote.</p>
+<ul id="list" role="list" aria-labelledby="heading"></ul>
+<p id="empty">Loading…</p>
+</main>
+<footer>
+<details id="keep"><summary>What we keep, and how to report something</summary>
+<p>We keep your request, which app it’s for and when you sent it. If you vote, we keep the vote with a random number your browser made up, so we can’t tell whose it is. As long as your browser remembers both and the request isn’t marked “Done”, you can take the vote back.</p>
+<p>We don’t ask for your name or email. To stop floods, we count how many requests and votes come from your internet address in a minute, but we don’t save the address. Cloudflare hosts this website, stores requests and votes for us and sees your internet address, as any host does. This page has no ads, no visitor counter and nothing from other companies.</p>
+<p>We don’t show repeats, insults, ads, private details or anything that isn’t about the app, and we delete what we don’t show. The rest stays as long as this page does. “Planned” means we want to build it, but plans can change.</p>
+<p>To have a request removed, or to report one, write to us, MagSys, at <a href="mailto:support@magsystech.com">support@magsystech.com</a> and tell us what it says. A backup can hold it for up to 30 more days.</p>
+<p>Some laws ask for a reason to keep this. Ours is a legitimate interest: finding out what people want from our apps. You can object, ask what we have, or complain, to us or to the data protection authority where you live.</p>
+</details>
+<p><a href="/aether/support">Support</a> · <a href="/aether/privacy">Privacy</a> · <a href="/">MagSys</a></p>
+</footer>
+<script src="/ideas.js"></script>
+</body>
+</html>

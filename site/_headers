@@ -7,12 +7,13 @@
 /img/*
   Cache-Control: public, max-age=2592000
 /trendframe/*
+  ! Cache-Control
   Cache-Control: public, max-age=0, must-revalidate, no-transform
-/trendframe/ideas
-  Content-Security-Policy: default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
 /tuck-my-apps/*
+  ! Cache-Control
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 /reachlight/*
+  ! Cache-Control
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 /albumvault-pro/
   Cache-Control: public, max-age=0, must-revalidate, no-transform
@@ -22,3 +23,13 @@
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 /albumvault-pro/guides/img/*
   Cache-Control: public, max-age=86400
+/:app/ideas
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+  Content-Security-Policy: default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; font-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+/review
+  ! Cache-Control
+  ! Referrer-Policy
+  Cache-Control: no-store, no-transform
+  Referrer-Policy: no-referrer
+  X-Robots-Tag: noindex, nofollow
+  Content-Security-Policy: default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'

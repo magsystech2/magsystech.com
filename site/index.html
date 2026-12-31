@@ -47,9 +47,9 @@
   --nav-panel:#fff; --nav-panel-line:rgb(11 41 65 / .08); --nav-panel-shadow:rgb(11 41 65 / .14);
   --hero-bg:#f6fbff url(/img/lake-mirror.svg) center bottom / cover no-repeat;
   /* Small screens: the landscape sits behind the stacked hero picture and fades out just below it.
-     --sky-h = the picture's bottom (nav + top padding + its height) plus 40px. */
-  --sky-h:calc(100px + clamp(44px,6vw,96px) + min(100vw - 2 * var(--gut), 520px) * .86);
-  --hero-bg-sm:linear-gradient(rgb(246 251 255 / 0) calc(var(--sky-h) - 120px),#f6fbff calc(var(--sky-h) - 4px)) 0 0 / 100% var(--sky-h) no-repeat,url(/img/lake-mirror.svg) 32% 0 / auto var(--sky-h) no-repeat,#f6fbff;
+     --sky-h = the picture's bottom (top padding + its height) plus 40px. */
+  --sky-h:calc(40px + clamp(44px,6vw,96px) + min(100vw - 2 * var(--gut), 520px) * .86);
+  --hero-bg-sm:linear-gradient(rgb(246 251 255 / 0) calc(var(--sky-h) - 120px),#f6fbff calc(var(--sky-h) - 4px)) 0 0 / 100% calc(var(--sky-h) + 1px) no-repeat,url(/img/lake-mirror.svg) 32% 0 / auto var(--sky-h) no-repeat,#f6fbff;
   --hero-glow:none; --hero-ink:#102b40; --hero-muted:#294659;
   --shelf-bg:rgb(255 255 255 / .74); --shelf-hover:#fff; --shelf-ring:rgb(11 41 65 / .1); --shelf-icon-ring:rgb(11 26 38 / .08);
   --win-shadow:0 0 0 1px rgb(11 26 38 / .16),0 30px 70px rgb(11 41 65 / .28); --phone-drop:0 18px 40px rgb(11 41 65 / .2);
@@ -57,10 +57,11 @@
   --glass:rgb(255 255 255 / .66); --glass-shadow:inset 0 1px 0 rgb(255 255 255 / .7),0 0 0 1px rgb(11 26 38 / .08),0 8px 24px rgb(11 26 38 / .12);
   --thali-art:linear-gradient(180deg,#fff8ee,#ffe8cc); --cut-art:linear-gradient(160deg,#f7f1e3,#eadfc6); --cut-ink:#1c1915; --cut-out:#dccba4; --cut-out-ink:#6d5a34;
   --foot-bg:#f5f5f7; --foot-ink:#0b1a26; --foot-text:#51616e; --foot-line:#dde3e8; --foot-mail:#00665f; --foot-edge:inset 0 1px 0 #dde3e8;
-  --pop:#fff; --pop-line:rgb(11 26 38 / .1); --pop-shadow:0 18px 40px rgb(11 41 65 / .16);
+  --pop:#fff; --sun:#ffd55f; --sun-ink:#102b40; --pop-line:rgb(11 26 38 / .1); --pop-shadow:0 18px 40px rgb(11 41 65 / .16);
   --text:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --wrap:1180px;
+  --bar:48px;
   --gut:max(5vw,20px);
 }
 :root[data-theme=dark]{color-scheme:dark;
@@ -78,7 +79,7 @@
   --glass:rgb(20 36 50 / .66); --glass-shadow:inset 0 1px 0 rgb(255 255 255 / .08),0 0 0 1px rgb(255 255 255 / .08),0 8px 24px rgb(0 0 0 / .4);
   --thali-art:linear-gradient(180deg,#22180d,#352310); --cut-art:linear-gradient(160deg,#211c13,#332a1a); --cut-ink:#f5ecd8; --cut-out:#5b4a29; --cut-out-ink:#e2d0a4;
   --foot-bg:#04101a; --foot-ink:#fff; --foot-text:#b5c5d2; --foot-line:rgb(255 255 255 / .1); --foot-mail:#39dbc1; --foot-edge:none;
-  --pop:#0e2030; --pop-line:rgb(255 255 255 / .12); --pop-shadow:0 18px 40px rgb(0 0 0 / .45)}
+  --pop:#0e2030; --sun:#12283a; --sun-ink:#ffd970; --pop-line:rgb(255 255 255 / .12); --pop-shadow:0 18px 40px rgb(0 0 0 / .45)}
 /* No JavaScript: follow the system setting (same tokens as above). */
 @media (prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;
   --bg:#07131d; --soft:#0b1a27; --card:#0e2030; --ink:#e9eff4; --muted:#9fb1bf; --line:#1c3142;
@@ -95,9 +96,9 @@
   --glass:rgb(20 36 50 / .66); --glass-shadow:inset 0 1px 0 rgb(255 255 255 / .08),0 0 0 1px rgb(255 255 255 / .08),0 8px 24px rgb(0 0 0 / .4);
   --thali-art:linear-gradient(180deg,#22180d,#352310); --cut-art:linear-gradient(160deg,#211c13,#332a1a); --cut-ink:#f5ecd8; --cut-out:#5b4a29; --cut-out-ink:#e2d0a4;
   --foot-bg:#04101a; --foot-ink:#fff; --foot-text:#b5c5d2; --foot-line:rgb(255 255 255 / .1); --foot-mail:#39dbc1; --foot-edge:none;
-  --pop:#0e2030; --pop-line:rgb(255 255 255 / .12); --pop-shadow:0 18px 40px rgb(0 0 0 / .45)}}
+  --pop:#0e2030; --sun:#12283a; --sun-ink:#ffd970; --pop-line:rgb(255 255 255 / .12); --pop-shadow:0 18px 40px rgb(0 0 0 / .45)}}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:72px;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--bar) + 12px);scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--text);letter-spacing:-.012em;
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
@@ -113,22 +114,25 @@ ul{padding:0}
 .in{max-width:var(--wrap);margin:0 auto}
 .band{padding:clamp(72px,9vw,128px) max(var(--gut),env(safe-area-inset-right)) clamp(72px,9vw,128px) max(var(--gut),env(safe-area-inset-left))}
 
-/* Navigation: the one glass layer, over every section */
+/* Navigation: every app in one bar, evenly spread. The one glass layer, over every section */
 .nav{position:sticky;top:0;z-index:50;color:var(--nav-ink);background:var(--nav-bg);
   -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
   box-shadow:inset 0 -1px 0 var(--nav-line)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.nav{background:var(--nav-solid)}}
-.nav .in{max-width:calc(var(--wrap) + 2 * var(--gut));height:60px;padding:0 var(--gut);display:flex;align-items:center;gap:24px}
+.nav .in{max-width:calc(var(--wrap) + 2 * var(--gut));height:var(--bar);padding:0 max(var(--gut),env(safe-area-inset-right)) 0 max(var(--gut),env(safe-area-inset-left));display:flex;align-items:center}
+.nav .brand{font-size:19px}
 .brand{display:inline-flex;align-items:center;gap:8px;margin-right:auto;color:var(--nav-ink);font:650 21px/1 var(--display);letter-spacing:-.03em}
 .brand:hover{text-decoration:none}
 .mark .m1{fill:var(--m1)}.mark .m2{fill:var(--m2)}.mark .m3{fill:var(--m3)}
-.nav ul{display:flex;gap:clamp(18px,2.3vw,28px);list-style:none}
-.nav ul a{display:block;padding:8px 0;color:var(--nav-link);font-size:14px;white-space:nowrap}
+.nav nav{flex:1}
+.nav ul{display:flex;justify-content:space-evenly;list-style:none}
+.nav ul a{display:block;margin:0 -8px;padding:14px 8px;color:var(--nav-link);font-size:13px;line-height:20px;white-space:nowrap}
+@media (min-width:901px){.nav ul a:focus-visible{outline-offset:-6px}}
 .nav ul a:hover{color:var(--nav-hover);text-decoration:none}
 .nav .menu{display:none}
 
 /* Appearance menu: Light, Dark or System, in the nav's top-right corner */
-.theme{position:relative;flex:none;margin:0 -12px 0 -6px}
+.theme{position:relative;flex:none;margin:0 -12px}
 html:not(.js) .theme{display:none}
 .theme-btn{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--nav-link);cursor:pointer}
 .theme-btn:hover,.theme-btn[aria-expanded=true]{color:var(--nav-hover);background:var(--nav-tint)}
@@ -144,9 +148,13 @@ html:not(.js) .theme{display:none}
 .theme-menu .ck{margin-left:auto;color:var(--accent);visibility:hidden}
 .theme-menu [aria-checked=true] .ck{visibility:visible}
 
+/* One line of news. It scrolls away with the page */
+.news{padding:14px max(var(--gut),env(safe-area-inset-right)) 14px max(var(--gut),env(safe-area-inset-left));background:var(--sun);color:var(--sun-ink);font-size:14px;line-height:20px;text-align:center}
+.news a{display:inline-block;margin:-14px 0;padding:14px 0;color:inherit;font-weight:650;white-space:nowrap}
+
 /* Hero */
-.hero{position:relative;overflow:hidden;background:var(--hero-bg);color:var(--hero-ink);margin-top:-60px;
-  padding:calc(60px + clamp(34px,4.4vw,72px)) max(var(--gut),env(safe-area-inset-right)) clamp(36px,4.4vw,72px) max(var(--gut),env(safe-area-inset-left))}
+.hero{position:relative;overflow:hidden;background:var(--hero-bg);color:var(--hero-ink);
+  padding:clamp(34px,4.4vw,72px) max(var(--gut),env(safe-area-inset-right)) clamp(36px,4.4vw,72px) max(var(--gut),env(safe-area-inset-left))}
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;
   background:var(--hero-glow)}
 .hero .in{position:relative;max-width:1240px;margin:0 auto;text-align:center}
@@ -336,7 +344,7 @@ html:not(.js) .controls{display:none}
 .facts .chips li{color:var(--on-dark)}
 
 /* In development. One app on its own: its picture sits beside the text. */
-.dev .lede{margin-top:14px;max-width:32em;font-size:clamp(19px,1.8vw,22px);color:var(--muted);text-wrap:balance}
+.lede{margin-top:14px;max-width:32em;font-size:clamp(19px,1.8vw,22px);color:var(--muted);text-wrap:balance}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);margin-top:clamp(36px,5vw,56px)}
 .card{display:flex;flex-direction:column;border-radius:28px;overflow:hidden;background:var(--card);scroll-margin-top:72px}
 .card .art{display:grid;place-items:end center;height:clamp(230px,23vw,290px);overflow:hidden}
@@ -368,6 +376,12 @@ html:not(.js) .controls{display:none}
 .ledger h3{font-size:26px;letter-spacing:-.025em}
 .ledger .tag{margin:2px 0 6px;font:500 19px/1.3 var(--display);letter-spacing:-.015em}
 .ledger .plat{margin:4px 0 10px}
+
+/* Feature requests: one page for each app */
+.asks{padding-top:0}
+.pick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px 16px;margin-top:clamp(32px,4vw,48px);list-style:none}
+.pick a{display:grid;justify-items:start;gap:12px;color:var(--ink);font:600 16px/1.3 var(--display);letter-spacing:-.015em}
+.pick img{width:clamp(64px,6vw,80px);height:auto;border-radius:22.5%;box-shadow:0 0 0 1px var(--shelf-icon-ring)}
 
 /* Footer */
 .foot{background:var(--foot-bg);color:var(--foot-text);box-shadow:var(--foot-edge);font-size:15px;
@@ -413,21 +427,25 @@ html:not(.js) .controls{display:none}
   .slides li{flex:0 0 min(62%,260px)}
   .facts,.cards,.also,.foot .top{grid-template-columns:minmax(0,1fr)}
   .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pick{grid-template-columns:repeat(auto-fill,minmax(max(4.8em,26%),1fr))}
 }
 @media (max-width:900px){
-  .js .nav .in{gap:2px}
+  .js .nav .in{gap:14px}
+  .js .nav nav{flex:none}
+  html:has(.menu[aria-expanded=true]){overflow:hidden}
   .js .nav .menu{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 6px;border:0;background:none;color:var(--nav-ink);font:500 16px/1 var(--text);cursor:pointer}
   .js .nav .menu svg{transition:transform .2s}
   .js .nav .menu[aria-expanded=true] svg{transform:rotate(180deg)}
-  .js .nav ul{display:none;position:absolute;left:0;right:0;top:60px;flex-direction:column;gap:0;padding:6px var(--gut) 18px;background:var(--nav-panel);box-shadow:0 24px 40px var(--nav-panel-shadow)}
+  .js .nav ul{display:none;position:absolute;left:0;right:0;top:var(--bar);height:calc(100dvh - var(--bar));overflow:auto;flex-direction:column;justify-content:flex-start;padding:14px max(var(--gut),env(safe-area-inset-right)) 32px max(var(--gut),env(safe-area-inset-left));background:var(--nav-panel)}
   .js .nav .menu[aria-expanded=true]+ul{display:flex}
-  .js .nav ul a{padding:14px 0;font-size:17px;color:var(--nav-ink);border-bottom:1px solid var(--nav-panel-line)}
+  .js .nav ul a{margin:0;padding:8px 0;color:var(--nav-ink);font:600 28px/1.2 var(--display);letter-spacing:-.025em}
   html:not(.js) .nav .in{height:auto;flex-wrap:wrap;padding-block:12px}
-  html:not(.js) .nav ul{flex-wrap:wrap;gap:4px 18px}
+  html:not(.js) .nav nav{flex:none;width:100%}
+  html:not(.js) .nav ul{flex-wrap:wrap;justify-content:flex-start;gap:0 18px}
 }
 @media (max-width:640px){
   /* The landscape is drawn taller here, so the words stay on the sky and the slides stand on the hills and the lake. */
-  :root{--sky-h:calc(379px + min(46vw,196px) * 2.3)}
+  :root{--sky-h:calc(319px + min(46vw,196px) * 2.3)}
   .hero .stage{--cw:min(46vw,196px);--lw:min(78vw,400px)}
   .hero .fan.l{--top:50%}
   .hero .fan.p .card:is([data-pos="2"],[data-pos="-2"]){opacity:0}
@@ -475,15 +493,16 @@ html:not(.js) .controls{display:none}
       <svg class="mark" viewBox="0 0 64 52" width="30" height="25" aria-hidden="true"><path class="m1" d="M1 46 17 8Q20 1 25 7L38 26 31 39 22 25 14 44Q12 48 8 48H2Q0 48 1 46Z"/><path class="m2" d="M26 31 42 6Q46 0 49 8L63 46Q64 48 62 48H54Q51 48 50 45L44 25 35 40Q32 45 29 40Z"/><path class="m3" d="M26 31 32 22 38 31 35 40Q32 45 29 40Z"/></svg>
       <span>MagSys</span>
     </a>
-    <nav aria-label="Apps">
-      <button class="menu" type="button" aria-expanded="false" aria-controls="apps">Apps <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8l4-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <nav aria-label="Main">
+      <button class="menu" type="button" aria-expanded="false" aria-controls="apps">Menu <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8l4-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <ul id="apps">
         <li><a href="#photo-cleaner">Photo Cleaner</a></li>
         <li><a href="#albumvault-pro">AlbumVault Pro</a></li>
         <li><a href="#trendframe">TrendFrame</a></li>
         <li><a href="#reachlight">Reachlight</a></li>
         <li><a href="#aether">Aether</a></li>
-        <li><a href="#in-development">In development</a></li>
+        <li><a href="#in-development">Thali</a></li>
+        <li><a href="#feature-requests">Feature requests</a></li>
         <li><a href="#contact">Support</a></li>
       </ul>
     </nav>
@@ -499,6 +518,8 @@ html:not(.js) .controls{display:none}
 </header>
 
 <main id="main">
+  <p class="news">Our apps take requests. <a class="more" href="#feature-requests">Suggest a feature</a></p>
+
   <section class="hero" aria-labelledby="h-hero">
     <div class="in">
       <h1 id="h-hero">Apps for iPhone, iPad and Mac.</h1>
@@ -538,8 +559,8 @@ html:not(.js) .controls{display:none}
         </div>
         <div class="fan p" data-app="av" style="--acc:#c8802f;--acc-soft:rgb(200 128 47 / .26)">
           <div class="card" data-dwell="5400"><img loading="lazy" data-src="/img/pv-unlock.jpg?v=3" data-anim="/img/pv-unlock.webp?v=4" width="540" height="1174" alt="AlbumVault Pro disguised as a calculator: a pattern drawn across its keys opens the vault named Private, with photos, ID cards and documents kept only on this iPhone."></div>
-          <div class="card"><img loading="lazy" data-src="/img/slides/av-01.webp" width="480" height="1044" alt="AlbumVault Pro on the App Store: Not just hidden. Encrypted."></div>
-          <div class="card"><img loading="lazy" data-src="/img/slides/av-02.webp" width="480" height="1044" alt="AlbumVault Pro on the App Store: Personal. Work. Kept apart."></div>
+          <div class="card"><img loading="lazy" data-src="/img/slides/av-01.webp?v=2" width="480" height="1044" alt="AlbumVault Pro on the App Store: Not just hidden. Encrypted."></div>
+          <div class="card"><img loading="lazy" data-src="/img/slides/av-02.webp?v=2" width="480" height="1044" alt="AlbumVault Pro on the App Store: Personal. Work. Kept apart."></div>
         </div>
         <div class="fan p" data-app="tf" style="--acc:#b08a58;--acc-soft:rgb(176 138 88 / .28)">
           <div class="card"><img loading="lazy" data-src="/img/slides/tf-01.webp" width="480" height="1044" alt="TrendFrame on the App Store: Your camera roll, now a reel."></div>
@@ -592,6 +613,7 @@ html:not(.js) .controls{display:none}
         <div class="actions">
           <a class="store-badge" href="https://apps.apple.com/app/id6843797265"><img src="/photo-cleaner/app-store-badge.svg" width="144" height="48" alt="Download Photo Cleaner on the App Store"></a>
           <a class="more" href="/photo-cleaner/support">Privacy and support</a>
+          <a class="more" href="/photo-cleaner/ideas">Request a feature</a>
         </div>
         <p class="fine">Formerly Bestframe.</p>
       </div>
@@ -614,6 +636,7 @@ html:not(.js) .controls{display:none}
           <div class="actions">
             <a class="store-badge" href="https://apps.apple.com/app/id6850434224"><img src="/photo-cleaner/app-store-badge.svg" width="144" height="48" alt="Download AlbumVault Pro on the App Store"></a>
             <a class="more" href="/albumvault-pro/guides/">How‑to guides</a>
+            <a class="more" href="/albumvault-pro/ideas">Request a feature</a>
           </div>
         </div>
       </div>
@@ -641,7 +664,7 @@ html:not(.js) .controls{display:none}
         <div class="actions">
           <a class="store-badge" href="https://apps.apple.com/app/id6852615556"><img src="/photo-cleaner/app-store-badge.svg" width="144" height="48" alt="Download TrendFrame on the App Store"></a>
           <a class="more" href="/trendframe/support">Privacy and support</a>
-          <a class="more" href="/trendframe/ideas">Suggest an idea</a>
+          <a class="more" href="/trendframe/ideas">Request a feature</a>
         </div>
       </div>
       <ul class="strip slides" aria-label="Screens from TrendFrame">
@@ -667,6 +690,7 @@ html:not(.js) .controls{display:none}
         <div class="actions">
           <a class="btn" href="/reachlight/">Get Reachlight</a>
           <a class="more" href="/reachlight/support">Privacy and support</a>
+          <a class="more" href="/reachlight/ideas">Request a feature</a>
         </div>
         <p class="fine">For macOS 14.6 or later. Shown with sample data.</p>
       </div>
@@ -713,6 +737,7 @@ html:not(.js) .controls{display:none}
           <div class="actions">
             <a class="btn" href="/downloads/Aether-0.1.dmg">Download test build 0.1</a>
             <a class="more" href="/aether/support">Privacy and support</a>
+            <a class="more" href="/aether/ideas">Request a feature</a>
           </div>
         </div>
       </div>
@@ -750,6 +775,7 @@ html:not(.js) .controls{display:none}
             </div>
             <ul class="chips"><li>Photo of your meal</li><li>Calories and protein</li><li>Katoris and rotis</li><li>Home-style dishes</li><li>Daily targets</li></ul>
             <p class="note">We're testing accuracy on real, weighed Indian meals before launch.</p>
+            <p style="margin-top:18px"><a class="more" href="/thali/ideas">Request a feature</a></p>
           </div>
         </article>
 
@@ -788,6 +814,21 @@ html:not(.js) .controls{display:none}
       </div>
     </div>
   </section>
+
+  <section class="band asks" id="feature-requests" aria-labelledby="h-asks">
+    <div class="in">
+      <h2 id="h-asks">Which app should learn a new trick?</h2>
+      <p class="lede">Pick an app, then suggest a feature or vote for one you love.</p>
+      <ul class="pick">
+        <li><a href="/photo-cleaner/ideas"><img loading="lazy" src="/img/pc-icon.png" width="80" height="80" alt="">Photo Cleaner</a></li>
+        <li><a href="/albumvault-pro/ideas"><img loading="lazy" src="/img/pv-icon-2.png" width="80" height="80" alt="">AlbumVault Pro</a></li>
+        <li><a href="/trendframe/ideas"><img loading="lazy" src="/img/tf-icon.png" width="80" height="80" alt="">TrendFrame</a></li>
+        <li><a href="/reachlight/ideas"><img loading="lazy" src="/img/rl-icon-3.webp" width="80" height="80" alt="">Reachlight</a></li>
+        <li><a href="/aether/ideas"><img loading="lazy" src="/img/aether-icon.png" width="80" height="80" alt="">Aether</a></li>
+        <li><a href="/thali/ideas"><img loading="lazy" src="/img/thali-icon.svg" width="80" height="80" alt="">Thali</a></li>
+      </ul>
+    </div>
+  </section>
 </main>
 
 <footer class="foot" id="contact">
@@ -799,11 +840,11 @@ html:not(.js) .controls{display:none}
         <p>Write to <a href="mailto:support@magsystech.com">support@magsystech.com</a>.</p>
       </div>
       <nav class="cols" aria-label="Support and privacy">
-        <div><h3>Photo Cleaner</h3><ul><li><a href="/photo-cleaner/support">Support</a></li><li><a href="/photo-cleaner/privacy">Privacy policy</a></li></ul></div>
-        <div><h3>AlbumVault Pro</h3><ul><li><a href="/albumvault-pro/guides/">How‑to guides</a></li></ul></div>
-        <div><h3>Reachlight</h3><ul><li><a href="/reachlight/support">Support</a></li><li><a href="/reachlight/privacy">Privacy policy</a></li><li><a href="/reachlight/">Download</a></li></ul></div>
-        <div><h3>Aether</h3><ul><li><a href="/aether/support">Support</a></li><li><a href="/aether/privacy">Privacy policy</a></li><li><a href="/downloads/Aether-0.1.dmg">Test build 0.1</a></li></ul></div>
-        <div><h3>TrendFrame</h3><ul><li><a href="/trendframe/support">Support</a></li><li><a href="/trendframe/ideas">Ideas</a></li><li><a href="/trendframe/privacy">Privacy policy</a></li></ul></div>
+        <div><h3>Photo Cleaner</h3><ul><li><a href="/photo-cleaner/support">Support</a></li><li><a href="/photo-cleaner/ideas">Feature requests</a></li><li><a href="/photo-cleaner/privacy">Privacy policy</a></li></ul></div>
+        <div><h3>AlbumVault Pro</h3><ul><li><a href="/albumvault-pro/guides/">How‑to guides</a></li><li><a href="/albumvault-pro/ideas">Feature requests</a></li></ul></div>
+        <div><h3>Reachlight</h3><ul><li><a href="/reachlight/support">Support</a></li><li><a href="/reachlight/ideas">Feature requests</a></li><li><a href="/reachlight/privacy">Privacy policy</a></li><li><a href="/reachlight/">Download</a></li></ul></div>
+        <div><h3>Aether</h3><ul><li><a href="/aether/support">Support</a></li><li><a href="/aether/ideas">Feature requests</a></li><li><a href="/aether/privacy">Privacy policy</a></li><li><a href="/downloads/Aether-0.1.dmg">Test build 0.1</a></li></ul></div>
+        <div><h3>TrendFrame</h3><ul><li><a href="/trendframe/support">Support</a></li><li><a href="/trendframe/ideas">Feature requests</a></li><li><a href="/trendframe/privacy">Privacy policy</a></li></ul></div>
       </nav>
     </div>
     <div class="legal"><span>Copyright © 2026 MagSys.</span></div>
@@ -866,6 +907,8 @@ html:not(.js) .controls{display:none}
 
   toggle.addEventListener('click', () => { setTheme(false); setMenu(!menuOpen()); });
   document.getElementById('apps').addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  // The open menu covers the page, so it closes when the keyboard moves on
+  document.querySelector('.nav').addEventListener('focusout', e => { if (e.relatedTarget && !e.relatedTarget.closest('.nav')) setMenu(false); });
   document.addEventListener('click', e => {
     if (!e.target.closest('.nav')) setMenu(false);
     if (!e.target.closest('.theme')) setTheme(false);

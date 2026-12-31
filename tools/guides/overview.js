@@ -62,7 +62,7 @@
   const named = () => part(location.hash.slice(1));
   addEventListener('hashchange', () => { if (named()) { open(named()); scrollTo(0, 0) } });
 
-  // Feedback and feature requests: three links to an email become a form that writes it. Nothing is sent from here
+  // Feedback and feature requests: two links to an email become a form that writes it. Nothing is sent from here
   const say = document.querySelector('.say'), ways = all('li a', say);
   one('ul', say).outerHTML = `<form><fieldset><legend class="sr">What is it about?</legend>${ways.map((a, i) => `<label><input type="radio" name="way" value="${i}"${i ? '' : ' checked'}><span>${a.dataset.name}</span></label>`).join('')}</fieldset>
 <label class="what" for="words"></label><textarea id="words" name="words" rows="6" aria-describedby="hint"></textarea><p class="hint" id="hint"></p><a class="send">Continue in your email app</a><p class="sent" role="status"></p></form>`;

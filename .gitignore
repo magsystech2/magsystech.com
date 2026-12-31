@@ -6,3 +6,5 @@ node_modules/
 index.v1.html
 tools/*.png
 __pycache__/
+.dev.vars*
+.env*
