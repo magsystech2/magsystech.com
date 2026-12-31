@@ -14,16 +14,16 @@ Live at https://magsystech.com, served as static assets by the Cloudflare Worker
 ## Layout
 
 - `site/index.html` — the whole page (inline CSS and JS). "Learn more" opens a product sheet; `/#aether` etc. deep-link to one.
-- `site/img/` — app icons, real app screenshots, and the picture a shared link shows, `og-3.jpg`. Browsers and
-  other apps keep these pictures for weeks, so a changed one needs a new file name. The old `og.jpg` and `og-2.jpg`
-  stay: links shared before 2026-12-31 may still use them.
+- `site/img/` — app icons, real app screenshots, and the picture a shared link shows, `og-4.jpg`. Browsers and
+  other apps keep these pictures for weeks, so a changed one needs a new file name. The old `og.jpg`, `og-2.jpg` and
+  `og-3.jpg` stay: links shared before 2027 may still use them.
 - `site/_headers` — security and cache headers.
 - `site/_redirects` — addresses of older Reachlight downloads, which lead to the newest one. With a new version, add a line
   and change the others.
 - `site/404.html` — not-found page.
 - `site/downloads/` — files people download from the site: `Aether-0.1.dmg`, Aether's notarized test build 0.1
   (the same file as its v0.1 GitHub release, sha256 103f2e1f…cfc7), at `/downloads/Aether-0.1.dmg`.
-  And `Reachlight-1.2.dmg`, Reachlight 1.2 for Mac, free (sha256 97abb1c8…d3f1), at `/downloads/Reachlight-1.2.dmg`.
+  And `Reachlight-1.3.dmg`, Reachlight 1.3 for Mac, free (sha256 930613be…bbf6), at `/downloads/Reachlight-1.3.dmg`.
 - `site/photo-cleaner/` and `site/aether/` — each app's privacy policy and support page (`/photo-cleaner/privacy`,
   `/photo-cleaner/support`, `/aether/privacy`, `/aether/support`). Their `index.html` forwards to the app's sheet.
   App Store Connect and the apps link here. Photo Cleaner's pages are made in its own repository
@@ -56,7 +56,7 @@ Live at https://magsystech.com, served as static assets by the Cloudflare Worker
   The home page shows Reachlight in its list, its own section and the footer. It names no version and links to
   `/reachlight/`, so a new release needs no change there. Its pictures are `site/img/rl-*.webp`, with sample data.
 - `wrangler.jsonc` — Worker name, assets folder, and the custom domains `magsystech.com` and `www.magsystech.com`.
-- `tools/og.html` and `tools/og-lake.svg` — source for `site/img/og-3.jpg` (render at 1200×630).
+- `tools/og.html` and `tools/og-lake.svg` — source for `site/img/og-4.jpg` (render at 1200×630).
 - `tools/guides/share.html` — the same for the guides: `site/albumvault-pro/guides/img/share-3.jpg` (and `share.jpg` and `share-2.jpg` for links shared earlier).
 
 ## Preview locally

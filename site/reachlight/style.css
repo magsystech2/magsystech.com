@@ -2,13 +2,13 @@
 :root {
   color-scheme: light dark; --gutter: clamp(20px, 3.4vw, 40px); --page: min(100vw, 80rem); --list: 20.625rem;
   --ground: #fff; --panel: #f4f3f5; --zone: #e8e4ea; --ink: #1a1a1c; --soft: #57575b; --line: #e2e2e2; --dot: #b3aeb6;
-  --accent: #603063; --fill: #603063; --fill-top: #7a4680; --band: rgb(96 48 99 / .2); --beam: #f7e8c8; --good: #0b7340; --bad: #be2b27;
+  --accent: #603063; --fill: #603063; --fill-top: #7a4680; --band: rgb(96 48 99 / .2); --good: #0b7340; --bad: #be2b27;
   --glass: rgb(255 255 255 / .62); --rim: rgb(255 255 255 / .95); --edge: rgb(0 0 0 / .09); --cast: rgb(40 20 45 / .22); --shine: rgb(255 255 255 / .85);
 }
 @media screen and (prefers-color-scheme: dark) {
   :root {
     --ground: #1e1e1e; --panel: #282828; --zone: #38333a; --ink: #f2f2f2; --soft: #b4b4b8; --line: #3a3a3c; --dot: #6d6670;
-    --accent: #d9aedf; --fill: #7c4a83; --fill-top: #95619c; --band: rgb(217 174 223 / .26); --beam: rgb(245 230 196 / .13); --good: #4cd38a; --bad: #ff8a82;
+    --accent: #d9aedf; --fill: #7c4a83; --fill-top: #95619c; --band: rgb(217 174 223 / .26); --good: #4cd38a; --bad: #ff8a82;
     --glass: rgb(255 255 255 / .1); --rim: rgb(255 255 255 / .28); --edge: rgb(255 255 255 / .08); --cast: rgb(0 0 0 / .5); --shine: rgb(255 255 255 / .2);
   }
 }
@@ -126,13 +126,11 @@ figcaption { text-wrap: pretty; font-size: .875rem; color: var(--soft); margin-t
 
 .four { display: grid; grid-template-columns: 1fr 1fr; gap: 34px 64px; margin-top: 36px; } .four p { color: var(--soft); margin-top: 6px; }
 
-/* A beam of light from the icon to the way in. */
-.get { position: relative; margin-top: clamp(76px, 10vw, 136px); padding-block: clamp(64px, 8vw, 110px); overflow: clip; background: var(--panel); --side: clamp(120px, 17vw, 220px); --x: calc(max(50% - 40rem, 0px) + var(--gutter) + var(--side) / 2); --y: 50%; }
-.get .wrap { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 30px clamp(90px, 13vw, 190px); align-items: center; }
-/* The lighthouse in the icon shines on across the page: from its lamp, at the angles of the beam in the icon. */
-.get::before { --lamp: calc(var(--x) - var(--side) * .08) calc(var(--y) - var(--side) * .19); content: ""; position: absolute; inset: 0; background: conic-gradient(from 90deg at var(--lamp), var(--beam) 36deg, transparent 46deg, transparent 345deg, var(--beam) 349deg); -webkit-mask-image: radial-gradient(circle at var(--lamp), #000 160px, transparent 1050px); mask-image: radial-gradient(circle at var(--lamp), #000 160px, transparent 1050px); }
+/* The way in */
+.get { position: relative; margin-top: clamp(76px, 10vw, 136px); padding-block: clamp(64px, 8vw, 110px); overflow: clip; background: var(--panel); --side: clamp(120px, 17vw, 220px); }
+.get .wrap { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 30px clamp(44px, 7vw, 96px); align-items: center; }
 .get .facts { color: var(--ink); max-width: 36em; }
-.get .icon { width: var(--side); }
+.get .icon { width: var(--side); filter: drop-shadow(0 16px 26px var(--cast)); }
 .steps { padding: 0; list-style: none; counter-reset: n; display: grid; gap: 6px; margin: 18px 0 26px; font-size: 1.125rem; } .steps li { counter-increment: n; padding-left: 1.4em; text-indent: -1.4em; } .steps li::before { content: counter(n); display: inline-block; width: 1.4em; text-indent: 0; font-weight: 700; color: var(--accent); }
 
 .foot { padding-block: 34px 44px; font-size: .875rem; color: var(--soft); display: flex; flex-wrap: wrap; gap: 8px 26px; } .foot a { color: inherit; padding-block: 12px; margin-block: -12px; } .foot p { flex-basis: 100%; }
@@ -160,7 +158,7 @@ figcaption { text-wrap: pretty; font-size: .875rem; color: var(--soft); margin-t
   /* Cut to what matters, and running out of the screen on the right: there is more of it on a Mac. */
   .text th, .text td { display: block; width: auto; padding-right: 0; } .text td { border: 0; padding-top: 0; }
   .shot { margin-right: calc(-1 * var(--gutter)); } .shot .window { width: 100%; border-radius: 14px 0 0 14px; }
-  .get { --x: calc(var(--gutter) + 60px); --y: calc(clamp(64px, 8vw, 110px) + 60px); --side: 120px; } .get .wrap { grid-template-columns: 1fr; }
+  .get { --side: 120px; } .get .wrap { grid-template-columns: 1fr; }
 }
 @media (hover: none) and (pointer: coarse) { .sendable .away { display: inline-flex; } .sendable .here { display: none; } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; scroll-behavior: auto !important; } }
