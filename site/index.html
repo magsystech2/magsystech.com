@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MagSys: Photo Cleaner, Aether, AlbumVault Pro, Reachlight, Thali, TrendFrame, Project Ledger</title>
-<meta name="description" content="Photo Cleaner for iPhone and iPad: find duplicates, blurry shots, and large videos, and review every suggestion before you delete. Aether for Mac: find large files and duplicates. AlbumVault Pro for iPhone: private photos and videos, encrypted and opened with a pattern. Reachlight for Mac: see where a new App Store name could rank. TrendFrame for iPhone: turn your photos and clips into one video. Coming soon: Thali. Plus Project Ledger.">
+<title>MagSys: Photo Cleaner, Aether, AlbumVault Pro, Reachlight, Thali, LineCut, TrendFrame, Project Ledger</title>
+<meta name="description" content="Photo Cleaner for iPhone and iPad: find duplicates, blurry shots, and large videos, and review every suggestion before you delete. Aether for Mac: find large files and duplicates. AlbumVault Pro for iPhone: private photos and videos, encrypted and opened with a pattern. Reachlight for Mac: see where a new App Store name could rank. TrendFrame for iPhone: turn your photos and clips into one video. Coming soon: Thali and LineCut. Plus Project Ledger.">
 <link rel="canonical" href="https://magsystech.com/">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f9fcff" media="(prefers-color-scheme: light)">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MagSys">
 <meta property="og:title" content="MagSys">
-<meta property="og:description" content="Photo Cleaner for iPhone and iPad, Aether and Reachlight for Mac, AlbumVault Pro and TrendFrame for iPhone, Thali (coming soon), and Project Ledger.">
+<meta property="og:description" content="Photo Cleaner for iPhone and iPad, Aether and Reachlight for Mac, AlbumVault Pro and TrendFrame for iPhone, Thali and LineCut (coming soon), and Project Ledger.">
 <meta property="og:url" content="https://magsystech.com/">
 <meta property="og:image" content="https://magsystech.com/img/og-5.jpg">
 <meta property="og:image:width" content="1200">
@@ -55,7 +55,7 @@
   --win-shadow:0 0 0 1px rgb(11 26 38 / .16),0 30px 70px rgb(11 41 65 / .28); --phone-drop:0 18px 40px rgb(11 41 65 / .2);
   --fan-veil:#0a1d2c; --fan-dim:1; --fan-drop:0 20px 36px -16px rgb(11 41 65 / .5);
   --glass:rgb(255 255 255 / .66); --glass-shadow:inset 0 1px 0 rgb(255 255 255 / .7),0 0 0 1px rgb(11 26 38 / .08),0 8px 24px rgb(11 26 38 / .12);
-  --thali-art:linear-gradient(180deg,#fff8ee,#ffe8cc);
+  --thali-art:linear-gradient(180deg,#fff8ee,#ffe8cc); --cut-art:linear-gradient(160deg,#f7f1e3,#eadfc6); --cut-ink:#1c1915; --cut-out:#dccba4; --cut-out-ink:#6d5a34;
   --foot-bg:#f5f5f7; --foot-ink:#0b1a26; --foot-text:#51616e; --foot-line:#dde3e8; --foot-mail:#00665f; --foot-edge:inset 0 1px 0 #dde3e8;
   --pop:#fff; --pop-line:rgb(11 26 38 / .1); --pop-shadow:0 18px 40px rgb(11 41 65 / .16);
   --text:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -76,7 +76,7 @@
   --win-shadow:0 0 0 1px rgb(255 255 255 / .14),0 40px 90px rgb(0 0 0 / .45); --phone-drop:0 24px 50px rgb(0 0 0 / .3);
   --fan-dim:2; --fan-drop:0 24px 44px -14px rgb(0 0 0 / .7);
   --glass:rgb(20 36 50 / .66); --glass-shadow:inset 0 1px 0 rgb(255 255 255 / .08),0 0 0 1px rgb(255 255 255 / .08),0 8px 24px rgb(0 0 0 / .4);
-  --thali-art:linear-gradient(180deg,#22180d,#352310);
+  --thali-art:linear-gradient(180deg,#22180d,#352310); --cut-art:linear-gradient(160deg,#211c13,#332a1a); --cut-ink:#f5ecd8; --cut-out:#5b4a29; --cut-out-ink:#e2d0a4;
   --foot-bg:#04101a; --foot-ink:#fff; --foot-text:#b5c5d2; --foot-line:rgb(255 255 255 / .1); --foot-mail:#39dbc1; --foot-edge:none;
   --pop:#0e2030; --pop-line:rgb(255 255 255 / .12); --pop-shadow:0 18px 40px rgb(0 0 0 / .45)}
 /* No JavaScript: follow the system setting (same tokens as above). */
@@ -93,7 +93,7 @@
   --win-shadow:0 0 0 1px rgb(255 255 255 / .14),0 40px 90px rgb(0 0 0 / .45); --phone-drop:0 24px 50px rgb(0 0 0 / .3);
   --fan-dim:2; --fan-drop:0 24px 44px -14px rgb(0 0 0 / .7);
   --glass:rgb(20 36 50 / .66); --glass-shadow:inset 0 1px 0 rgb(255 255 255 / .08),0 0 0 1px rgb(255 255 255 / .08),0 8px 24px rgb(0 0 0 / .4);
-  --thali-art:linear-gradient(180deg,#22180d,#352310);
+  --thali-art:linear-gradient(180deg,#22180d,#352310); --cut-art:linear-gradient(160deg,#211c13,#332a1a); --cut-ink:#f5ecd8; --cut-out:#5b4a29; --cut-out-ink:#e2d0a4;
   --foot-bg:#04101a; --foot-ink:#fff; --foot-text:#b5c5d2; --foot-line:rgb(255 255 255 / .1); --foot-mail:#39dbc1; --foot-edge:none;
   --pop:#0e2030; --pop-line:rgb(255 255 255 / .12); --pop-shadow:0 18px 40px rgb(0 0 0 / .45)}}
 *{box-sizing:border-box;min-width:0}
@@ -358,6 +358,10 @@ html:not(.js) .controls{display:none}
 .card .chips li{background:var(--bg)}
 .thali .art{background:var(--thali-art)}
 .thali .art svg{width:min(380px,90%);height:auto;margin-bottom:-4px}
+.cut .mono{box-shadow:0 0 0 1px rgb(28 25 21 / .12)}
+.cut .art{place-items:center;padding:0 clamp(22px,4vw,44px);background:var(--cut-art)}
+.cut .line{font:500 clamp(24px,2.5vw,32px)/1.45 "New York",ui-serif,Georgia,serif;color:var(--cut-ink);text-wrap:balance}
+.cut .line s{padding:0 .28em;border-radius:7px;background:var(--cut-out);color:var(--cut-out-ink);text-decoration-thickness:2px}
 .also{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:16px 32px;margin-top:clamp(44px,5vw,64px);padding-top:clamp(28px,3vw,40px);border-top:1px solid var(--line)}
 .also .k{font-size:15px;font-weight:600;color:var(--muted)}
 .ledger{display:grid;grid-template-columns:48px minmax(0,1fr);gap:18px;align-items:start;scroll-margin-top:72px}
@@ -718,7 +722,7 @@ html:not(.js) .controls{display:none}
   <section class="band dev" id="in-development" aria-labelledby="h-dev">
     <div class="in">
       <h2 id="h-dev">In development</h2>
-      <p class="lede">What we’re building now. It isn’t on the App Store yet.</p>
+      <p class="lede">What we’re building now. These apps aren’t on the App Store yet.</p>
       <div class="cards">
         <article class="card thali" id="thali" aria-labelledby="h-th">
           <div class="art" aria-hidden="true">
@@ -746,6 +750,26 @@ html:not(.js) .controls{display:none}
             </div>
             <ul class="chips"><li>Photo of your meal</li><li>Calories and protein</li><li>Katoris and rotis</li><li>Home-style dishes</li><li>Daily targets</li></ul>
             <p class="note">We're testing accuracy on real, weighed Indian meals before launch.</p>
+          </div>
+        </article>
+
+        <article class="card cut" id="linecut" aria-labelledby="h-lc">
+          <div class="art" aria-hidden="true">
+            <p class="line"><span>Today I want to</span> <s>um</s> <span>show you</span> <s>so</s> <span>my morning coffee.</span></p>
+          </div>
+          <div class="body">
+            <div class="row">
+              <img class="mono" src="/img/lc-icon.png" width="48" height="48" alt="" loading="lazy">
+              <p class="pill"><i class="dot soon"></i>Coming soon</p>
+            </div>
+            <h3 id="h-lc">LineCut</h3>
+            <p class="plat">iPhone and Mac</p>
+            <p class="tag">Delete a word, and the video cuts itself.</p>
+            <div class="prose">
+              <p>LineCut turns your talking video into text. It finds the pauses, the ums and the lines you said twice, and you approve every cut. It all happens on your device.</p>
+            </div>
+            <ul class="chips"><li>Cut by words</li><li>Pauses and ums</li><li>Captions</li><li>Teleprompter</li><li>No account, no uploads</li></ul>
+            <p class="note">We’re testing it on iPhone and Mac before launch.</p>
           </div>
         </article>
       </div>
