@@ -48,7 +48,7 @@ Live at https://magsystech.com, served as static assets by the Cloudflare Worker
   `/reachlight/`, so a new release needs no change there. Its pictures are `site/img/rl-*.webp`, with sample data.
 - `wrangler.jsonc` — Worker name, assets folder, and the custom domains `magsystech.com` and `www.magsystech.com`.
 - `tools/og.html` and `tools/og-lake.svg` — source for `site/img/og-2.jpg` (render at 1200×630).
-- `tools/guides/share.html` — the same for the guides: `site/albumvault-pro/guides/img/share.jpg`.
+- `tools/guides/share.html` — the same for the guides: `site/albumvault-pro/guides/img/share-2.jpg` (and `share.jpg` for links shared earlier).
 
 ## Preview locally
 
