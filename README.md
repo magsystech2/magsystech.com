@@ -3,7 +3,7 @@
 The MagSys product site: Photo Cleaner, AlbumVault Pro, Aether, Reachlight, Thali, TrendFrame and Project Ledger.
 
 Live at https://magsystech.com, served as static assets by the Cloudflare Worker `magsys`
-(Cloudflare's current Pages platform). No build step and no server code.
+(Cloudflare's current Pages platform). No build step. The only server code is the ideas page's (`worker/`).
 
 ## Rules
 
@@ -38,9 +38,13 @@ Live at https://magsystech.com, served as static assets by the Cloudflare Worker
   guide links to it. `site/albumvault-pro/` forwards to the app's section on the home page. Keep the `no-transform` lines
   for them too: the app's privacy policy says its website has no cookies, no analytics and no third-party scripts.
 - `site/sitemap.xml` — written by `tools/guides/build.py`. `site/robots.txt` points to it.
-- `site/trendframe/` — TrendFrame's privacy policy and support page. The app and App Store Connect link here.
+- `site/trendframe/` — TrendFrame's privacy policy, support page and ideas page. The app and App Store Connect link here.
+  The privacy policy says the ideas page has no visitor counter, so keep the `no-transform` line for these pages.
   The home page shows TrendFrame in its list, its own section and the footer. Its pictures there, `site/img/tf-10-*.jpg`, are
   version 1.0's App Store pictures. The numbers of templates and photo sets are 1.0's too: change them with the app.
+- `worker/` — the ideas page (`/trendframe/ideas`, with `site/ideas.js`): `GET` and `POST /api/trendframe/ideas`,
+  `POST /api/trendframe/votes`, kept in the D1 database `app-ideas`. New ideas stay hidden until someone has read them
+  (see below). Another app needs its name in `APPS` in `worker/index.js` and its own `site/<app>/ideas.html`.
 - `site/tuck-my-apps/` — Tuck My Apps' support page and privacy policy (`/tuck-my-apps/support`, `/tuck-my-apps/privacy`),
   made in the app's own repository (`website/`) and copied here. Its `index.html` forwards to the support page. The app and
   App Store Connect link here. The privacy policy says these pages have no trackers and load nothing from other companies,
@@ -75,4 +79,27 @@ python3 tools/guides/build.py
 ```bash
 npx wrangler login
 npx wrangler deploy
+```
+
+Always from the newest `main`: one deploy replaces the whole site and the ideas page's code. If the sign-in was made with
+chosen scopes, it needs `d1:write` too.
+
+A change of the ideas page's tables goes in a new file in `worker/migrations/`, before the deploy:
+
+```bash
+npx wrangler d1 migrations apply app-ideas --remote
+```
+
+## Read new ideas
+
+This lists the ideas nobody has read yet, with their numbers:
+
+```bash
+zsh tools/ideas.sh
+```
+
+Then show one on the page (`open`), or mark it `planned`, `done` or `hidden`. `remove` deletes it for good:
+
+```bash
+zsh tools/ideas.sh open 1
 ```
