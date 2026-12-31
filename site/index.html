@@ -53,6 +53,7 @@
   --hero-glow:none; --hero-ink:#102b40; --hero-muted:#294659;
   --shelf-bg:rgb(255 255 255 / .74); --shelf-hover:#fff; --shelf-ring:rgb(11 41 65 / .1); --shelf-icon-ring:rgb(11 26 38 / .08);
   --win-shadow:0 0 0 1px rgb(11 26 38 / .16),0 30px 70px rgb(11 41 65 / .28); --phone-drop:0 18px 40px rgb(11 41 65 / .2);
+  --fan-veil:#0a1d2c; --fan-dim:1; --fan-drop:0 20px 36px -16px rgb(11 41 65 / .5);
   --glass:rgb(255 255 255 / .66); --glass-shadow:inset 0 1px 0 rgb(255 255 255 / .7),0 0 0 1px rgb(11 26 38 / .08),0 8px 24px rgb(11 26 38 / .12);
   --thali-art:linear-gradient(180deg,#fff8ee,#ffe8cc);
   --foot-bg:#f5f5f7; --foot-ink:#0b1a26; --foot-text:#51616e; --foot-line:#dde3e8; --foot-mail:#00665f; --foot-edge:inset 0 1px 0 #dde3e8;
@@ -73,6 +74,7 @@
   --hero-ink:#fff; --hero-muted:#b5c5d2;
   --shelf-bg:rgb(255 255 255 / .06); --shelf-hover:rgb(255 255 255 / .11); --shelf-ring:rgb(255 255 255 / .1); --shelf-icon-ring:rgb(255 255 255 / .14);
   --win-shadow:0 0 0 1px rgb(255 255 255 / .14),0 40px 90px rgb(0 0 0 / .45); --phone-drop:0 24px 50px rgb(0 0 0 / .3);
+  --fan-dim:2; --fan-drop:0 24px 44px -14px rgb(0 0 0 / .7);
   --glass:rgb(20 36 50 / .66); --glass-shadow:inset 0 1px 0 rgb(255 255 255 / .08),0 0 0 1px rgb(255 255 255 / .08),0 8px 24px rgb(0 0 0 / .4);
   --thali-art:linear-gradient(180deg,#22180d,#352310);
   --foot-bg:#04101a; --foot-ink:#fff; --foot-text:#b5c5d2; --foot-line:rgb(255 255 255 / .1); --foot-mail:#39dbc1; --foot-edge:none;
@@ -89,6 +91,7 @@
   --hero-ink:#fff; --hero-muted:#b5c5d2;
   --shelf-bg:rgb(255 255 255 / .06); --shelf-hover:rgb(255 255 255 / .11); --shelf-ring:rgb(255 255 255 / .1); --shelf-icon-ring:rgb(255 255 255 / .14);
   --win-shadow:0 0 0 1px rgb(255 255 255 / .14),0 40px 90px rgb(0 0 0 / .45); --phone-drop:0 24px 50px rgb(0 0 0 / .3);
+  --fan-dim:2; --fan-drop:0 24px 44px -14px rgb(0 0 0 / .7);
   --glass:rgb(20 36 50 / .66); --glass-shadow:inset 0 1px 0 rgb(255 255 255 / .08),0 0 0 1px rgb(255 255 255 / .08),0 8px 24px rgb(0 0 0 / .4);
   --thali-art:linear-gradient(180deg,#22180d,#352310);
   --foot-bg:#04101a; --foot-ink:#fff; --foot-text:#b5c5d2; --foot-line:rgb(255 255 255 / .1); --foot-mail:#39dbc1; --foot-edge:none;
@@ -143,39 +146,87 @@ html:not(.js) .theme{display:none}
 
 /* Hero */
 .hero{position:relative;overflow:hidden;background:var(--hero-bg);color:var(--hero-ink);margin-top:-60px;
-  padding:calc(60px + clamp(44px,6vw,96px)) max(var(--gut),env(safe-area-inset-right)) clamp(56px,7vw,112px) max(var(--gut),env(safe-area-inset-left))}
+  padding:calc(60px + clamp(34px,4.4vw,72px)) max(var(--gut),env(safe-area-inset-right)) clamp(36px,4.4vw,72px) max(var(--gut),env(safe-area-inset-left))}
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;
   background:var(--hero-glow)}
-.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(36px,5vw,80px);align-items:center}
-.hero h1{font-size:clamp(36px,4.6vw,62px);line-height:1.04;letter-spacing:-.038em;color:var(--hero-ink)}
-.hero .sub{margin-top:18px;font-size:clamp(17px,1.5vw,20px);color:var(--hero-muted);text-wrap:balance}
-.shelf{list-style:none;margin-top:clamp(28px,3.4vw,40px);display:grid;gap:10px;max-width:500px}
-.shelf a{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:4px 14px;min-height:72px;padding:12px 18px 12px 12px;
-  border-radius:22px;background:var(--shelf-bg);box-shadow:inset 0 0 0 1px var(--shelf-ring);color:var(--hero-ink);transition:background .2s}
-.shelf a:hover{background:var(--shelf-hover);text-decoration:none}
-.shelf img{width:48px;height:48px;border-radius:22.5%;box-shadow:0 0 0 1px var(--shelf-icon-ring)}
-.shelf b{display:block;font:600 17px/1.25 var(--display);letter-spacing:-.015em;color:var(--hero-ink)}
-.shelf small{display:block;font-size:14px;line-height:1.35;color:var(--hero-muted)}
-.st{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:500;color:var(--hero-muted);white-space:nowrap}
+.hero .in{position:relative;max-width:1240px;margin:0 auto;text-align:center}
+.hero h1{font-size:clamp(36px,4.4vw,60px);line-height:1.04;letter-spacing:-.038em;color:var(--hero-ink);text-wrap:balance}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--live);flex:none}
 .dot.soon{background:var(--soon)}.dot.works{background:var(--works)}
 
-/* Hero picture: real screens from the three apps */
-.stage{position:relative;width:100%;aspect-ratio:10/8.4}
+/* Hero: the apps take turns (round robin), one at a time, in the order of the menu: the app's own words
+   above a fan of its own App Store slides (Reachlight, which isn't on the App Store, shows its own screens),
+   and no other app beside it. The slide in front wears the app's colour. Every few seconds the fan glides one
+   slide to the left on Apple's ease curve; after the last slide it folds away and the next app's fan opens.
+   The script sets the turns; without it Photo Cleaner's fan stays. */
 .win{border-radius:12px;overflow:hidden;background:#1c1c1e;box-shadow:var(--win-shadow)}
-.stage .win{position:absolute;top:2%;right:0;width:88%}
-.stage .phone{position:absolute}
-.stage .p1{left:0;bottom:0;width:31%}
-.stage .p2{right:3%;bottom:0;width:28%}
-/* Caption under the AlbumVault phone: what its animation shows. Same glass as the app list. */
-.visual{min-width:0}
-.cap{display:flex;gap:10px;align-items:flex-start;width:fit-content;max-width:100%;margin:16px 3% 0 auto;padding:11px 16px 11px 13px;
-  border-radius:18px;background:var(--shelf-bg);box-shadow:inset 0 0 0 1px var(--shelf-ring);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-size:14px;line-height:1.4;color:var(--hero-muted)}
-.cap svg{flex:none;width:16px;height:16px;margin-top:2px;fill:var(--hero-ink)}
-.cap b{display:block;font-weight:600;color:var(--hero-ink)}
-.cap .pro{display:inline-block;margin-left:4px;padding:0 7px;border-radius:7px;font:600 11.5px/18px var(--text);font-style:normal;
-  vertical-align:1px;color:var(--hero-muted);box-shadow:inset 0 0 0 1px currentColor;white-space:nowrap}
+.hero .day{display:var(--day)}.hero .night{display:var(--night)}
+.hero .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hero .words{display:grid;margin-top:clamp(16px,2.2vw,28px)}
+.hero .w{grid-area:1/1;display:grid;justify-items:center;align-content:end;gap:9px;transition:opacity .25s ease-in,visibility 0s .25s}
+.hero .w:not(.on){opacity:0;visibility:hidden}
+.hero .w.on{transition:opacity .55s ease .3s,visibility 0s .3s}
+.hero .w .nm{display:flex;align-items:center;gap:10px;font:600 17px/1.2 var(--display);letter-spacing:-.01em}
+.hero .w .nm img{width:34px;height:34px;border-radius:22.5%;box-shadow:0 0 0 1px var(--shelf-icon-ring)}
+.hero .w .say{max-width:28em;font:600 clamp(25px,2.7vw,38px)/1.12 var(--display);letter-spacing:-.028em;text-wrap:balance}
+.hero .w .meta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 18px;font-size:14px;font-weight:500;color:var(--hero-muted)}
+.hero .w .meta>span{display:inline-flex;align-items:center;gap:8px}
+.hero .note svg{width:13px;height:13px;fill:var(--hero-ink)}
+.hero .note b{font-weight:600;color:var(--hero-ink)}
+.hero .note i{padding:0 7px;border-radius:7px;font:600 11.5px/18px var(--text);font-style:normal;box-shadow:inset 0 0 0 1px currentColor;white-space:nowrap}
+.hero .stage{--cw:clamp(150px,13.2vw,200px);--lw:clamp(300px,40vw,560px);--glide:cubic-bezier(.28,.11,.32,1);
+  position:relative;height:calc(var(--cw) * 2.27 + 26px);margin-top:clamp(10px,1.6vw,20px);touch-action:pan-y}
+.hero .fan{position:absolute;inset:0;visibility:hidden;transition:visibility 0s .5s}
+.hero .fan.on{visibility:visible;transition:none}
+.hero .fan.p{--w:var(--cw);--ar:480/1044;--top:calc(var(--cw) * 1.09 + 12px);--rad:.07}
+.hero .fan.l{--w:var(--lw);--ar:16/10;--top:calc(var(--lw) * .3125 + 34px);--rad:.032}
+.hero .fan.l::before{width:calc(var(--w) * 1.9);height:calc(var(--w) * .95)}
+.hero .fan::before{content:"";position:absolute;left:50%;top:var(--top);width:calc(var(--w) * 3.4);height:calc(var(--w) * 2.6);
+  transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,var(--acc-soft),transparent);opacity:0;transition:opacity .4s}
+.hero .fan.on::before{opacity:1;transition:opacity 1.2s var(--glide) .3s}
+.hero .card{--x:0;--y:0;--r:0deg;--s:1;--v:0;position:absolute;left:50%;top:var(--top);width:var(--w);aspect-ratio:var(--ar);margin:0;
+  border-radius:calc(var(--w) * var(--rad));background:var(--shelf-bg);box-shadow:var(--fan-drop);cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transform:translate(-50%,-50%) translate(calc(var(--x) * var(--w)),calc(var(--y) * var(--w))) rotate(var(--r)) scale(var(--s));
+  transition:transform 1s var(--glide),opacity .7s var(--glide),box-shadow .7s var(--glide)}
+.hero .card img{display:block;width:100%;height:100%;border-radius:inherit;object-fit:cover;object-position:0 0}
+.hero .card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--fan-veil);pointer-events:none;
+  opacity:calc(var(--v) * var(--fan-dim));transition:opacity 1s var(--glide)}
+.hero .fan.on .card[data-pos="0"]{cursor:default;z-index:5;box-shadow:0 0 0 2px var(--acc),0 0 0 8px var(--acc-soft),var(--fan-drop)}
+.hero .fan.p .card[data-pos="-1"]{--x:-.96;--y:.06;--r:-8deg;--s:.9;--v:.1;z-index:4}
+.hero .fan.p .card[data-pos="1"]{--x:.96;--y:.06;--r:8deg;--s:.9;--v:.1;z-index:4}
+.hero .fan.p .card[data-pos="-2"]{--x:-1.66;--y:.12;--r:-11deg;--s:.86;--v:.17;z-index:3}
+.hero .fan.p .card[data-pos="2"]{--x:1.66;--y:.12;--r:11deg;--s:.86;--v:.17;z-index:3}
+.hero .fan.p .card[data-pos="-3"]{--x:-2.34;--y:.23;--r:-14deg;--s:.8;--v:.27;z-index:2}
+.hero .fan.p .card[data-pos="3"]{--x:2.34;--y:.23;--r:14deg;--s:.8;--v:.27;z-index:2}
+.hero .fan.p .card[data-pos="-4"]{--x:-2.9;--y:.36;--r:-17deg;--s:.74;--v:.3;z-index:1;opacity:0}
+.hero .fan.p .card[data-pos="4"]{--x:2.9;--y:.36;--r:17deg;--s:.74;--v:.3;z-index:1;opacity:0}
+.hero .fan.l .card[data-pos="-1"]{--x:-.8;--y:.05;--r:-5deg;--s:.82;--v:.12;z-index:4}
+.hero .fan.l .card[data-pos="1"]{--x:.8;--y:.05;--r:5deg;--s:.82;--v:.12;z-index:4}
+.hero .fan.l .card[data-pos="-2"]{--x:-1.42;--y:.1;--r:-7deg;--s:.7;--v:.2;z-index:3}
+.hero .fan.l .card[data-pos="2"]{--x:1.42;--y:.1;--r:7deg;--s:.7;--v:.2;z-index:3}
+.hero .fan.l .card:is([data-pos="-3"],[data-pos="-4"]){--x:-1.9;--y:.19;--r:-10deg;--s:.6;--v:.3;z-index:2;opacity:0}
+.hero .fan.l .card:is([data-pos="3"],[data-pos="4"]){--x:1.9;--y:.19;--r:10deg;--s:.6;--v:.3;z-index:2;opacity:0}
+/* A fan with few slides shows fewer at a time, so no slide is on screen twice. */
+.hero .fan[data-range="2"] .card:is([data-pos="3"],[data-pos="-3"]),.hero .fan[data-range="1"] .card:is([data-pos="2"],[data-pos="-2"],[data-pos="3"],[data-pos="-3"]){opacity:0}
+.hero .fan[data-range="0"] .card:not([data-pos="0"],[data-pos="1"]){opacity:0}
+.hero .fan.enter .card{transition-delay:.3s}
+.hero .fan:not(.on) .card{--x:0;--y:.05;--r:0deg;--s:.88;opacity:0;transition:transform .45s cubic-bezier(.4,0,1,1),opacity .3s ease-in,box-shadow .3s}
+.hero .ctl{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:clamp(14px,1.8vw,22px)}
+html:not(.js) .hero .ctl{display:none}
+.hero .dots{display:flex;align-items:center}
+.hero .dots button{position:relative;width:22px;height:28px;padding:0;border:0;background:none;cursor:pointer;transition:width .3s}
+.hero .dots button::before,.hero .dots i{position:absolute;left:50%;top:50%;height:8px;border-radius:4px;transform:translate(-50%,-50%)}
+.hero .dots button::before{content:"";width:8px;background:var(--hero-ink);opacity:.3;transition:width .3s,opacity .3s}
+.hero .dots button[aria-current=true]{width:46px}
+.hero .dots button[aria-current=true]::before{width:36px;opacity:.18}
+.hero .dots i{width:36px;overflow:hidden;display:none}
+.hero .dots button[aria-current=true] i{display:block}
+.hero .dots i::after{content:"";position:absolute;inset:0;border-radius:4px;background:var(--hero-ink);transform:scaleX(var(--fill,0));transform-origin:left}
+.hero .play{display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:50%;cursor:pointer;
+  background:var(--shelf-bg);box-shadow:inset 0 0 0 1px var(--shelf-ring);color:var(--hero-ink)}
+.hero .play svg{width:12px;height:12px;fill:currentColor}
+.hero .play .i-play,.hero .rr.stopped .play .i-pause{display:none}
+.hero .rr.stopped .play .i-play{display:block}
 /* Phones: a thin iPhone Pro Max edge drawn in CSS around the real screenshots, which already show their
    own Dynamic Island. iPhone 18 Pro Max (apple.com specs): 78.0 mm wide, 2868 x 1320 px at 460 ppi, so the
    screen is 72.9 mm wide and the edge is about 3.3% of the width on each side. The black edge is the
@@ -337,16 +388,13 @@ html:not(.js) .controls{display:none}
 #zoom img{width:100%;cursor:zoom-out}
 #zoom .x{position:fixed;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:rgb(255 255 255 / .16);color:#fff;font-size:26px;line-height:1;cursor:pointer}
 
+@media (max-width:1100px){
+  .hero .fan.p .card:is([data-pos="3"],[data-pos="-3"]){opacity:0}
+}
 @media (max-width:900px){
   .hero{background:var(--hero-bg-sm)}
-  .hero .in{grid-template-columns:minmax(0,1fr)}
-  .visual{order:-1}
-  .stage{max-width:520px;margin:0 auto;aspect-ratio:10/8.6}
-  .cap{margin:14px auto 0}
-  .stage .win{top:0;left:3%;right:auto;width:94%}
-  .stage .p1{left:7%;width:31%}
-  .stage .p2{right:7%;width:31%}
-  .shelf{max-width:none}
+  .hero .stage{--cw:min(24vw,200px);--lw:min(70vw,560px)}
+  .hero .fan.l .card:is([data-pos="2"],[data-pos="-2"]){opacity:0}
   .pc .in{grid-template-columns:minmax(0,1fr)}
   .pc .tour{order:2;width:min(76vw,320px)}
   .vault .top{grid-template-columns:minmax(0,1fr);align-items:start}
@@ -374,14 +422,19 @@ html:not(.js) .controls{display:none}
   html:not(.js) .nav ul{flex-wrap:wrap;gap:4px 18px}
 }
 @media (max-width:640px){
+  /* The landscape is drawn taller here, so the words stay on the sky and the slides stand on the hills and the lake. */
+  :root{--sky-h:calc(379px + min(46vw,196px) * 2.3)}
+  .hero .stage{--cw:min(46vw,196px);--lw:min(78vw,400px)}
+  .hero .fan.l{--top:50%}
+  .hero .fan.p .card:is([data-pos="2"],[data-pos="-2"]){opacity:0}
+  /* on a phone the side cards tuck in behind the front one instead of running off the screen */
+  .hero .fan.p .card[data-pos="-1"]{--x:-.58;--y:.07;--r:-7deg;--s:.8;--v:.14}
+  .hero .fan.p .card[data-pos="1"]{--x:.58;--y:.07;--r:7deg;--s:.8;--v:.14}
   .rl .win{width:min(100%,300px);margin:0 auto;border-radius:20px}
   .rl .page figcaption{text-align:left}
 }
 @media (max-width:480px){
-  .shelf a{grid-template-columns:44px minmax(0,1fr);padding-right:14px}
-  .shelf img{width:44px;height:44px;grid-row:span 2}
   .rl .actions{column-gap:20px}
-  .st{grid-column:2}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -444,24 +497,66 @@ html:not(.js) .controls{display:none}
 <main id="main">
   <section class="hero" aria-labelledby="h-hero">
     <div class="in">
-      <div class="copy">
-        <h1 id="h-hero">Clear the clutter.<br> Keep your photos private.</h1>
-        <p class="sub">Apps for iPhone, iPad and Mac, made by MagSys.</p>
-        <ul class="shelf">
-          <li><a href="#photo-cleaner"><img src="/img/pc-icon.png" width="48" height="48" alt=""><span class="t"><b>Photo Cleaner</b><small>For iPhone and iPad</small></span><span class="st"><i class="dot"></i>On the App Store</span></a></li>
-          <li><a href="#albumvault-pro"><img src="/img/pv-icon-2.png" width="48" height="48" alt=""><span class="t"><b>AlbumVault Pro</b><small>For iPhone</small></span><span class="st"><i class="dot"></i>On the App Store</span></a></li>
-          <li><a href="#trendframe"><img src="/img/tf-icon.png" width="48" height="48" alt=""><span class="t"><b>TrendFrame</b><small>For iPhone</small></span><span class="st"><i class="dot"></i>On the App Store</span></a></li>
-          <li><a href="#reachlight"><img src="/img/rl-icon-3.webp" width="48" height="48" alt=""><span class="t"><b>Reachlight</b><small>For app developers, on Mac</small></span><span class="st"><i class="dot"></i>Free download</span></a></li>
-          <li><a href="#aether"><img src="/img/aether-icon.png" width="48" height="48" alt=""><span class="t"><b>Aether</b><small>For Mac</small></span><span class="st"><i class="dot soon"></i>Coming soon</span></a></li>
-        </ul>
-      </div>
-      <div class="visual">
-        <div class="stage">
-          <figure class="win"><img src="/img/aether-dark.jpg?v=2" width="1600" height="841" alt="Aether's dashboard on a Mac: the free space on the drive and the space that's ready to review."></figure>
-          <div class="phone p1"><img fetchpriority="high" src="/img/01-cleanup.webp?v=3" width="990" height="2151" alt="Photo Cleaner's Cleanup screen: 9.2 GB ready to review."></div>
-          <div class="phone p2"><picture><source srcset="/img/pv-unlock.webp?v=4" type="image/webp" media="(prefers-reduced-motion: no-preference)"><img src="/img/pv-unlock.jpg?v=3" width="540" height="1174" alt="AlbumVault Pro disguised as a calculator: a pattern drawn across its keys opens the vault named Private, with photos, ID cards and documents kept only on this iPhone."></picture></div>
+      <h1 id="h-hero">Apps for iPhone, iPad and Mac.</h1>
+      <div class="rr" role="region" aria-roledescription="carousel" aria-label="Our apps, one at a time">
+      <div class="words" aria-live="off">
+        <div class="w on" data-app="pc" role="group" aria-roledescription="slide" aria-label="1 of 5: Photo Cleaner">
+          <p class="nm"><img src="/img/pc-icon.png" width="34" height="34" alt="">Photo Cleaner</p>
+          <p class="say">Keep the best, clear the rest.</p>
+          <p class="meta"><span><i class="dot"></i>iPhone and iPad · On the App Store</span><a class="more" href="#photo-cleaner">Learn more<span class="vh"> about Photo Cleaner</span></a></p>
         </div>
-        <p class="cap"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8 1.5A3.5 3.5 0 0 0 4.5 5v2H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 15h8a1.5 1.5 0 0 0 1.5-1.5v-5A1.5 1.5 0 0 0 12 7h-.5V5A3.5 3.5 0 0 0 8 1.5ZM10 7H6V5a2 2 0 1 1 4 0v2Z"/></svg><span><b>Looks like a calculator. <i class="pro">With Pro</i></b> Opens to your encrypted vault.</span></p>
+        <div class="w" data-app="av" role="group" aria-roledescription="slide" aria-label="2 of 5: AlbumVault Pro">
+          <p class="nm"><img src="/img/pv-icon-2.png" width="34" height="34" alt="">AlbumVault Pro</p>
+          <p class="say">Private photos and videos, encrypted on your iPhone.</p>
+          <p class="meta"><span><i class="dot"></i>iPhone · On the App Store</span><span class="note"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8 1.5A3.5 3.5 0 0 0 4.5 5v2H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 15h8a1.5 1.5 0 0 0 1.5-1.5v-5A1.5 1.5 0 0 0 12 7h-.5V5A3.5 3.5 0 0 0 8 1.5ZM10 7H6V5a2 2 0 1 1 4 0v2Z"/></svg><b>Looks like a calculator.</b><i>With Pro</i></span><a class="more" href="#albumvault-pro">Learn more<span class="vh"> about AlbumVault Pro</span></a></p>
+        </div>
+        <div class="w" data-app="tf" role="group" aria-roledescription="slide" aria-label="3 of 5: TrendFrame">
+          <p class="nm"><img src="/img/tf-icon.png" width="34" height="34" alt="">TrendFrame</p>
+          <p class="say">Turn your photos and clips into one video.</p>
+          <p class="meta"><span><i class="dot"></i>iPhone · On the App Store</span><a class="more" href="#trendframe">Learn more<span class="vh"> about TrendFrame</span></a></p>
+        </div>
+        <div class="w" data-app="rl" role="group" aria-roledescription="slide" aria-label="4 of 5: Reachlight">
+          <p class="nm"><img src="/img/rl-icon-3.webp" width="34" height="34" alt="">Reachlight</p>
+          <p class="say">See your market. Grow your app.</p>
+          <p class="meta"><span><i class="dot"></i>Mac · Free download</span><a class="more" href="#reachlight">Learn more<span class="vh"> about Reachlight</span></a></p>
+        </div>
+        <div class="w" data-app="ae" role="group" aria-roledescription="slide" aria-label="5 of 5: Aether">
+          <p class="nm"><img src="/img/aether-icon.png" width="34" height="34" alt="">Aether</p>
+          <p class="say">Find large files and duplicates on your Mac.</p>
+          <p class="meta"><span><i class="dot soon"></i>Mac · Coming soon to the Mac App Store</span><a class="more" href="#aether">Learn more<span class="vh"> about Aether</span></a></p>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="fan p on" data-app="pc" style="--acc:#22a06b;--acc-soft:rgb(34 160 107 / .26)">
+          <div class="card" data-pos="0"><img src="/img/slides/pc-01.webp" fetchpriority="high" width="480" height="1044" alt="Photo Cleaner on the App Store: Free up 11.4 GB. Keep the memories."></div>
+          <div class="card" data-pos="1"><img src="/img/slides/pc-04.webp" width="480" height="1044" alt="Photo Cleaner on the App Store: Keep the best shot. Delete the rest."></div>
+          <div class="card" data-pos="-1"><img src="/img/slides/pc-02.webp" width="480" height="1044" alt="Photo Cleaner on the App Store: Swipe or bulk delete. Done."></div>
+        </div>
+        <div class="fan p" data-app="av" style="--acc:#c8802f;--acc-soft:rgb(200 128 47 / .26)">
+          <div class="card" data-dwell="5400"><img loading="lazy" data-src="/img/pv-unlock.jpg?v=3" data-anim="/img/pv-unlock.webp?v=4" width="540" height="1174" alt="AlbumVault Pro disguised as a calculator: a pattern drawn across its keys opens the vault named Private, with photos, ID cards and documents kept only on this iPhone."></div>
+          <div class="card"><img loading="lazy" data-src="/img/slides/av-01.webp" width="480" height="1044" alt="AlbumVault Pro on the App Store: Not just hidden. Encrypted."></div>
+          <div class="card"><img loading="lazy" data-src="/img/slides/av-02.webp" width="480" height="1044" alt="AlbumVault Pro on the App Store: Personal. Work. Kept apart."></div>
+        </div>
+        <div class="fan p" data-app="tf" style="--acc:#b08a58;--acc-soft:rgb(176 138 88 / .28)">
+          <div class="card"><img loading="lazy" data-src="/img/slides/tf-01.webp" width="480" height="1044" alt="TrendFrame on the App Store: Your camera roll, now a reel."></div>
+          <div class="card"><img loading="lazy" data-src="/img/slides/tf-02.webp" width="480" height="1044" alt="TrendFrame on the App Store: Photos that move in 3D."></div>
+          <div class="card"><img loading="lazy" data-src="/img/slides/tf-06.webp" width="480" height="1044" alt="TrendFrame on the App Store: Give old photos new color."></div>
+        </div>
+        <div class="fan l" data-app="rl" style="--acc:var(--plum);--acc-soft:rgb(150 90 160 / .26)">
+          <div class="card"><img class="day" loading="lazy" data-src="/img/rl-forecast-2.webp" width="2400" height="1433" alt="Reachlight’s Forecast screen on a Mac, with a sample app: how a new name, subtitle and keywords could move it in search."><img class="night" loading="lazy" data-src="/img/rl-forecast-2-dark.webp" width="2400" height="1433" alt="Reachlight’s Forecast screen on a Mac, with a sample app: how a new name, subtitle and keywords could move it in search."></div>
+          <div class="card"><img class="day" loading="lazy" data-src="/img/rl-keywords-2.webp" width="2600" height="1589" alt="Reachlight’s Keywords page on a Mac, with a sample app: one App Store search per row, with its place and the top three apps."><img class="night" loading="lazy" data-src="/img/rl-keywords-2-dark.webp" width="2600" height="1589" alt="Reachlight’s Keywords page on a Mac, with a sample app: one App Store search per row, with its place and the top three apps."></div>
+          <div class="card"><img class="day" loading="lazy" data-src="/reachlight/img/competitors-2.webp" width="1760" height="1219" alt="Reachlight’s Competitors page on a Mac, with a sample app: the apps it competes with, the searches they lead and their latest change."><img class="night" loading="lazy" data-src="/reachlight/img/competitors-2-dark.webp" width="1760" height="1219" alt="Reachlight’s Competitors page on a Mac, with a sample app: the apps it competes with, the searches they lead and their latest change."></div>
+        </div>
+        <div class="fan l" data-app="ae" style="--acc:#5b7cfa;--acc-soft:rgb(91 124 250 / .26)">
+          <div class="card"><img loading="lazy" data-src="/img/slides/ae-01.webp" width="1120" height="700" alt="Aether for the Mac App Store: See where your space went."></div>
+          <div class="card"><img loading="lazy" data-src="/img/slides/ae-05.webp" width="1120" height="700" alt="Aether for the Mac App Store: Keep the best shot."></div>
+          <div class="card"><img loading="lazy" data-src="/img/slides/ae-02.webp" width="1120" height="700" alt="Aether for the Mac App Store: Everything you can clear, in one place."></div>
+        </div>
+      </div>
+      <div class="ctl">
+        <div class="dots" role="group" aria-label="Choose an app"><button type="button" aria-label="Photo Cleaner" aria-current="true"><i></i></button><button type="button" aria-label="AlbumVault Pro" aria-current="false"><i></i></button><button type="button" aria-label="TrendFrame" aria-current="false"><i></i></button><button type="button" aria-label="Reachlight" aria-current="false"><i></i></button><button type="button" aria-label="Aether" aria-current="false"><i></i></button></div>
+        <button class="play" type="button" aria-label="Pause"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5h2.4v9H2.5zM7.1 1.5h2.4v9H7.1z"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.4v9.2L10.4 6z"/></svg></button>
+      </div>
       </div>
     </div>
   </section>
@@ -801,6 +896,133 @@ html:not(.js) .controls{display:none}
   });
   zoom.addEventListener('click', () => zoom.close());
 }
+</script>
+<script>
+/* Hero round robin: one app at a time. Each app's App Store slides stand in a fan; every 2.5 s (5.4 s for
+   AlbumVault Pro's calculator unlock, one full run of it) the fan glides one slide to the left, and after
+   the app's last slide the next app's fan opens. The bar in the current dot fills over the app's whole turn.
+   It holds while a mouse is over it, while a key has moved focus into it, while it is scrolled out of view and
+   while the page is hidden. The button stops it for good; with reduced motion it starts stopped. The dots, the
+   arrow keys on them, a swipe on the slides or a click on a side slide move it. Slides load one app ahead. */
+(() => {
+  const rr = document.querySelector('.hero .rr');
+  if (!rr) return;
+  const ws = [...rr.querySelectorAll('.w')], fans = [...rr.querySelectorAll('.fan')];
+  const dots = [...rr.querySelectorAll('.dots button')], play = rr.querySelector('.play');
+  const words = rr.querySelector('.words'), stage = rr.querySelector('.stage'), n = fans.length;
+  const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches, STEP = 2500;
+  // Each fan gets copies of its slides until it holds at least 9 cards, so one waits out of sight on each side.
+  const decks = fans.map(f => {
+    const real = [...f.querySelectorAll('.card')], len = real.length;
+    for (let j = len; j < len * Math.ceil(9 / len); j++) {
+      const c = real[j % len].cloneNode(true);
+      c.querySelectorAll('img').forEach(im => { im.alt = ''; im.removeAttribute('fetchpriority'); });
+      f.append(c);
+    }
+    f.dataset.range = Math.min(3, (len - 1) >> 1);   // two slides: the front one and the next one only
+    const cards = [...f.querySelectorAll('.card')], ends = [];
+    real.reduce((sum, c) => (ends.push(sum + (+c.dataset.dwell || STEP)), ends[ends.length - 1]), 0);
+    return { f, cards, len, m: cards.length, ends, total: ends[len - 1], c: 0, k: 0 };
+  });
+  let a = 0, t = 0, last = 0, raf = 0, stopped = !motion, hold = false, seen = true, x0 = null, swiped = false, enter = 0;
+  // The calculator unlock is kept as a blob, so each run gets a fresh address and starts on its first frame.
+  const restart = im => {
+    if (!im.blob) return;
+    const old = im.run;
+    im.src = im.run = URL.createObjectURL(im.blob);
+    if (old) setTimeout(() => URL.revokeObjectURL(old), 2000);
+  };
+  const load = j => decks[j].f.querySelectorAll('img[data-src]').forEach(im => {
+    im.src = im.dataset.src;
+    im.removeAttribute('data-src');
+    if (motion && im.dataset.anim) fetch(im.dataset.anim).then(r => r.ok ? r.blob() : Promise.reject())
+      .then(b => { im.blob = b; if (im.closest('.card').dataset.pos === '0' && im.closest('.fan.on')) restart(im); })
+      .catch(() => { im.src = im.dataset.anim; });
+  });
+  function place(d) {
+    d.cards.forEach((card, j) => {
+      let p = ((j - d.c) % d.m + d.m) % d.m;
+      if (p > d.m / 2) p -= d.m;
+      card.dataset.pos = Math.max(-4, Math.min(4, p));
+      if (p) card.setAttribute('aria-hidden', 'true'); else card.removeAttribute('aria-hidden');
+    });
+    const im = d.cards[d.c].querySelector('img[data-anim]');   // the unlock starts again each time it comes to the front
+    if (im) restart(im);
+  }
+  function fill() { dots[a].querySelector('i').style.setProperty('--fill', Math.min(1, t / decks[a].total).toFixed(4)); }
+  function show(j) {
+    const was = a;
+    a = (j % n + n) % n;
+    const d = decks[a];
+    d.c = d.k = 0; t = 0;
+    load(a);
+    fans.forEach((f, i) => f.classList.toggle('on', i === a));
+    if (was !== a) {
+      d.f.classList.add('enter');
+      clearTimeout(enter);
+      enter = setTimeout(() => d.f.classList.remove('enter'), 1400);
+    }
+    place(d);
+    ws.forEach((w, i) => w.classList.toggle('on', i === a));
+    dots.forEach((b, i) => { b.setAttribute('aria-current', String(i === a)); b.querySelector('i').style.setProperty('--fill', 0); });
+    setTimeout(() => load((a + 1) % n), 1200);
+  }
+  function move(step) {          // the fan glides by `step` slides
+    const d = decks[a];
+    d.f.classList.remove('enter');
+    d.c = ((d.c + step) % d.m + d.m) % d.m;
+    d.k = ((d.k + step) % d.len + d.len) % d.len;
+    t = d.k ? d.ends[d.k - 1] : 0;
+    place(d); fill();
+  }
+  const running = () => !stopped && !hold && seen && !document.hidden;
+  function tick(now) {
+    raf = 0;
+    if (!running()) { last = 0; return; }
+    if (last) t += Math.min(now - last, 100);
+    last = now;
+    const d = decks[a];
+    if (t >= d.total) show(a + 1);
+    else if (t >= d.ends[d.k]) { const keep = t; move(1); t = keep; }
+    fill();
+    raf = requestAnimationFrame(tick);
+  }
+  function state() {
+    rr.classList.toggle('stopped', stopped);
+    play.setAttribute('aria-label', stopped ? 'Play' : 'Pause');
+    words.setAttribute('aria-live', stopped ? 'polite' : 'off');
+    if (running() && !raf) raf = requestAnimationFrame(tick);
+  }
+  dots.forEach((b, j) => b.addEventListener('click', () => { show(j); state(); }));
+  rr.querySelector('.dots').addEventListener('keydown', e => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (step) { e.preventDefault(); show(a + step); dots[a].focus(); }
+  });
+  play.addEventListener('click', () => { stopped = !stopped; state(); });
+  stage.addEventListener('click', e => {
+    if (swiped) { swiped = false; return; }
+    const card = e.target.closest('.fan.on .card');
+    const p = card ? +card.dataset.pos : 0;
+    if (p) move(p);
+  });
+  stage.addEventListener('pointerdown', e => { x0 = e.clientX; swiped = false; });
+  stage.addEventListener('pointerup', e => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0, d = decks[a]; x0 = null;
+    if (Math.abs(dx) < 40) return;
+    swiped = true;
+    if (dx < 0) { if (d.k === d.len - 1) show(a + 1); else move(1); }
+    else { if (d.k === 0) show(a - 1); else move(-1); }
+  });
+  stage.addEventListener('pointercancel', () => { x0 = null; });
+  rr.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hold = true; } });
+  rr.addEventListener('pointerleave', () => { hold = false; state(); });
+  rr.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) hold = true; });
+  rr.addEventListener('focusout', e => { if (!rr.contains(e.relatedTarget)) { hold = false; state(); } });
+  document.addEventListener('visibilitychange', state);
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[0].isIntersecting; state(); }).observe(stage);
+  show(0); state();
+})();
 </script>
 </body>
 </html>
