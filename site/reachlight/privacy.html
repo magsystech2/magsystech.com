@@ -23,20 +23,20 @@
 <main id="main" class="wrap"><div class="text">
 <h1>Privacy</h1>
 <p class="first">Reachlight has no account, no ads, no analytics and no tracking. Your apps, ranks and keys are kept on your Mac and never reach us.</p>
-<p class="soft">Privacy policy for Reachlight for Mac. Last updated December 30, 2026.</p>
+<p class="soft">Privacy policy for Reachlight for Mac. Last updated December 31, 2026.</p>
 
 <h2>What stays on your Mac</h2>
 <ul>
-  <li>Your apps, keywords, ranks, listing texts, releases, reviews, sales and Shorts channels, in Library › Application Support › Reachlight.</li>
-  <li>Your App Store Connect key and your YouTube key, if you add them, in your keychain.</li>
+  <li>Your apps, keywords, ranks, listing texts, releases, reviews, marketing plans, sales and Shorts channels, and what Reachlight found out about your competitors, with a few sentences from their public reviews. All of it is in Library › Application Support › Reachlight.</li>
+  <li>Your App Store Connect key and your YouTube key, if you add them, in your keychain. The file of a key you make in Reachlight also goes into your Downloads folder, or into .appstoreconnect in your home folder if Downloads can’t be used, because Apple hands it out only once.</li>
   <li>Your settings, and copies of icons, screenshots and answers from the services below, so that they don’t have to be loaded again.</li>
 </ul>
 
 <h2>What leaves your Mac</h2>
 <p>To do its work, Reachlight asks these services directly, not through us. As with any website, each of them sees your internet address.</p>
 <table>
-  <tr><th scope="row">Apple, App Store</th><td>The searches, apps and countries you follow or look up, to read ranks, store pages, charts and reviews.</td></tr>
-  <tr><th scope="row">Apple, App Store Connect</th><td>Only if you add your key: requests signed with it, to read your sales and import your listings.</td></tr>
+  <tr><th scope="row">Apple, App Store</th><td>The searches, apps and countries you follow or look up, to read ranks, store pages, charts and reviews. To find new keywords, Reachlight also searches by itself, once a week for the app you’re looking at, with phrases from your listing and from your competitors’ names and subtitles. When you analyze your market, it reads the public reviews of your competitors in up to five countries.</td></tr>
+  <tr><th scope="row">Apple, App Store Connect</th><td>Only if you connect it. You sign in on Apple’s own page, in a window of Reachlight that never reads what you type there and forgets the sign-in when it closes. From then on, requests signed with your key read your sales and import your listings.</td></tr>
   <tr><th scope="row">YouTube, by Google</th><td>Only if you use Shorts: the channels you add, and your key if you add one.</td></tr>
   <tr><th scope="row">Anthropic, through your own Claude Code</th><td>Only when you ask for it. A marketing plan by Claude Code sends your listing with its keyword field and description, category, price and ratings, up to 40 of your searches with your places, the forecast and the leading apps, up to 12 reviews, and the day of a recent release. “Ask Claude Code” sends your listing in every language, description, category and up to 80 of your searches with your places. Claude Code also keeps a copy on your Mac, in the hidden folder .claude in your home folder.</td></tr>
   <tr><th scope="row">open.er-api.com and the World Bank</th><td>A request for exchange rates and price levels. It says nothing about you or your apps.</td></tr>
@@ -54,10 +54,10 @@
 <p>Quit Reachlight and move it to the Trash. Then choose Go › Go to Folder in the Finder, type ~/Library, and delete:</p>
 <ul>
   <li>Reachlight in Application Support, which holds your data</li>
-  <li>com.magsystech.reachlight in Caches</li>
+  <li>com.magsystech.reachlight in Caches and in WebKit</li>
   <li>everything that starts with com.magsystech.reachlight in HTTPStorages and in Preferences</li>
 </ul>
-<p>If you added keys, also delete “Reachlight App Store Connect” and “Reachlight YouTube” in Keychain Access.</p>
+<p>If you added keys, also delete “Reachlight App Store Connect” and “Reachlight YouTube” in Keychain Access. If you made a key in Reachlight, its file is still there too: delete AuthKey_….p8 in Downloads, or in .appstoreconnect in your home folder. If nothing else uses that key, also revoke it in App Store Connect.</p>
 <p>If you asked Claude Code for something, it keeps its own copies of what was sent, in the hidden folder .claude in your home folder, under projects. Delete those too. That folder also holds your other Claude Code work, so don’t delete all of it.</p>
 
 <h2>Changes and questions</h2>
