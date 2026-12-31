@@ -211,7 +211,7 @@ def page(title, description, url, ct, main, data, kind, current=False):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{URL}img/share-2.jpg">
+<meta property="og:image" content="{URL}img/share-3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="AlbumVault Pro guides: a vault with photos and the pattern that opens it, on two iPhones.">
@@ -279,7 +279,7 @@ def main():
         lead, rest = re.match(r'\s*(<p class="lead">.*?</p>)(.*)', text, re.S).groups()
         note = "On your iPhone, the app is called AlbumVault. " if slug in APP else ""
         data = [{"@context": "https://schema.org", "@type": "Article", "headline": smart(g["h1"]), "description": smart(g["description"]),
-                 "datePublished": g["published"], "dateModified": g.get("updated", UPDATED), "mainEntityOfPage": url, "image": f"{URL}img/share-2.jpg",
+                 "datePublished": g["published"], "dateModified": g.get("updated", UPDATED), "mainEntityOfPage": url, "image": f"{URL}img/share-3.jpg",
                  "author": maker, "publisher": maker}, crumbs((g["h1"], url))]
         data += [{"@context": "https://schema.org", "@type": "HowTo", "name": n, "step":
                   [{"@type": "HowToStep", "position": i, "text": s} for i, s in enumerate(l, 1)]} for n, l in howtos]
@@ -319,13 +319,13 @@ def main():
 {rows}
 </ul></div></div></section>"""
     data = [crumbs(), {"@context": "https://schema.org", "@type": "CollectionPage", "name": "AlbumVault Pro guides", "description": about, "url": URL, "publisher": maker}]
-    (OUT / "index.html").write_text(page("AlbumVault Pro Guides: Hide and Encrypt iPhone Photos", about, URL, "guides", out, data, "website", True))
+    (OUT / "index.html").write_text(page("AlbumVault Pro Guides: Encrypt, Lock and Hide iPhone Photos", about, URL, "guides", out, data, "website", True))
     # Sitemap of the whole site: the pages people should find through a search
     pages = [("https://magsystech.com/", None), ("https://magsystech.com/reachlight/", None), (URL, UPDATED)]
     pages += [(f"{URL}{s}/", guides[s].get("updated", UPDATED)) for s in APP + IPHONE]
     (SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(
         f"  <url><loc>{u}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>" for u, d in pages) + "\n</urlset>\n")
-    spare = {p.stem for p in (OUT / "img").glob("*.jpg")} - used - {"share", "share-2"}
+    spare = {p.stem for p in (OUT / "img").glob("*.jpg")} - used - {"share", "share-2", "share-3"}
     print(f"{len(guides)} guides and the overview built. Pictures used: {len(used)}." + (f" Not used: {', '.join(sorted(spare))}" if spare else ""))
 
 
