@@ -14,9 +14,9 @@ Live at https://magsystech.com, served as static assets by the Cloudflare Worker
 ## Layout
 
 - `site/index.html` — the whole page (inline CSS and JS). "Learn more" opens a product sheet; `/#aether` etc. deep-link to one.
-- `site/img/` — app icons, real app screenshots, and the picture a shared link shows, `og-4.jpg`. Browsers and
-  other apps keep these pictures for weeks, so a changed one needs a new file name. The old `og.jpg`, `og-2.jpg` and
-  `og-3.jpg` stay: links shared before 2027 may still use them.
+- `site/img/` — app icons, real app screenshots, and the picture a shared link shows, `og-5.jpg`. Browsers and
+  other apps keep these pictures for weeks, so a changed one needs a new file name. The old `og.jpg`, `og-2.jpg`,
+  `og-3.jpg` and `og-4.jpg` stay: links shared before 2027 may still use them.
 - `site/_headers` — security and cache headers.
 - `site/_redirects` — addresses of older Reachlight downloads, which lead to the newest one. With a new version, add a line
   and change the others.
@@ -40,8 +40,8 @@ Live at https://magsystech.com, served as static assets by the Cloudflare Worker
 - `site/sitemap.xml` — written by `tools/guides/build.py`. `site/robots.txt` points to it.
 - `site/trendframe/` — TrendFrame's privacy policy, support page and ideas page. The app and App Store Connect link here.
   The privacy policy says the ideas page has no visitor counter, so keep the `no-transform` line for these pages.
-  The home page shows TrendFrame in its list, its own section and the footer. Its pictures there, `site/img/tf-10-*.jpg`, are
-  version 1.0's App Store pictures. The numbers of templates and photo sets are 1.0's too: change them with the app.
+  The home page shows TrendFrame in its list, its own section and the footer. Its pictures there, `site/img/tf-*.jpg`, are
+  version 1.1's App Store pictures. The numbers of templates, photo sets and tunes are 1.1's too: change them with the app.
 - `worker/` — the ideas page (`/trendframe/ideas`, with `site/ideas.js`): `GET` and `POST /api/trendframe/ideas`,
   `POST /api/trendframe/votes`, kept in the D1 database `app-ideas`. New ideas stay hidden until someone has read them
   (see below). Another app needs its name in `APPS` in `worker/index.js` and its own `site/<app>/ideas.html`.
@@ -56,7 +56,7 @@ Live at https://magsystech.com, served as static assets by the Cloudflare Worker
   The home page shows Reachlight in its list, its own section and the footer. It names no version and links to
   `/reachlight/`, so a new release needs no change there. Its pictures are `site/img/rl-*.webp`, with sample data.
 - `wrangler.jsonc` — Worker name, assets folder, and the custom domains `magsystech.com` and `www.magsystech.com`.
-- `tools/og.html` and `tools/og-lake.svg` — source for `site/img/og-4.jpg` (render at 1200×630).
+- `tools/og.html` and `tools/og-lake.svg` — source for `site/img/og-5.jpg` (render at 1200×630).
 - `tools/guides/share.html` — the same for the guides: `site/albumvault-pro/guides/img/share-3.jpg` (and `share.jpg` and `share-2.jpg` for links shared earlier).
 
 ## Preview locally
