@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://magsystech.com/trendframe/ideas">
+<title>TrendFrame Ideas</title>
+<meta name="description" content="Vote for what TrendFrame should do next, or suggest your own idea.">
+<style>
+  :root { color-scheme: light dark; --paper: #f8f5ed; --card: #fcfaf5; --ink: #1c1915; --muted: #6b6560; --line: #e2d8c4; --accent: #7a5f38; --on: #fff; }
+  @media (prefers-color-scheme: dark) { :root { --paper: #121212; --card: #1e1e1e; --ink: #f5f5f5; --muted: #a0a0a0; --line: #333; --accent: #c8aa7a; --on: #1a1a1a; } }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; color: var(--ink); background: var(--paper); margin: 0; }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 24px 72px; }
+  h1, h2 { font-family: "New York", ui-serif, Georgia, serif; font-weight: 500; }
+  h1 { font-size: clamp(27px, 7.4vw, 34px); line-height: 1.2; margin: 0 0 4px; }
+  h2 { font-size: 22px; margin: 0; }
+  .lead, footer, .soft { color: var(--muted); }
+  .lead { margin: 0; }
+  .soft { font-size: 15px; font-weight: 400; }
+  a { color: var(--accent); }
+  footer { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 16px; font-size: 15px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .top { display: flex; align-items: center; gap: 16px; margin-bottom: 32px; }
+  .top img { flex: none; border-radius: 14px; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; margin-bottom: 12px; }
+  .sort { position: relative; }
+  .sort::after { content: ""; position: absolute; right: 16px; top: 50%; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+  .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .button { font: inherit; font-weight: 600; min-height: 44px; border-radius: 11px; border: 0; padding: 0 20px; background: var(--accent); color: var(--on); cursor: pointer; }
+  input, textarea, select { font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--line); border-radius: 9px; padding: 9px 12px; }
+  select { appearance: none; min-height: 44px; margin-left: 6px; padding-right: 36px; color: var(--ink); }
+  ::placeholder { color: var(--muted); opacity: 1; }
+  @media (max-width: 460px) { .bar { gap: 8px; } .sort span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .sort select { margin-left: 0; } }
+  #list { list-style: none; padding: 0; margin: 0; }
+  #list li, .box { background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+  #list li { display: flex; gap: 16px; padding: 12px; margin-bottom: 10px; }
+  #list li > div { flex: 1; min-width: 0; align-self: center; overflow-wrap: anywhere; }
+  #list h3 { font-size: 17px; line-height: 1.35; margin: 0; }
+  #list p { color: var(--muted); font-size: 15px; margin: 4px 0 0; white-space: pre-line; }
+  #list .note { color: var(--ink); }
+  #list .note:empty { display: none; }
+  .vote { flex: none; align-self: flex-start; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; width: 60px; height: 60px; padding: 0; font: inherit; line-height: 1; color: var(--accent); background: var(--paper); border: 1px solid var(--line); border-radius: 11px; cursor: pointer; }
+  .vote::before { content: ""; border: solid transparent; border-width: 0 7px 8px; border-bottom-color: currentColor; }
+  .vote[aria-pressed="true"] { color: var(--on); background: var(--accent); border-color: var(--accent); }
+  .vote:disabled { opacity: .6; cursor: default; }
+  .tag { display: inline-block; font-size: 13px; font-weight: 600; color: var(--accent); border: 1px solid var(--line); border-radius: 7px; padding: 1px 8px; margin-top: 8px; }
+  .box { padding: 20px; margin: 32px 0 0; scroll-margin-top: 16px; }
+  .box label { display: block; font-weight: 600; margin: 12px 0 4px; }
+  .box input, textarea { display: block; width: 100%; }
+  textarea { resize: vertical; }
+  .trap { position: absolute; left: -9999px; }
+  #said:empty { display: none; }
+  #said { margin: 12px 0 0; }
+</style>
+</head>
+<body>
+<main>
+<header class="top"><img src="/img/tf-icon.png" width="60" height="60" alt=""><div><h1>TrendFrame Ideas</h1><p class="lead">Vote for what you'd like next, or add your own idea.</p></div></header>
+<h2 id="heading" class="unseen">Ideas so far</h2>
+<div id="bar" class="bar" hidden><label class="sort soft"><span>Sort by</span><select id="sort"><option value="votes">Most votes</option><option value="new">Newest</option></select></label>
+<button id="add" class="button" type="button">Add an idea</button></div>
+<ul id="list" role="list" aria-labelledby="heading"></ul>
+<p id="empty" class="soft">Loading…</p>
+<form class="box" id="form">
+  <h2>Add your idea</h2>
+  <label for="title">What should TrendFrame do?</label>
+  <input id="title" name="title" maxlength="100" minlength="4" required placeholder="In a few words" autocomplete="off">
+  <label for="detail">More about it <span class="soft">(optional)</span></label>
+  <textarea id="detail" name="detail" maxlength="1000" rows="3" placeholder="What would you use it for?"></textarea>
+  <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+  <p class="soft">Ideas appear here once we've read them. Please leave out names, emails and anything private. Need help instead? Go to <a href="/trendframe/support">Support</a>.</p>
+  <button class="button" type="submit">Send idea</button>
+  <p id="said" role="status"></p>
+</form>
+<noscript><p>This page needs JavaScript. You can also write to <a href="mailto:support@magsystech.com">support@magsystech.com</a>.</p></noscript>
+<footer><a href="/trendframe/support">Support</a> · <a href="/trendframe/ideas">Ideas</a> · <a href="/trendframe/privacy">Privacy</a> · <a href="/">MagSys</a></footer>
+</main>
+<script src="/ideas.js"></script>
+</body>
+</html>
