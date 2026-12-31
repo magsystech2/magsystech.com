@@ -10,18 +10,23 @@ A source is the text of one page, with a few facts about it (JSON) in a comment 
   <div class="beside">...</div>        text with one picture next to it
   <!--CTA--> or <!--CTA:text-->        the App Store box
   <details class="faq">                a question and its answer
+The overview plays the guides for the app: play.py has the steps and taps, player.js the player, overview.* the page around it.
 Names: the app is AlbumVault Pro, the iPhone shows AlbumVault, the paid upgrade is "the Pro upgrade".
 Needs nothing but Python's standard library.
 """
 import html, json, re, shutil
 from datetime import date
 from pathlib import Path
+from urllib.parse import quote
+
+from play import pictures, reading, scenes
 
 HERE = Path(__file__).resolve().parent
 SITE = HERE.parent.parent / "site"
 OUT = SITE / "albumvault-pro" / "guides"
 URL = "https://magsystech.com/albumvault-pro/guides/"
-UPDATED = "2026-12-30"
+UPDATED = "2026-12-30"  # the guides
+OVERVIEW = "2026-12-31"  # the overview
 STORE = "https://apps.apple.com/app/id6850434224?ct={}&amp;mt=8"
 BADGE = '<a class="badge" href="{}"><img src="/photo-cleaner/app-store-badge.svg" width="132" height="44" alt="Download AlbumVault Pro on the App Store"></a>'
 MARK = ('<svg viewBox="0 0 64 52" width="30" height="25" aria-hidden="true"><path class="m1" d="M1 46 17 8Q20 1 25 7L38 26 31 39 22 25 14 44Q12 48 8 48H2Q0 48 1 46Z"/>'
@@ -30,6 +35,21 @@ PITCH = "<b>AlbumVault Pro</b> encrypts private photos and videos on your iPhone
 # The order on the overview page. The first group shows the app itself.
 APP = ["set-up-albumvault", "move-photos-into-vault", "back-up-vault-icloud-recovery-phrase", "create-multiple-vaults-decoy",
        "change-app-icon-and-name", "find-photos-by-text", "move-photos-back-to-photos", "rename-vault"]
+# The overview: when people need each guide, its name (without the [words] on phones), and its pattern, with a dot for each step
+WHEN = [("On the first day", 3), ("When others are around", 2), ("Now and then", 3)]
+NAMES = ["Set up your [first ]vault", "Move photos in", "Back up[ and restore]", "More vaults[ and a decoy]", "Change the [app's ]icon[ and name]",
+         "Find a photo[ by its text]", "Move photos [back ]out", "Rename a vault"]
+PATTERNS = ["50,50 250,50 250,250 50,250 50,450 250,450", "50,50 50,450 450,450 250,250", "50,250 250,50 450,250 250,250 250,450", "50,50 250,50 450,50 450,250 450,450",
+            "50,450 50,250 50,50 250,250 450,50 450,250 450,450", "50,250 250,450 450,50", "450,450 450,50 50,50 250,250", "50,450 50,50 450,450 450,50"]
+# Questions that can't wait. Each is one step of a guide
+URGENT = [("forgot", "Forgot [your ]pattern?", "If the app opens as a calculator, first press and hold the big number above the keys. The 9 words you wrote down are your spare key.", "back-up-vault-icloud-recovery-phrase", 3),
+          ("restore", "New iPhone?", "Moved everything over from the old iPhone? Then the lock screen asks for the 9 words. Otherwise, they bring your vault back from its iCloud backup.", "back-up-vault-icloud-recovery-phrase", 4)]
+# Writing to us: the subject of the email, the link to it, its short name in the form, the question above the field, and a hint
+MAIL = "support@magsystech.com"
+WRITE = [("Feature request", "Request a feature", "Feature request", "What would you like AlbumVault to do?", ""),
+         ("Feedback", "Send feedback", "Feedback", "What do you like, and what would you change?", ""),
+         ("Problem report", "Report a problem", "Problem", "What happened, and what did you expect?",
+          "Your iPhone model and the app's version help. The version is in AlbumVault, under Settings\u00a0›\u00a0About.")]
 IPHONE = ["how-to-hide-photos-on-iphone", "hide-photos-from-photos-app", "hide-app-iphone-home-screen",
           "encrypted-photo-vault-vs-notes-lock", "secure-photo-vault-app-iphone"]
 # What to tap on each picture: left, top, right, bottom in its 520 x 1130 pixels, and "icon" or "field" when it isn't a pill.
@@ -45,7 +65,7 @@ TAPS = {
     "disguise-home": (39, 375, 123, 458, "icon"), "disguise-menu": (190, 429, 390, 475), "disguise-remove": (74, 539, 446, 602),
     "disguise-done": (397, 246, 481, 329, "icon"), "06-backup": (399, 346, 481, 382), "backup-2-check-phrase": (21, 229, 499, 351, "field"),
     "07-search": (6, 235, 126, 355, "field"), "move-1-open-photo": (330, 1027, 390, 1087), "move-2-move-menu": (90, 969, 320, 1017),
-    "move-3-choose": (124, 628, 394, 691), "move-4-done": (74, 583, 446, 645)}
+    "move-3-choose": (124, 700, 394, 763), "move-4-done": (74, 583, 446, 645)}
 # Cuts (in % of the card's width) for pictures whose point is in the middle of the screen.
 CUTS = {"draw-pattern": 25}
 DARK = """--bg:#07131d;--soft:#0e2030;--card:#0e2030;--ink:#e9eff4;--muted:#9fb1bf;--line:#1c3142;--accent:#39dbc1;--accent-ink:#04110f;--warn:#3a1b14;
@@ -55,7 +75,7 @@ DARK = """--bg:#07131d;--soft:#0e2030;--card:#0e2030;--ink:#e9eff4;--muted:#9fb1
 CSS = (HERE / "page.css").read_text().replace("@@DARK@@", "@media screen{:root[data-theme=dark]{color-scheme:dark;\n  " + DARK
        + "}}\n@media screen and (prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;\n  " + DARK + "}}")
 PHONE, TALL = .80, .80 * (.066 + .934 * 1130 / 520)  # width and height of the phone, in card widths
-used = set()
+used = {"app-icon"}
 
 
 def smart(text):
@@ -79,16 +99,16 @@ def plain(text):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", text))).strip()
 
 
-def shot(name, alt="", tap=None, at=None, high=1.12, ring=True, lazy=True):
+def shot(name, alt="", tap=None, at=None, lazy=True):
     if not (OUT / "img" / f"{name}.jpg").exists():
         raise SystemExit(f"No picture called {name}")
     used.add(name)
     tap = None if tap == "none" else TAPS[tap or name] if (tap or name) in TAPS else None
     at = CUTS.get(name) if at is None else at
     if at is None:  # the top half, or the bottom half when that's where to tap
-        at = 100 * (TALL - high + .07) if tap and tap[1] + tap[3] > 1300 else 0
+        at = 100 * (TALL - 1.05) if tap and tap[1] + tap[3] > 1300 else 0
     mark = ""
-    if tap and ring:
+    if tap:
         x0, y0, x1, y1 = tap[0] - 5, tap[1] - 5, tap[2] + 5, tap[3] + 5
         wide, high_ = x1 - x0, y1 - y0
         r = {"icon": .27 * wide, "field": 30}.get(tap[4] if len(tap) > 4 else "", high_ / 2)
@@ -135,7 +155,7 @@ def body(text, slug):
 
     def cta(m):
         words = m[1][1:] if m[1] else PITCH
-        return ('<div class="cta"><img src="/img/pv-icon-2.png" width="60" height="60" alt="" loading="lazy">'
+        return ('<div class="cta"><img src="/albumvault-pro/guides/img/app-icon.jpg" width="60" height="60" alt="" loading="lazy">'
                 f'<p>{words}</p>{BADGE.format(STORE.format(f"guide-{slug}"[:40]))}</div>')
 
     text = re.sub(r'<ol class="steps" data-howto="([^"]*)">(.*?)</ol>', steps, text, flags=re.S)
@@ -178,11 +198,6 @@ def parts(text):
     return "\n".join(out)
 
 
-def tile(g):
-    return (f'<li><a href="{URL_PATH}{g["slug"]}/"><div><b>{smart(g["card"])}</b><span class="sum">{smart(g["summary"])}</span></div>'
-            f'{shot(g["shot"], high=.76, ring=False)}</a></li>')
-
-
 def row(g):
     return f'<li><a href="{URL_PATH}{g["slug"]}/"><b>{smart(g["h1"])}</b><small>{smart(g["summary"])}</small></a></li>'
 
@@ -190,7 +205,7 @@ def row(g):
 URL_PATH = "/albumvault-pro/guides/"
 
 
-def page(title, description, url, ct, main, data, kind, current=False):
+def page(title, description, url, ct, main, data, kind, current=False, css="", js=""):
     e = lambda s: html.escape(smart(s))
     scripts = "\n".join('<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False).replace("</", "<\\/") + "</script>" for d in data)
     return f"""<!DOCTYPE html>
@@ -218,9 +233,9 @@ def page(title, description, url, ct, main, data, kind, current=False):
 <meta name="twitter:card" content="summary_large_image">
 {scripts}
 <style>
-{CSS}</style>
+{CSS}{css}</style>
 <script>
-/* The look chosen on the home page (Light, Dark or System) */
+{"document.documentElement.classList.add('js');" + chr(10) if js else ""}/* The look chosen on the home page (Light, Dark or System) */
 try{{var t=localStorage.getItem('magsys-theme');if(t==='light'||t==='dark'){{document.documentElement.dataset.theme=t;document.querySelectorAll('meta[name=theme-color]').forEach(function(m){{m.content=t==='dark'?'#04101a':'#f9fcff'}})}}}}catch(e){{}}
 /* Answers are closed on the screen, but belong on paper */
 addEventListener('beforeprint',function(){{document.querySelectorAll('details').forEach(function(d){{d.open=true}})}})
@@ -230,7 +245,7 @@ addEventListener('beforeprint',function(){{document.querySelectorAll('details').
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="in">
   <a class="brand" href="/" aria-label="MagSys home">{MARK}<span>MagSys</span></a>
-  <nav aria-label="AlbumVault Pro"><a class="opt" href="/#albumvault-pro">AlbumVault Pro</a><a href="{URL_PATH}"{' aria-current="page"' if current else ''}>Guides</a></nav>
+  <nav aria-label="AlbumVault Pro"><a class="opt" href="/#albumvault-pro">AlbumVault Pro</a><a{' class="opt" aria-current="page"' if current else ''} href="{URL_PATH}">Guides</a><a{'' if current else ' class="opt"'} href="{URL_PATH}#feedback">Feedback</a></nav>
   <a class="get" href="{STORE.format(ct)}">Get the app</a>
 </div></header>
 <main id="main">
@@ -238,16 +253,16 @@ addEventListener('beforeprint',function(){{document.querySelectorAll('details').
 </main>
 <footer class="foot"><div class="wrap">
   <a class="brand" href="/" aria-label="MagSys home">{MARK}<span>MagSys</span></a>
-  <a href="{URL_PATH}">All guides</a><a href="/#albumvault-pro">AlbumVault Pro</a><a href="mailto:support@magsystech.com">support@magsystech.com</a>
+  <a href="{URL_PATH}">All guides</a><a href="/#albumvault-pro">AlbumVault Pro</a><a href="{URL_PATH}#feedback">Feedback and feature requests</a><a href="mailto:{MAIL}">{MAIL}</a>
   <small>Copyright © 2026 MagSys. Apple, iPhone, iCloud and Face ID are trademarks of Apple Inc.</small>
-</div></footer>
+</div></footer>{js}
 </body>
 </html>
 """
 
 
 def card(ct):
-    return ('<aside class="app" aria-label="Get AlbumVault Pro"><img src="/img/pv-icon-2.png" width="60" height="60" alt="">'
+    return ('<aside class="app" aria-label="Get AlbumVault Pro"><img src="/albumvault-pro/guides/img/app-icon.jpg" width="60" height="60" alt="">'
             f'<p><b>AlbumVault Pro</b>Free to start. No ads.</p>{BADGE.format(STORE.format(ct))}</aside>')
 
 
@@ -255,6 +270,89 @@ def crumbs(*names):
     items = [("MagSys", "https://magsystech.com/"), ("AlbumVault Pro guides", URL), *names]
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement":
             [{"@type": "ListItem", "position": i, "name": smart(n), "item": u} for i, (n, u) in enumerate(items, 1)]}
+
+
+def overview(guides, maker):
+    """All guides on one page. The ones for the app play on a phone; without JavaScript they're a list with all their steps."""
+    plays = scenes(TAPS)
+    if list(plays) != APP:
+        raise SystemExit("The guides in play.py don't match the list APP")
+    for steps in plays.values():
+        for name in pictures(steps):
+            if not (OUT / "img" / f"{name}.jpg").exists():
+                raise SystemExit(f"No picture called {name}")
+            used.add(name)
+    whole = lambda name: name.replace("[", "").replace("]", "")
+    label = lambda name: f'<span>{smart(name).replace("[", "<i>").replace("]", "</i>")}</span>'
+    grid = "".join(f"M{x} {y}h0" for y in range(50, 451, 100) for x in range(50, 451, 100))
+
+    def choice(slug, name, points, spot=None):
+        mark = f'<path class="spot" d="M{points.split()[spot].replace(",", " ")}h0"/>' if spot is not None else '<polyline class="done"/>'
+        return (f'<li><a href="#{slug}"{" aria-current=true" if slug == APP[0] else ""}><svg class="pat" viewBox="0 0 500 500" aria-hidden="true"><use href="#grid"/>'
+                f'<polyline class="way" points="{points}"/>{mark}</svg>{label(name)}</a></li>')
+
+    def section(slug, title, summary, steps, link, more=""):
+        words = [f"<p>{smart(summary)}</p>", '<ol role="list">\n' + "\n".join(f"<li>{smart(t)}</li>" for t in steps) + "\n</ol>"]
+        return (f'''<section{' class="on"' if slug == APP[0] else ""} id="{slug}"{more}>\n<h2>{smart(title)}</h2>\n''' + "\n".join(words[::-1] if more else words)
+                + f'''\n<div class="go"><a href="{URL_PATH}{link}">Open the full guide</a><a class="tell-us" href="#feedback">{smart("Didn't work? Tell us")}</a></div>\n</section>''')
+
+    groups, left = [], list(zip(APP, NAMES, PATTERNS))
+    for title, n in WHEN:
+        groups.append((title, [choice(*x) for x in left[:n]]))
+        left = left[n:]
+    groups.append(("When you can't get in", [choice(h, q, PATTERNS[APP.index(s)], n) for h, q, _, s, n in URGENT]))
+    ask = "\n".join(f'<div><h2>{smart(t)}</h2>\n<ul role="list">\n' + "\n".join(items) + "\n</ul></div>" for t, items in groups)
+    tell = [section(s, guides[s]["card"], guides[s]["summary"], [t for t, _ in steps], f"{s}/") for s, steps in plays.items()]
+    for s, name, points in zip(APP, NAMES, PATTERNS):
+        if whole(name) != guides[s]["card"] or len(points.split()) != len(plays[s]):
+            raise SystemExit(f"{s}: its name or the number of steps doesn't match its pattern")
+    for h, q, summary, s, n in URGENT:                              # "New iPhone? Install the app" is its own answer without the question
+        text = plays[s][n][0].split("? ", 1)[1]
+        tell.append(section(h, whole(q), summary, [text], f"{s}/#{h}", f' data-from="{s}" data-step="{n}"'))
+    articles = "\n".join(f'<li><a href="{URL_PATH}{s}/"><h3>{smart(guides[s]["card"])}</h3><p>{smart(guides[s]["summary"])}</p></a></li>' for s in IPHONE)
+    first = plays[APP[0]][0][1][0]["img"]
+    ways = "\n".join(f'<li><a href="mailto:{MAIL}?subject={quote("AlbumVault Pro: " + subject, safe="")}" data-name="{name}" data-ask="{html.escape(smart(ask))}" data-tip="{html.escape(smart(tip))}">{link}</a></li>'
+                     for subject, link, name, ask, tip in WRITE)
+    about = "Watch how AlbumVault Pro works, step by step on its real screens, and get honest answers about hiding photos and apps on iPhone."
+    out = f"""<svg width="0" height="0" style="position:absolute" aria-hidden="true"><path id="grid" d="{grid}"/></svg>
+<div class="stage"><div class="in">
+<div class="open"><h1>AlbumVault Pro guides</h1><p>Pick one and watch it on this phone. Then do the same on yours.</p></div>
+<nav class="ask" aria-label="Guides for the app">
+{ask}
+</nav>
+<div class="vp" aria-hidden="true"><span class="vp-screen"><img data-name="{first}" src="{URL_PATH}img/{first}.jpg" width="520" height="1130" alt="" style="visibility:visible"></span></div>
+<div class="ctl"><b></b></div>
+<div class="tell">
+{chr(10).join(tell)}
+</div>
+<p class="sr told" role="status"></p>
+</div></div>
+<section class="read"><div class="wrap">
+<h2>Photo privacy on iPhone, with or without the app</h2>
+<p>The Hidden album opens for anyone who knows your passcode. {smart("Here's")} what does more, and when you need it.</p>
+<ul role="list">
+{articles}
+</ul></div></section>
+<div class="close"><div class="wrap">
+<section class="say" id="feedback">
+<h2>Feedback and feature requests</h2>
+<p>{smart("Tell us what's missing, what doesn't work or what you like. We read every message.")}</p>
+<ul role="list">
+{ways}
+</ul>
+<p class="safe">{smart("Your message opens in your own email app, addressed to")} <a href="mailto:{MAIL}">{MAIL}</a>, {smart("so you see exactly what's sent. Never send us your pattern or your 9 words. We'll never ask for them.")}</p>
+</section>
+<div class="get-it"><img src="/albumvault-pro/guides/img/app-icon.jpg" width="72" height="72" alt="" loading="lazy">
+<p>AlbumVault Pro encrypts private photos and videos on your iPhone, behind a pattern only you know.</p>
+<p>Free to start. No account, no ads, no tracking.</p>
+{BADGE.format(STORE.format("guides"))}</div>
+</div></div>"""
+    data = [crumbs(), {"@context": "https://schema.org", "@type": "CollectionPage", "name": "AlbumVault Pro guides", "description": about, "url": URL, "publisher": maker}]
+    steps = {s: [{"read": reading(t), "screens": x} for t, x in l] for s, l in plays.items()}
+    read = lambda f: (HERE / f).read_text()
+    js = f"\n<script>\n{read('player.js')}const PLAYS = {json.dumps(steps, separators=(',', ':'))};\n{read('overview.js')}</script>"
+    (OUT / "index.html").write_text(page("AlbumVault Pro Guides: Encrypt, Lock and Hide iPhone Photos", about, URL, "guides", out, data, "website", True,
+                                         read("player.css") + read("overview.css"), js))
 
 
 def main():
@@ -271,8 +369,8 @@ def main():
         if old.parent.name not in guides:
             shutil.rmtree(old.parent)
     maker = {"@type": "Organization", "name": "MagSys", "url": "https://magsystech.com/"}
-    day = date.fromisoformat(UPDATED)
     for slug, g in guides.items():
+        day = date.fromisoformat(g.get("updated", UPDATED))
         url = f"{URL}{slug}/"
         ct = f"guide-{slug}"[:40]
         text, howtos, faq = body(g["text"], slug)
@@ -303,25 +401,9 @@ def main():
 </ul></div></div></section>"""
         (OUT / slug).mkdir(parents=True, exist_ok=True)
         (OUT / slug / "index.html").write_text(page(g["title"], g["description"], url, ct, out, data, "article"))
-    # Overview
-    about = "Short steps with real screens for AlbumVault Pro, and honest answers about hiding photos and apps on iPhone."
-    tiles = "\n".join(tile(guides[s]) for s in APP)
-    rows = "\n".join(row(guides[s]) for s in IPHONE)
-    out = f"""<div class="wrap"><div class="top"><header class="head"><h1>AlbumVault Pro guides</h1>
-<p class="lead">{about}</p></header>
-{card("guides")}</div>
-<section class="group" aria-labelledby="using"><h2 id="using">Using the app</h2>
-<ul class="tiles" role="list">
-{tiles}
-</ul></section></div>
-<section class="wrap end" aria-labelledby="iphone"><div class="part"><h2 id="iphone">Photo privacy on iPhone</h2>
-<div><ul class="rows" role="list">
-{rows}
-</ul></div></div></section>"""
-    data = [crumbs(), {"@context": "https://schema.org", "@type": "CollectionPage", "name": "AlbumVault Pro guides", "description": about, "url": URL, "publisher": maker}]
-    (OUT / "index.html").write_text(page("AlbumVault Pro Guides: Encrypt, Lock and Hide iPhone Photos", about, URL, "guides", out, data, "website", True))
+    overview(guides, maker)
     # Sitemap of the whole site: the pages people should find through a search
-    pages = [("https://magsystech.com/", None), ("https://magsystech.com/reachlight/", None), (URL, UPDATED)]
+    pages = [("https://magsystech.com/", None), ("https://magsystech.com/reachlight/", None), (URL, OVERVIEW)]
     pages += [(f"{URL}{s}/", guides[s].get("updated", UPDATED)) for s in APP + IPHONE]
     (SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(
         f"  <url><loc>{u}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>" for u, d in pages) + "\n</urlset>\n")

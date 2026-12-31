@@ -31,9 +31,12 @@ Live at https://magsystech.com, served as static assets by the Cloudflare Worker
 - `site/albumvault-pro/guides/` — 13 guides for AlbumVault Pro and their overview, made by `tools/guides/build.py` from the
   texts in `tools/guides/src/` and the look in `tools/guides/page.css`. Change those, never the finished pages. The app is
   called AlbumVault Pro, AlbumVault under its icon, and never by its old name. The screens in `img/` are the ones from the
-  app's own Help (`App/Resources/Tutorials/` in its repository), with sample photos. `site/albumvault-pro/` forwards to the
-  app's section on the home page. Keep the `no-transform` lines for them too: the app's privacy policy says its website
-  has no cookies, no analytics and no third-party scripts.
+  app's own Help (`App/Resources/Tutorials/` in its repository), with sample photos. The overview plays the eight guides for
+  the app on a phone: `play.py` has their steps, screens and taps, `player.js` and `player.css` the player, `overview.js`
+  and `overview.css` the page around it. It works without JavaScript too, as a list. "Feedback and feature requests" at the
+  end has no server behind it: it writes an email in the visitor's own email app (`MAIL` and `WRITE` in `build.py`). Every
+  guide links to it. `site/albumvault-pro/` forwards to the app's section on the home page. Keep the `no-transform` lines
+  for them too: the app's privacy policy says its website has no cookies, no analytics and no third-party scripts.
 - `site/sitemap.xml` — written by `tools/guides/build.py`. `site/robots.txt` points to it.
 - `site/trendframe/` — TrendFrame's privacy policy and support page. The app and App Store Connect link here.
   The home page shows TrendFrame in its list, its own section and the footer. Its pictures there, `site/img/tf-10-*.jpg`, are

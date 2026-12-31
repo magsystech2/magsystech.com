@@ -5,3 +5,4 @@ node_modules/
 *.bak
 index.v1.html
 tools/*.png
+__pycache__/
