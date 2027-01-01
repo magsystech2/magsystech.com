@@ -1,6 +1,6 @@
 // The feature request pages: their lists, new requests and votes, and the page where MagSys reads them.
 // Everything else on the site is a plain file and never reaches this code.
-const APPS = { 'photo-cleaner': 'Photo Cleaner', 'albumvault-pro': 'AlbumVault Pro', trendframe: 'TrendFrame', reachlight: 'Reachlight', aether: 'Aether', thali: 'Thali', 'tuck-my-apps': 'Tuck My Apps' };
+const APPS = { 'photo-cleaner': 'Photo Cleaner', 'albumvault-pro': 'AlbumVault Pro', trendframe: 'TrendFrame', reachlight: 'Reachlight', aether: 'Aether', thali: 'Thali', linecut: 'LineCut', 'tuck-my-apps': 'Tuck My Apps' };
 const MOST_WAITING = 200; // for each app: a flood stops here instead of filling the database
 
 const json = (data, status = 200) => Response.json(data, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });

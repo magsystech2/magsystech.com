@@ -14,7 +14,8 @@ Live at https://magsystech.com, served as static assets by the Cloudflare Worker
 ## Layout
 
 - `site/index.html` — the whole page (inline CSS and JS). "Learn more" opens a product sheet; `/#aether` etc. deep-link to one.
-  The menu names every app. The line of news below it is `<p class="news">`: change it when there is something new.
+  The menu names every app, in one row from 961px on and behind a button below that. Another entry needs a larger number: look for
+  `961px` and the `960px` below "Nine entries". The line of news below it is `<p class="news">`: change it when there is something new.
 - `site/img/` — app icons, real app screenshots, and the picture a shared link shows, `og-5.jpg`. Browsers and
   other apps keep these pictures for weeks, so a changed one needs a new file name. The old `og.jpg`, `og-2.jpg`,
   `og-3.jpg` and `og-4.jpg` stay: links shared before 2027 may still use them.

@@ -7,7 +7,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 SITE = HERE.parents[1] / "site"
 MAIL = '<a href="mailto:support@magsystech.com">support@magsystech.com</a>'
 KEEP = f"""<p>We keep your request, which app it's for and when you sent it. If you vote, we keep the vote with a random number your browser made up, so we can't tell whose it is. As long as your browser remembers both and the request isn't marked "Done", you can take the vote back.</p>
-<p>We don't ask for your name or email. To stop floods, we count how many requests and votes come from your internet address in a minute, but we don't save the address. Cloudflare hosts this website, stores requests and votes for us and sees your internet address, as any host does. This page has no ads, no visitor counter and nothing from other companies.</p>
+<p>We don't ask for your name or email. To stop floods, we count how many requests and votes come from your internet address in a minute, but we don't save the address. Cloudflare hosts this website and stores requests and votes for us. Like any host it sees your internet address, and it may keep it for a while to run and protect its service. This page has no ads, no visitor counter and nothing from other companies.</p>
 <p>We don't show repeats, insults, ads, private details or anything that isn't about the app, and we delete what we don't show. The rest stays as long as this page does. "Planned" means we want to build it, but plans can change.</p>
 <p>To have a request removed, or to report one, write to us, MagSys, at {MAIL} and tell us what it says. A backup can hold it for up to 30 more days.</p>
 <p>Some laws ask for a reason to keep this. Ours is a legitimate interest: finding out what people want from our apps. You can object, ask what we have, or complain, to us or to the data protection authority where you live.</p>"""
@@ -29,6 +29,8 @@ APPS = [
     dict(slug="thali", question="Teach Thali a new trick", cheer="#f2b233 #6f9f49 #cf4f2c #e9c98f", name="Thali", home="/#thali", icon="/img/thali-icon.svg", links=[("Support", "mailto:support@magsystech.com")], soon="Still cooking. The app isn't out yet.", ask="How should it work?",
          leave="Please leave out names, emails and anything about your health.",
          light="#fff8ee #ffffff #0b1a26 #51616e #f3dfb6 #c03e28 #ffffff", dark="#22180d #352310 #f4f6f8 #c3c9d0 #594227 #ffb340 #22180d"),
+    dict(slug="linecut", question="Teach the beaver a new trick", cheer="#d8a93f #8f6b2c #e9cd8b #d9573f", name="LineCut", home="/#linecut", icon="/img/lc-icon.png", links=[("Support", "mailto:support@magsystech.com")], soon="Still chewing on it. The app isn't out yet.", ask="How should it work?",
+         light="#f7f1e3 #fffdf7 #1c1915 #675d4c #e2d6b9 #1c1915 #f7f1e3", dark="#211c13 #2d2619 #f5ecd8 #bdb198 #463b26 #e2b95c #211c13"),
     dict(slug="tuck-my-apps", question="Teach the otter a new trick", cheer="#f5c451 #f3ae88 #cf7d83 #a99fcb", name="Tuck My Apps", home="/tuck-my-apps/support", icon="/tuck-my-apps/img/icon-180.png", soon="Still in its pajamas. The app isn't out yet.", hidden=True, links=[("Help", "/tuck-my-apps/support"), ("Privacy", "/tuck-my-apps/privacy")],
          top="#1b1740", light="#efecf4 #ffffff #1b1823 #544e61 #e0dbe9 #1b1740 #ffffff", dark="#1c1923 #2a2633 #f7f3fc #bdb7ca #3d3749 #f5c451 #1b1823"),
 ]
