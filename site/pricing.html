@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Prices – MagSys</title>
   <meta name="description" content="What each MagSys app costs: what's free in Photo Cleaner, AlbumVault Pro, TrendFrame, Reachlight and Aether, and the price of each Pro version.">
+  <meta name="robots" content="noindex">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f9fcff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#04101a" media="(prefers-color-scheme: dark)">
@@ -117,7 +118,7 @@ ul{padding:0}
 .nav nav{flex:1}
 .nav ul{display:flex;justify-content:space-evenly;list-style:none}
 .nav ul a{display:block;margin:0 -8px;padding:14px 8px;color:var(--nav-link);font-size:13px;line-height:20px;white-space:nowrap}
-@media (min-width:1041px){.nav ul a:focus-visible{outline-offset:-6px}}
+@media (min-width:961px){.nav ul a:focus-visible{outline-offset:-6px}}
 .nav ul a:hover{color:var(--nav-hover);text-decoration:none}
 .nav .menu{display:none}
 
@@ -160,8 +161,8 @@ html:not(.js) .theme{display:none}
 @media (max-width:1263px){.foot .top{grid-template-columns:minmax(0,1fr)}}
 .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:56px;padding-top:20px;border-top:1px solid var(--foot-line);font-size:13px}
 
-/* Ten entries need 1041px to stay far enough apart */
-@media (max-width:1040px){
+/* Nine entries need 961px to stay far enough apart */
+@media (max-width:960px){
   .js .nav .in{gap:14px}
   .js .nav nav{flex:none}
   html:has(.menu[aria-expanded=true]){overflow:hidden}
@@ -233,8 +234,6 @@ html:not(.js) .theme{display:none}
 .terms h2{font-size:17px;letter-spacing:-.015em;margin-bottom:8px}
 .terms p{font-size:15px;color:var(--muted);max-width:46em}
 .terms p+p{margin-top:8px}
-.legal a{color:var(--foot-text)}
-.legal a:hover{color:var(--foot-ink)}
 /* Too narrow for eight columns: each app becomes a block of label/value rows */
 @media (max-width:1179px){
   .prices,.prices tbody,.prices th,.prices td{display:block}
@@ -298,7 +297,6 @@ html:not(.js) .theme{display:none}
         <li><a href="/#aether">Aether</a></li>
         <li><a href="/#in-development">Thali</a></li>
         <li><a href="/#linecut">LineCut</a></li>
-        <li><a href="/pricing" aria-current="page">Prices</a></li>
         <li><a href="/#feature-requests">Feature requests</a></li>
         <li><a href="#contact">Support</a></li>
       </ul>
@@ -453,7 +451,7 @@ html:not(.js) .theme{display:none}
         <div><h3>TrendFrame</h3><ul><li><a href="/trendframe/support">Support</a></li><li><a href="/trendframe/ideas">Feature requests</a></li><li><a href="/trendframe/privacy">Privacy policy</a></li></ul></div>
       </nav>
     </div>
-    <div class="legal"><span>Copyright © 2026 MagSys.</span><a href="/pricing">Prices</a></div>
+    <div class="legal"><span>Copyright © 2026 MagSys.</span></div>
   </div>
 </footer>
 <script>
