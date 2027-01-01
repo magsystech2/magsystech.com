@@ -53,7 +53,7 @@
   --hero-glow:none; --hero-ink:#102b40; --hero-muted:#294659;
   --shelf-bg:rgb(255 255 255 / .74); --shelf-hover:#fff; --shelf-ring:rgb(11 41 65 / .1); --shelf-icon-ring:rgb(11 26 38 / .08);
   --win-shadow:0 0 0 1px rgb(11 26 38 / .16),0 30px 70px rgb(11 41 65 / .28); --phone-drop:0 18px 40px rgb(11 41 65 / .2);
-  --fan-veil:#0a1d2c; --fan-dim:1; --fan-drop:0 20px 36px -16px rgb(11 41 65 / .5);
+  --fan-veil:#0a1d2c; --fan-dim:1; --fan-rim:transparent; --fan-drop:0 20px 36px -16px rgb(11 41 65 / .5);
   --glass:rgb(255 255 255 / .66); --glass-shadow:inset 0 1px 0 rgb(255 255 255 / .7),0 0 0 1px rgb(11 26 38 / .08),0 8px 24px rgb(11 26 38 / .12);
   --thali-art:linear-gradient(180deg,#fff8ee,#ffe8cc); --cut-art:linear-gradient(160deg,#f7f1e3,#eadfc6); --cut-ink:#1c1915; --cut-out:#dccba4; --cut-out-ink:#6d5a34;
   --foot-bg:#f5f5f7; --foot-ink:#0b1a26; --foot-text:#51616e; --foot-line:#dde3e8; --foot-mail:#00665f; --foot-edge:inset 0 1px 0 #dde3e8;
@@ -75,7 +75,7 @@
   --hero-ink:#fff; --hero-muted:#b5c5d2;
   --shelf-bg:rgb(255 255 255 / .06); --shelf-hover:rgb(255 255 255 / .11); --shelf-ring:rgb(255 255 255 / .1); --shelf-icon-ring:rgb(255 255 255 / .14);
   --win-shadow:0 0 0 1px rgb(255 255 255 / .14),0 40px 90px rgb(0 0 0 / .45); --phone-drop:0 24px 50px rgb(0 0 0 / .3);
-  --fan-dim:2; --fan-drop:0 24px 44px -14px rgb(0 0 0 / .7);
+  --fan-dim:2; --fan-rim:rgb(255 255 255 / .28); --fan-drop:0 24px 44px -14px rgb(0 0 0 / .7);
   --glass:rgb(20 36 50 / .66); --glass-shadow:inset 0 1px 0 rgb(255 255 255 / .08),0 0 0 1px rgb(255 255 255 / .08),0 8px 24px rgb(0 0 0 / .4);
   --thali-art:linear-gradient(180deg,#22180d,#352310); --cut-art:linear-gradient(160deg,#211c13,#332a1a); --cut-ink:#f5ecd8; --cut-out:#5b4a29; --cut-out-ink:#e2d0a4;
   --foot-bg:#04101a; --foot-ink:#fff; --foot-text:#b5c5d2; --foot-line:rgb(255 255 255 / .1); --foot-mail:#39dbc1; --foot-edge:none;
@@ -92,7 +92,7 @@
   --hero-ink:#fff; --hero-muted:#b5c5d2;
   --shelf-bg:rgb(255 255 255 / .06); --shelf-hover:rgb(255 255 255 / .11); --shelf-ring:rgb(255 255 255 / .1); --shelf-icon-ring:rgb(255 255 255 / .14);
   --win-shadow:0 0 0 1px rgb(255 255 255 / .14),0 40px 90px rgb(0 0 0 / .45); --phone-drop:0 24px 50px rgb(0 0 0 / .3);
-  --fan-dim:2; --fan-drop:0 24px 44px -14px rgb(0 0 0 / .7);
+  --fan-dim:2; --fan-rim:rgb(255 255 255 / .28); --fan-drop:0 24px 44px -14px rgb(0 0 0 / .7);
   --glass:rgb(20 36 50 / .66); --glass-shadow:inset 0 1px 0 rgb(255 255 255 / .08),0 0 0 1px rgb(255 255 255 / .08),0 8px 24px rgb(0 0 0 / .4);
   --thali-art:linear-gradient(180deg,#22180d,#352310); --cut-art:linear-gradient(160deg,#211c13,#332a1a); --cut-ink:#f5ecd8; --cut-out:#5b4a29; --cut-out-ink:#e2d0a4;
   --foot-bg:#04101a; --foot-ink:#fff; --foot-text:#b5c5d2; --foot-line:rgb(255 255 255 / .1); --foot-mail:#39dbc1; --foot-edge:none;
@@ -165,7 +165,7 @@ html:not(.js) .theme{display:none}
 
 /* Hero: the apps take turns (round robin), one at a time, in the order of the menu: the app's own words
    above a fan of its own App Store slides (Reachlight, which isn't on the App Store, shows its own screens),
-   and no other app beside it. The slide in front wears the app's colour. Every few seconds the fan glides one
+   and no other app beside it. Every slide has the border of the phones in the slides. Every few seconds the fan glides one
    slide to the left on Apple's ease curve; after the last slide it folds away and the next app's fan opens.
    The script sets the turns; without it Photo Cleaner's fan stays. */
 .win{border-radius:12px;overflow:hidden;background:#1c1c1e;box-shadow:var(--win-shadow)}
@@ -187,20 +187,25 @@ html:not(.js) .theme{display:none}
   position:relative;height:calc(var(--cw) * 2.27 + 26px);margin-top:clamp(10px,1.6vw,20px);touch-action:pan-y}
 .hero .fan{position:absolute;inset:0;visibility:hidden;transition:visibility 0s .5s}
 .hero .fan.on{visibility:visible;transition:none}
-.hero .fan.p{--w:var(--cw);--ar:480/1044;--top:calc(var(--cw) * 1.09 + 12px);--rad:.07}
-.hero .fan.l{--w:var(--lw);--ar:16/10;--top:calc(var(--lw) * .3125 + 34px);--rad:.032}
+.hero .fan.p{--w:var(--cw);--ar:480/1044;--top:calc(var(--cw) * 1.09 + 12px);--rad:.11;--edge:.026}
+.hero .fan.l{--w:var(--lw);--ar:16/10;--top:calc(var(--lw) * .3125 + 34px);--rad:.034;--edge:.011}
 .hero .fan.l::before{width:calc(var(--w) * 1.9);height:calc(var(--w) * .95)}
 .hero .fan::before{content:"";position:absolute;left:50%;top:var(--top);width:calc(var(--w) * 3.4);height:calc(var(--w) * 2.6);
   transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,var(--acc-soft),transparent);opacity:0;transition:opacity .4s}
 .hero .fan.on::before{opacity:1;transition:opacity 1.2s var(--glide) .3s}
-.hero .card{--x:0;--y:0;--r:0deg;--s:1;--v:0;position:absolute;left:50%;top:var(--top);width:var(--w);aspect-ratio:var(--ar);margin:0;
-  border-radius:calc(var(--w) * var(--rad));background:var(--shelf-bg);box-shadow:var(--fan-drop);cursor:pointer;-webkit-tap-highlight-color:transparent;
+.hero .card{--x:0;--y:0;--r:0deg;--s:1;--v:0;position:absolute;left:50%;top:var(--top);width:var(--w);aspect-ratio:var(--ar);margin:0;overflow:visible;
+  border-radius:calc(var(--w) * var(--rad));background:#0f1115;color:#f5f5f7;box-shadow:var(--fan-drop);cursor:pointer;-webkit-tap-highlight-color:transparent;
   transform:translate(-50%,-50%) translate(calc(var(--x) * var(--w)),calc(var(--y) * var(--w))) rotate(var(--r)) scale(var(--s));
-  transition:transform 1s var(--glide),opacity .7s var(--glide),box-shadow .7s var(--glide)}
+  transition:transform 1s var(--glide),opacity .7s var(--glide)}
+/* The border: flat and nearly black, like the phones in the slides. It sits around the slide and 2px over its edge, so no light line shows
+   between them. Until its picture is there, a slide is as dark as its border. In dark mode a fine light line sets the border off. */
+.hero .card::before{content:"";position:absolute;z-index:1;inset:calc(var(--w) * var(--edge) * -1);border:calc(var(--w) * var(--edge) + 2px) solid #0f1115;
+  border-radius:calc(var(--w) * (var(--rad) + var(--edge)));box-shadow:0 0 0 1px var(--fan-rim)}
 .hero .card img{display:block;width:100%;height:100%;border-radius:inherit;object-fit:cover;object-position:0 0}
 .hero .card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--fan-veil);pointer-events:none;
   opacity:calc(var(--v) * var(--fan-dim));transition:opacity 1s var(--glide)}
-.hero .fan.on .card[data-pos="0"]{cursor:default;z-index:5;box-shadow:0 0 0 2px var(--acc),0 0 0 8px var(--acc-soft),var(--fan-drop)}
+.hero .fan .card[data-pos="0"]{z-index:5}
+.hero .fan.on .card[data-pos="0"]{cursor:default}
 .hero .fan.p .card[data-pos="-1"]{--x:-.96;--y:.06;--r:-8deg;--s:.9;--v:.1;z-index:4}
 .hero .fan.p .card[data-pos="1"]{--x:.96;--y:.06;--r:8deg;--s:.9;--v:.1;z-index:4}
 .hero .fan.p .card[data-pos="-2"]{--x:-1.66;--y:.12;--r:-11deg;--s:.86;--v:.17;z-index:3}
@@ -219,7 +224,7 @@ html:not(.js) .theme{display:none}
 .hero .fan[data-range="2"] .card:is([data-pos="3"],[data-pos="-3"]),.hero .fan[data-range="1"] .card:is([data-pos="2"],[data-pos="-2"],[data-pos="3"],[data-pos="-3"]){opacity:0}
 .hero .fan[data-range="0"] .card:not([data-pos="0"],[data-pos="1"]){opacity:0}
 .hero .fan.enter .card{transition-delay:.3s}
-.hero .fan:not(.on) .card{--x:0;--y:.05;--r:0deg;--s:.88;opacity:0;transition:transform .45s cubic-bezier(.4,0,1,1),opacity .3s ease-in,box-shadow .3s}
+.hero .fan:not(.on) .card{--x:0;--y:.05;--r:0deg;--s:.88;opacity:0;transition:transform .45s cubic-bezier(.4,0,1,1),opacity .3s ease-in}
 .hero .ctl{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:clamp(14px,1.8vw,22px)}
 html:not(.js) .hero .ctl{display:none}
 .hero .dots{display:flex;align-items:center}
@@ -453,8 +458,8 @@ html:not(.js) .controls{display:none}
   .hero .fan.l{--top:50%}
   .hero .fan.p .card:is([data-pos="2"],[data-pos="-2"]){opacity:0}
   /* on a phone the side cards tuck in behind the front one instead of running off the screen */
-  .hero .fan.p .card[data-pos="-1"]{--x:-.58;--y:.07;--r:-7deg;--s:.8;--v:.14}
-  .hero .fan.p .card[data-pos="1"]{--x:.58;--y:.07;--r:7deg;--s:.8;--v:.14}
+  .hero .fan.p .card[data-pos="-1"]{--x:-.56;--y:.07;--r:-7deg;--s:.8;--v:.14}
+  .hero .fan.p .card[data-pos="1"]{--x:.56;--y:.07;--r:7deg;--s:.8;--v:.14}
   .rl .win{width:min(100%,300px);margin:0 auto;border-radius:20px}
   .rl .page figcaption{text-align:left}
 }
@@ -556,27 +561,27 @@ html:not(.js) .controls{display:none}
         </div>
       </div>
       <div class="stage">
-        <div class="fan p on" data-app="pc" style="--acc:#22a06b;--acc-soft:rgb(34 160 107 / .26)">
+        <div class="fan p on" data-app="pc" style="--acc-soft:rgb(34 160 107 / .26)">
           <div class="card" data-pos="0"><img src="/img/slides/pc-01.webp" fetchpriority="high" width="480" height="1044" alt="Photo Cleaner on the App Store: Free up 11.4 GB. Keep the memories."></div>
           <div class="card" data-pos="1"><img src="/img/slides/pc-04.webp" width="480" height="1044" alt="Photo Cleaner on the App Store: Keep the best shot. Delete the rest."></div>
           <div class="card" data-pos="-1"><img src="/img/slides/pc-02.webp" width="480" height="1044" alt="Photo Cleaner on the App Store: Swipe or bulk delete. Done."></div>
         </div>
-        <div class="fan p" data-app="av" style="--acc:#c8802f;--acc-soft:rgb(200 128 47 / .26)">
+        <div class="fan p" data-app="av" style="--acc-soft:rgb(200 128 47 / .26)">
           <div class="card" data-dwell="5400"><img loading="lazy" data-src="/img/pv-unlock.jpg?v=3" data-anim="/img/pv-unlock.webp?v=4" width="540" height="1174" alt="AlbumVault Pro disguised as a calculator: a pattern drawn across its keys opens the vault named Private, with photos, ID cards and documents kept only on this iPhone."></div>
           <div class="card"><img loading="lazy" data-src="/img/slides/av-01.webp?v=2" width="480" height="1044" alt="AlbumVault Pro on the App Store: Not just hidden. Encrypted."></div>
           <div class="card"><img loading="lazy" data-src="/img/slides/av-02.webp?v=2" width="480" height="1044" alt="AlbumVault Pro on the App Store: Personal. Work. Kept apart."></div>
         </div>
-        <div class="fan p" data-app="tf" style="--acc:#b08a58;--acc-soft:rgb(176 138 88 / .28)">
+        <div class="fan p" data-app="tf" style="--acc-soft:rgb(176 138 88 / .28)">
           <div class="card"><img loading="lazy" data-src="/img/slides/tf-01.webp" width="480" height="1044" alt="TrendFrame on the App Store: Your camera roll, now a reel."></div>
           <div class="card"><img loading="lazy" data-src="/img/slides/tf-02.webp" width="480" height="1044" alt="TrendFrame on the App Store: Photos that move in 3D."></div>
           <div class="card"><img loading="lazy" data-src="/img/slides/tf-06.webp" width="480" height="1044" alt="TrendFrame on the App Store: Give old photos new color."></div>
         </div>
-        <div class="fan l" data-app="rl" style="--acc:var(--plum);--acc-soft:rgb(150 90 160 / .26)">
+        <div class="fan l" data-app="rl" style="--acc-soft:rgb(150 90 160 / .26)">
           <div class="card"><img class="day" loading="lazy" data-src="/img/rl-forecast-2.webp" width="2400" height="1433" alt="Reachlight’s Forecast screen on a Mac, with a sample app: how a new name, subtitle and keywords could move it in search."><img class="night" loading="lazy" data-src="/img/rl-forecast-2-dark.webp" width="2400" height="1433" alt="Reachlight’s Forecast screen on a Mac, with a sample app: how a new name, subtitle and keywords could move it in search."></div>
           <div class="card"><img class="day" loading="lazy" data-src="/img/rl-keywords-2.webp" width="2600" height="1589" alt="Reachlight’s Keywords page on a Mac, with a sample app: one App Store search per row, with its place and the top three apps."><img class="night" loading="lazy" data-src="/img/rl-keywords-2-dark.webp" width="2600" height="1589" alt="Reachlight’s Keywords page on a Mac, with a sample app: one App Store search per row, with its place and the top three apps."></div>
           <div class="card"><img class="day" loading="lazy" data-src="/reachlight/img/competitors-2.webp" width="1760" height="1219" alt="Reachlight’s Competitors page on a Mac, with a sample app: the apps it competes with, the searches they lead and their latest change."><img class="night" loading="lazy" data-src="/reachlight/img/competitors-2-dark.webp" width="1760" height="1219" alt="Reachlight’s Competitors page on a Mac, with a sample app: the apps it competes with, the searches they lead and their latest change."></div>
         </div>
-        <div class="fan l" data-app="ae" style="--acc:#5b7cfa;--acc-soft:rgb(91 124 250 / .26)">
+        <div class="fan l" data-app="ae" style="--acc-soft:rgb(91 124 250 / .26)">
           <div class="card"><img loading="lazy" data-src="/img/slides/ae-01.webp" width="1120" height="700" alt="Aether for the Mac App Store: See where your space went."></div>
           <div class="card"><img loading="lazy" data-src="/img/slides/ae-05.webp" width="1120" height="700" alt="Aether for the Mac App Store: Keep the best shot."></div>
           <div class="card"><img loading="lazy" data-src="/img/slides/ae-02.webp" width="1120" height="700" alt="Aether for the Mac App Store: Everything you can clear, in one place."></div>
