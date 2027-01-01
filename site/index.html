@@ -45,12 +45,13 @@
   --m1:#0b2941; --m2:#008878; --m3:#00665f;
   --nav-bg:rgb(249 252 255 / .86); --nav-solid:#f9fcff; --nav-line:rgb(24 59 84 / .08); --nav-ink:#0b2941; --nav-link:#2a4a61; --nav-hover:#00665f; --nav-tint:rgb(11 41 65 / .06);
   --nav-panel:#fff; --nav-panel-line:rgb(11 41 65 / .08); --nav-panel-shadow:rgb(11 41 65 / .14);
-  --hero-bg:#f6fbff url(/img/lake-mirror.svg) center bottom / cover no-repeat;
+  /* Light hero: the whole lake scene, with a soft mist in the middle (--hero-glow) so the words and slides lead. */
+  --hero-bg:#f6fbff url(/img/lake-full.svg) center bottom / cover no-repeat;
   /* Small screens: the landscape sits behind the stacked hero picture and fades out just below it.
      --sky-h = the picture's bottom (top padding + its height) plus 40px. */
   --sky-h:calc(40px + clamp(44px,6vw,96px) + min(100vw - 2 * var(--gut), 520px) * .86);
-  --hero-bg-sm:linear-gradient(rgb(246 251 255 / 0) calc(var(--sky-h) - 120px),#f6fbff calc(var(--sky-h) - 4px)) 0 0 / 100% calc(var(--sky-h) + 1px) no-repeat,url(/img/lake-mirror.svg) 32% 0 / auto var(--sky-h) no-repeat,#f6fbff;
-  --hero-glow:none; --hero-ink:#102b40; --hero-muted:#294659;
+  --hero-bg-sm:linear-gradient(rgb(246 251 255 / 0) calc(var(--sky-h) - 120px),#f6fbff calc(var(--sky-h) - 4px)) 0 0 / 100% calc(var(--sky-h) + 1px) no-repeat,url(/img/lake-full.svg) 32% 0 / auto var(--sky-h) no-repeat,#f6fbff;
+  --hero-glow:radial-gradient(64% 60% at 50% 55%,rgb(246 251 255 / .84) 0%,rgb(246 251 255 / .62) 45%,rgb(246 251 255 / 0) 100%); --hero-ink:#102b40; --hero-muted:#294659;
   --shelf-bg:rgb(255 255 255 / .74); --shelf-hover:#fff; --shelf-ring:rgb(11 41 65 / .1); --shelf-icon-ring:rgb(11 26 38 / .08);
   --win-shadow:0 0 0 1px rgb(11 26 38 / .16),0 30px 70px rgb(11 41 65 / .28); --phone-drop:0 18px 40px rgb(11 41 65 / .2);
   --fan-veil:#0a1d2c; --fan-dim:1; --fan-drop:0 20px 36px -16px rgb(11 41 65 / .5);
