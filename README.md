@@ -25,7 +25,7 @@ Live at https://magsystech.com, served as static assets by the Cloudflare Worker
 - `site/404.html` — not-found page.
 - `site/downloads/` — files people download from the site: `Aether-0.1.dmg`, Aether's notarized test build 0.1
   (the same file as its v0.1 GitHub release, sha256 103f2e1f…cfc7), at `/downloads/Aether-0.1.dmg`.
-  And `Reachlight-1.3.dmg`, Reachlight 1.3 for Mac, free (sha256 930613be…bbf6), at `/downloads/Reachlight-1.3.dmg`.
+  And `Reachlight-1.4.dmg`, Reachlight 1.4 for Mac, free (sha256 206b8ef3…e187), at `/downloads/Reachlight-1.4.dmg`.
 - `site/photo-cleaner/` and `site/aether/` — each app's privacy policy and support page (`/photo-cleaner/privacy`,
   `/photo-cleaner/support`, `/aether/privacy`, `/aether/support`). Their `index.html` forwards to the app's sheet.
   App Store Connect and the apps link here. Photo Cleaner's pages are made in its own repository
