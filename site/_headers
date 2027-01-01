@@ -12,6 +12,10 @@
 /tuck-my-apps/*
   ! Cache-Control
   Cache-Control: public, max-age=0, must-revalidate, no-transform
+/linecut/privacy
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/linecut/support
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
 /reachlight/*
   ! Cache-Control
   Cache-Control: public, max-age=0, must-revalidate, no-transform
