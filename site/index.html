@@ -127,7 +127,7 @@ ul{padding:0}
 .nav nav{flex:1}
 .nav ul{display:flex;justify-content:space-evenly;list-style:none}
 .nav ul a{display:block;margin:0 -8px;padding:14px 8px;color:var(--nav-link);font-size:13px;line-height:20px;white-space:nowrap}
-@media (min-width:961px){.nav ul a:focus-visible{outline-offset:-6px}}
+@media (min-width:1041px){.nav ul a:focus-visible{outline-offset:-6px}}
 .nav ul a:hover{color:var(--nav-hover);text-decoration:none}
 .nav .menu{display:none}
 
@@ -404,6 +404,8 @@ html:not(.js) .controls{display:none}
 .cols a:hover{color:var(--foot-ink)}
 @media (max-width:1263px){.foot .top{grid-template-columns:minmax(0,1fr)}}
 .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:56px;padding-top:20px;border-top:1px solid var(--foot-line);font-size:13px}
+.legal a{color:var(--foot-text)}
+.legal a:hover{color:var(--foot-ink)}
 
 /* Enlarged screenshot */
 #zoom{padding:0;border:0;background:transparent;max-width:none;max-height:none;width:min(94vw,520px);overflow:visible}
@@ -435,8 +437,8 @@ html:not(.js) .controls{display:none}
   .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pick{grid-template-columns:repeat(auto-fill,minmax(max(4.8em,26%),1fr))}
 }
-/* Nine entries need 961px to stay far enough apart */
-@media (max-width:960px){
+/* Ten entries need 1041px to stay far enough apart */
+@media (max-width:1040px){
   .js .nav .in{gap:14px}
   .js .nav nav{flex:none}
   html:has(.menu[aria-expanded=true]){overflow:hidden}
@@ -511,6 +513,7 @@ html:not(.js) .controls{display:none}
         <li><a href="#aether">Aether</a></li>
         <li><a href="#in-development">Thali</a></li>
         <li><a href="#linecut">LineCut</a></li>
+        <li><a href="/pricing">Prices</a></li>
         <li><a href="#feature-requests">Feature requests</a></li>
         <li><a href="#contact">Support</a></li>
       </ul>
@@ -859,7 +862,7 @@ html:not(.js) .controls{display:none}
         <div><h3>TrendFrame</h3><ul><li><a href="/trendframe/support">Support</a></li><li><a href="/trendframe/ideas">Feature requests</a></li><li><a href="/trendframe/privacy">Privacy policy</a></li></ul></div>
       </nav>
     </div>
-    <div class="legal"><span>Copyright © 2026 MagSys.</span></div>
+    <div class="legal"><span>Copyright © 2026 MagSys.</span><a href="/pricing">Prices</a></div>
   </div>
 </footer>
 
