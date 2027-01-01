@@ -46,6 +46,9 @@ Live at https://magsystech.com, served as static assets by the Cloudflare Worker
   policy points to it, so change it with the code. They have no visitor counter: keep the `/:app/ideas` lines in
   `site/_headers`. Tuck My Apps' page has `noindex` and no link on the home page until that page names the app (`hidden`).
 - `site/review.html` — `/review`, where MagSys reads the requests. It shows nothing without its key.
+- `site/linecut/` — LineCut's privacy policy and support page (`/linecut/privacy`, `/linecut/support`). The app and App Store
+  Connect link here. Its `index.html` forwards to the app's card on the home page. Both pages name the free plan (three videos
+  a day, 1080p, a small mark) and LineCut Pro: change them with the app.
 - `site/trendframe/` — TrendFrame's privacy policy and support page. The app and App Store Connect link here.
   The home page shows TrendFrame in its list, its own section and the footer. Its pictures there, `site/img/tf-*.jpg`, are
   version 1.2's App Store pictures. The numbers of templates, photo sets and tunes are 1.2's too: change them with the app.
