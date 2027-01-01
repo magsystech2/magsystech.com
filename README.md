@@ -51,7 +51,7 @@ Live at https://magsystech.com, served as static assets by the Cloudflare Worker
   a day, 1080p, a small mark) and LineCut Pro: change them with the app.
 - `site/trendframe/` — TrendFrame's privacy policy and support page. The app and App Store Connect link here.
   The home page shows TrendFrame in its list, its own section and the footer. Its pictures there, `site/img/tf-*.jpg`, are
-  version 1.2's App Store pictures. The numbers of templates, photo sets and tunes are 1.2's too: change them with the app.
+  version 1.3's App Store pictures. The numbers of templates, photo sets and tunes are 1.3's too: change them with the app.
 - `worker/` — what the request pages send and show: `GET` and `POST /api/<app>/ideas` and `POST /api/<app>/votes`, kept in the
   D1 database `app-ideas`, and `/api/review` for `/review`. New requests stay hidden until someone has read them (see below).
   A new app needs its name in `APPS` in `worker/index.js` and a row in `tools/requests/build.py`. Link its page from the app's
